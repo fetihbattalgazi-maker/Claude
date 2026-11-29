@@ -32,6 +32,14 @@ section>p{max-width:65ch;color:var(--muted)}
 .grid figure{margin:0}
 .grid img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
 .grid figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:16px}
+.logos figure{margin:0;min-width:0}
+.logos img{width:100%;display:block;border-radius:10px;border:1px solid var(--line);padding:14px;box-sizing:border-box}
+.logos .l img{background:#F7F3EA}
+.logos .d img{background:#1E3A2B}
+.logos .w2{grid-column:span 2}
+@media (max-width:480px){.logos .w2{grid-column:span 1}}
+.logos figcaption{font-size:13px;color:var(--muted);margin-top:6px}
 .covers{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .covers img{width:72px;height:72px;border-radius:50%}
 .tblw{overflow-x:auto;margin-top:12px}
@@ -69,6 +77,19 @@ ol.steps b{color:var(--fg)}
       <div><b>Kayısılı Tepsi</b><span>Malatya ile tek bakışta eşleşir.</span></div>
       <div><b>Annemin Tepsisi</b><span>Duygusal; ev yemeğine uygun, pastaya biraz uzak.</span></div>
       <div><b>Tepsiden</b><span>"Tepsiden sofraya"; kısa ve modern.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Logo</h2>
+    <p>Amblem: üstten görünen bakır tepsi; kenarında dövme izleri, ortasında üç Malatya içli köftesi. "Bi Tepsi" yazısındaki iki "i"nin noktası bakır renginde. Yazılar vektöre çevrildi; SVG dosyaları matbaaya, tabelaya ve sticker baskısına doğrudan gider.</p>
+    <div class="logos">
+      <figure class="w2 l"><img src="../logo/png/bitepsi_yatay_acik.png" alt="Yatay logo, açık zemin"><figcaption>Yatay · açık zemin</figcaption></figure>
+      <figure class="w2 d"><img src="../logo/png/bitepsi_yatay_koyu.png" alt="Yatay logo, koyu zemin"><figcaption>Yatay · koyu zemin</figcaption></figure>
+      <figure class="l"><img src="../logo/png/bitepsi_dikey_acik.png" alt="Dikey logo ve slogan"><figcaption>Dikey · sloganlı</figcaption></figure>
+      <figure><img src="../logo/png/bitepsi_profil.png" alt="Instagram profil fotoğrafı"><figcaption>Instagram profil fotoğrafı</figcaption></figure>
+      <figure class="l"><img src="../logo/png/bitepsi_muhur.png" alt="Yuvarlak mühür"><figcaption>Mühür · kutu sticker'ı</figcaption></figure>
+      <figure class="l"><img src="../logo/png/bitepsi_amblem_acik.png" alt="Amblem"><figcaption>Amblem · filigran, favicon</figcaption></figure>
     </div>
   </section>
 

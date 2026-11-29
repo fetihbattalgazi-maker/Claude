@@ -28,6 +28,13 @@ Bi Tepsi (seçildi) · Bakır Tepsi · Dolu Tepsi · Tepsi Dolusu · Komşu Teps
 Tepsiden. Seçilen: **Bi Tepsi**. Instagram kullanıcı adı ve
 TÜRKPATENT kaydı ayrıca kontrol edilmeli.
 
+## Logo
+`logo/logo.py` → `logo/svg/` (vektör, yazılar path'e çevrilmiş), `node logo/render.js` → `logo/png/` (şeffaf).
+- Amblem: üstten bakır tepsi, dövme kenar, üç içli köfte. "i" noktaları bakır.
+- Sürümler: yatay (açık / koyu / beyaz), dikey sloganlı (açık / koyu), Instagram profil 1080×1080,
+  amblem (açık / koyu / beyaz / uygulama ikonu), yuvarlak mühür (kutu sticker'ı).
+- Fontlar `logo/fonts/` (Playfair Display, Manrope; SIL Open Font License).
+
 ## Fiyat menüsü (başlangıç önerisi, Kasım 2026)
 Malatya pastanelerinde yaş pasta online 1.100–2.565 ₺ aralığında. Ev ürünü bu aralığın alt-orta bandından
 başlıyor. Her ürünü satışa koymadan önce maliyetle doğrula:
