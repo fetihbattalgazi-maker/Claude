@@ -106,21 +106,39 @@ def mark(cx, cy, r, color, bg=None, accent=None):
         a = 2 * math.pi * i / 28
         out.append(f'<circle cx="{cx + 33.2*k*math.cos(a):.2f}" cy="{cy + 33.2*k*math.sin(a):.2f}" r="{1.15*k:.2f}" fill="{color}"/>')
     if MOTIF == 'trilece':
-        # trileçe karamelinin taranmış deseni: karamel disk, üstünde kremanın dalgalı çizgileri (maske ile oyulur)
+        # trileçe deseni: karamel üstüne çekilmiş krema çizgileri, kürdanla sütun sütun ters yönde taranmış
+        # (balık kılçığı / tüy deseni). Renkli sürümde çizgiler krem, tek renkli sürümde karamelden oyulur.
         global _MID
         _MID += 1
         mid = f'tr{_MID}'
-        rr = 27 * k
-        out.append(f'<defs><mask id="{mid}"><rect x="{cx-rr-2}" y="{cy-rr-2}" width="{2*rr+4}" height="{2*rr+4}" fill="#fff"/>')
-        for j in range(-3, 4):
-            yy = cy + j * 7.2 * k
+        rr = 28 * k
+        rh, cw, amp = 5.2 * k, 9.4 * k, 7.0 * k   # çizgi aralığı, kürdan aralığı, çekme derinliği
+        barbs = []
+        y0 = cy - rr - 2 * amp
+        while y0 < cy + rr + amp:
             pts = []
-            for t in range(0, 61):
-                xx = cx - rr - 4 + (2 * rr + 8) * t / 60
-                ph = 1 if j % 2 else -1
-                pts.append(f'{xx:.2f},{yy + ph * 2.1 * k * math.sin((xx - cx) / (5.2 * k)):.2f}')
-            out.append(f'<polyline points="{" ".join(pts)}" fill="none" stroke="#000" stroke-width="{1.7*k:.2f}" stroke-linecap="round"/>')
-        out.append(f'</mask></defs><circle cx="{cx}" cy="{cy}" r="{rr:.2f}" fill="{accent}" mask="url(#{mid})"/>')
+            n = 240
+            for t in range(n + 1):
+                x = cx - rr - cw + (2 * rr + 2 * cw) * t / n
+                pos = (x - cx) / cw            # kürdan çizgileri tam sayılarda
+                j = round(pos)
+                u = min(1.0, abs(pos - j) * 2)  # 0: kürdan üstü, 1: iki kürdanın ortası
+                sign = 1 if j % 2 == 0 else -1  # bir aşağı, bir yukarı çekilmiş
+                y = y0 + sign * amp * (1 - u) ** 2.6
+                pts.append(f'{x:.2f} {y:.2f}')
+            barbs.append('M ' + ' L '.join(pts))
+            y0 += rh
+        dpath = ' '.join(barbs)
+        mono = accent == color
+        line = '#000' if mono else C['krem']
+        out.append(f'<defs><clipPath id="{mid}c"><circle cx="{cx}" cy="{cy}" r="{rr:.2f}"/></clipPath>')
+        if mono:
+            out.append(f'<mask id="{mid}m"><rect x="{cx-rr-2}" y="{cy-rr-2}" width="{2*rr+4}" height="{2*rr+4}" fill="#fff"/>'
+                       f'<path d="{dpath}" fill="none" stroke="#000" stroke-width="{1.05*k:.2f}" stroke-linecap="round"/></mask>')
+        out.append('</defs>')
+        out.append(f'<circle cx="{cx}" cy="{cy}" r="{rr:.2f}" fill="{accent}"' + (f' mask="url(#{mid}m)"' if mono else '') + '/>')
+        if not mono:
+            out.append(f'<path d="{dpath}" fill="none" stroke="{line}" stroke-width="{1.05*k:.2f}" stroke-linecap="round" clip-path="url(#{mid}c)"/>')
     else:
         # üç içli köfte: uçları sivri badem formu
         kofte = 'M -11.5 0 C -8 -9.6, 8 -9.6, 11.5 0 C 8 9.6, -8 9.6, -11.5 0 Z'
