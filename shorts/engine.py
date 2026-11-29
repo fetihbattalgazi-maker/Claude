@@ -115,11 +115,12 @@ def groups(text, maxc=13, maxw=3):
         cur.append(x)
     if cur: out.append(' '.join(cur))
     return out
-def build_subs(items):
-    """items: list of (start, end, turkish_text). Returns timed word groups."""
+def build_subs(items, lang='tr'):
+    """items: list of (start, end, text). lang='tr' uses Turkish casing (i->İ), 'en' plain upper()."""
     subs, ci = [], 0
+    up = up_tr if lang == 'tr' else str.upper
     for a, b, tx in items:
-        gs = groups(up_tr(tx)); tot = sum(len(g) for g in gs); tt = a
+        gs = groups(up(tx), 13 if lang == 'tr' else 15); tot = sum(len(g) for g in gs); tt = a
         for g in gs:
             L = (b - a) * len(g) / tot; subs.append((tt, tt + L, g, ci)); ci += 1; tt += L
     return subs
@@ -192,14 +193,14 @@ def make_timeline(EN, scenes, audio_dir, lead=0.3, gap=0.3, tail=0.45, gaps=None
         for _ in range(occ + 1): pos = s_.find(word.lower(), pos + 1)
         return T[i] + D[i] * clamp(pos / len(s_)) * 0.97 + 0.05
     return T, D, st, t, ev
-def subs_from(EN, TR, T, D):
+def subs_from(EN, TR, T, D, lang='tr'):
     items = []
     for i in EN:
         end = T[i] + D[i] + 0.3; parts = TR[i].split('|')
         tot = sum(len(p) for p in parts); a = T[i]
         for p_ in parts:
             b = a + (end - T[i]) * len(p_) / tot; items.append((a, b, p_)); a = b
-    return build_subs(items)
+    return build_subs(items, lang)
 def make_frame(scene_fns, starts, fade_in, subs, no_wm=(), trf=0.35):
     def scene_abs(k, t):
         fr = bg(); d = ImageDraw.Draw(fr, 'RGBA'); r = scene_fns[k](fr, d, t)
