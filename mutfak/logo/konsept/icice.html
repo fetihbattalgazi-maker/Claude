@@ -1,0 +1,74 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Raleway:wght@200;300;800&family=Great+Vibes&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box} body{background:transparent}
+.sheet{width:2160px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:24px;background:#d9dbcf}
+.c{position:relative;border-radius:24px;height:620px;background:#F7F3EA;display:grid;place-items:center}
+.no{position:absolute;top:20px;left:24px;font:800 24px Raleway;color:#B5652F}
+.ad{position:absolute;bottom:16px;left:0;right:0;text-align:center;font:600 19px Raleway;color:#6E7D3A;padding:0 16px}
+svg{width:600px;height:500px;overflow:visible}
+</style></head><body><div class="sheet" id="s">
+
+<!-- 1: B ve T aynı gövdeyi paylaşıyor -->
+<div class="c"><div class="no">1</div><svg viewBox="0 0 600 500">
+ <text id="b1" x="232" y="330" font-family="Marcellus" font-size="300" fill="#3D4526">B</text>
+ <rect id="kol1" x="150" y="118" width="190" height="16" fill="#B5652F"/>
+ <text x="300" y="420" text-anchor="middle" font-family="Raleway" font-weight="800" font-size="20" letter-spacing="9" fill="#B5652F" xml:space="preserve">B İ   T E P S İ</text>
+</svg><div class="ad">B ile T aynı gövdeyi paylaşıyor · T'nin kolu B'nin üstünden geçiyor</div></div>
+
+<!-- 2: b ve t örgü gibi iç içe (üst-alt) -->
+<div class="c"><div class="no">2</div><svg viewBox="0 0 600 500">
+ <defs><clipPath id="k2"><rect id="k2r" x="0" y="0" width="0" height="0"/></clipPath></defs>
+ <text id="b2" x="150" y="360" font-family="Raleway" font-weight="300" font-size="320" fill="#6E7D3A">b</text>
+ <text id="t2" x="285" y="360" font-family="Raleway" font-weight="300" font-size="320" fill="#B5652F">t</text>
+ <text x="150" y="360" font-family="Raleway" font-weight="300" font-size="320" fill="#6E7D3A" clip-path="url(#k2)">b</text>
+ <text x="300" y="430" text-anchor="middle" font-family="Marcellus" font-size="44" fill="#3D4526">Bi Tepsi</text>
+</svg><div class="ad">b ile t örgü gibi birbirinin altından ve üstünden geçiyor</div></div>
+
+<!-- 3: i ile T birleşik (Bi + Tepsi tek kelime) -->
+<div class="c"><div class="no">3</div><svg viewBox="0 0 600 500">
+ <text x="78" y="300" font-family="Marcellus" font-size="150" fill="#3D4526">B</text>
+ <circle cx="181" cy="118" r="11" fill="#B5652F"/>
+ <rect x="150" y="150" width="96" height="10" fill="#3D4526"/>
+ <rect x="174" y="150" width="14" height="150" fill="#3D4526"/>
+ <text x="222" y="300" font-family="Marcellus" font-size="150" fill="#3D4526">epsi</text>
+ <text x="300" y="370" text-anchor="middle" font-family="Raleway" font-weight="800" font-size="18" letter-spacing="7" fill="#B5652F">EV MUTFAĞI · MALATYA</text>
+</svg><div class="ad">"i" ile "T" tek harf: i'nin gövdesi T'nin gövdesi, noktası bakır</div></div>
+
+<!-- 4: Tek çizgi el yazısı, kuyruğu tepsiye dönüşüyor -->
+<div class="c"><div class="no">4</div><svg viewBox="0 0 600 500">
+ <text x="300" y="250" text-anchor="middle" font-family="Great Vibes" font-size="168" fill="#3D4526">bi tepsi</text>
+ <path d="M80 300 Q300 330 520 300" fill="none" stroke="#B5652F" stroke-width="7" stroke-linecap="round"/>
+ <path d="M80 300 q-26 -6 -30 12 M520 300 q26 -6 30 12" fill="none" stroke="#B5652F" stroke-width="7" stroke-linecap="round"/>
+ <text x="300" y="380" text-anchor="middle" font-family="Raleway" font-weight="800" font-size="18" letter-spacing="7" fill="#6E7D3A">EV MUTFAĞI · MALATYA</text>
+</svg><div class="ad">Bitişik el yazısı, altındaki kıvrım kulplu tepsi · samimi, ev yapımı</div></div>
+
+<!-- 5: Büyük B ve T üst üste, kesişim koyu -->
+<div class="c"><div class="no">5</div><svg viewBox="0 0 600 500" style="isolation:isolate">
+ <text x="150" y="350" font-family="Marcellus" font-size="320" fill="#B5652F" style="mix-blend-mode:multiply">B</text>
+ <text x="250" y="350" font-family="Marcellus" font-size="320" fill="#9AAB63" style="mix-blend-mode:multiply">T</text>
+ <text x="300" y="430" text-anchor="middle" font-family="Raleway" font-weight="800" font-size="20" letter-spacing="9" fill="#3D4526" xml:space="preserve">B İ   T E P S İ</text>
+</svg><div class="ad">B ve T üst üste bindirilmiş; kesişen yer iki rengin karışımı</div></div>
+
+<!-- 6: Oval tepsi içinde bt, harfler kenardan taşıyor -->
+<div class="c"><div class="no">6</div><svg viewBox="0 0 600 500">
+ <ellipse cx="300" cy="230" rx="200" ry="110" fill="none" stroke="#B5652F" stroke-width="9"/>
+ <ellipse cx="300" cy="230" rx="186" ry="98" fill="none" stroke="#6E7D3A" stroke-width="3"/>
+ <path d="M100 210 q-28 20 0 40 M500 210 q28 20 0 40" fill="none" stroke="#B5652F" stroke-width="9" stroke-linecap="round"/>
+ <rect x="215" y="112" width="45" height="22" fill="#F7F3EA"/><rect x="215" y="326" width="45" height="22" fill="#F7F3EA"/>
+ <text x="300" y="320" text-anchor="middle" font-family="Marcellus" font-size="230" fill="#3D4526" letter-spacing="-18">bt</text>
+ <text x="300" y="420" text-anchor="middle" font-family="Marcellus" font-size="46" fill="#3D4526">Bi Tepsi</text>
+</svg><div class="ad">Oval tepsi (9 numara) içinde "bt"; b'nin sapı tepsinin kenarını kesiyor</div></div>
+
+</div>
+<script>
+document.fonts.ready.then(()=>{
+ // 1: T kolunu B'nin sapının tam ortasına oturt (sap genişliği ~ harf genişliğinin %17'si)
+ const bb=document.getElementById('b1').getBBox(); const sap=bb.x+bb.width*0.16;
+ const k=document.getElementById('kol1'); k.setAttribute('x',170); k.setAttribute('y',117);
+ // 2: t'nin kolu b'nin göbeğini kestiği yerde b üstte kalsın (örgü)
+ const t=document.getElementById('t2').getBBox(), b=document.getElementById('b2').getBBox();
+ const r=document.getElementById('k2r'); r.setAttribute('x',t.x); r.setAttribute('width',t.width*0.42);
+ r.setAttribute('y',t.y+t.height*0.25); r.setAttribute('height',t.height*0.16);
+ document.body.dataset.ok=1;});
+</script></body></html>
