@@ -78,7 +78,8 @@ def pill(d, s, cx, cy, sz, bgc, fg, scale=1.0, alpha=1.0):
     d.rounded_rectangle([P(cx - tw / 2 - px), P(cy - th / 2 - py), P(cx + tw / 2 + px), P(cy + th / 2 + py)],
                         radius=P(th / 2 + py), fill=bgc + (A,))
     txt(d, s, cx, cy, sz * scale, fg, alpha)
-def title(d, lines, t, t0=0.05, cy=280, sz=82, colors=None, alpha=1.0):
+def title(d, lines, t, t0=-1.0, cy=280, sz=82, colors=None, alpha=1.0):
+    """Default t0=-1: the opening hook title is fully visible on frame 0 (PLAYBOOK rule 1)."""
     p = prog(t, t0, 0.45)
     if p <= 0: return
     s = back(p)

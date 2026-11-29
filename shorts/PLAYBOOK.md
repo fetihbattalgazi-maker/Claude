@@ -1,0 +1,51 @@
+# LogicCoreLab Shorts Playbook
+
+What viewers watch and how every LogicCoreLab short should be built. Researched 2026-11-29 from third-party
+studies and creator guides (not YouTube's own data), so treat numbers as heuristics and check YouTube Studio.
+
+## What people watch on Shorts (2026)
+- By share of views, **Entertainment** leads (~17% in a TubeBuddy 90-day sample): pranks, challenges, "oddly satisfying".
+- By average views per video, **Food & Drink** (~989k) and **Home/DIY** (~921k) lead (Tubular Labs).
+- Most engaging content types: **humor** (48%), entertainment (39%), **pets** (27%), food (24%).
+- Rising formats: day-in-the-life, POV storytelling, **AI-voiceover stories**, DIY how-tos.
+
+**For a science/explainer channel this means:** tie every topic to everyday life, animals, food, money or the
+body; open with a surprising claim or question; use "satisfying" motion (filling bars, counters, reveals).
+
+## Retention rules (apply to every video)
+1. **Hook on the first frame.** The title or hook text must already be on screen at 0.0s, without waiting for a
+   pop-in. Most drop-off happens in the first 3 seconds. No logo or intro before the hook.
+2. **The first spoken line is the hook:** a surprising number, a question, or a "this just happened".
+3. **Length 30–45 s** for explainers. Cut anything that is not setup or payoff.
+4. **One clear payoff** (the "aha" number or reveal) at about 60–75% of the runtime.
+5. **Captions always.** Many viewers watch muted, so keep the big animated subtitles.
+6. **Loopable ending.** Keep the outro short (~2 s). End on a line or visual that flows back into the opening.
+7. **Visual change every 2–3 s**: new element, counter or transition.
+
+## Language / audience (open decision for the owner)
+The current format pairs English narration with Turkish subtitles, which serves neither audience fully:
+- Turkish audience: Turkish narration + Turkish subtitles.
+- Global audience: English narration + English subtitles (higher RPM, larger reach).
+- Best of both: render two versions per video (extra narration costs ~2–3 Higgsfield credits).
+
+## Titles, hashtags, covers
+- Title ≤ 60 characters before hashtags, built on curiosity or a number: "X just happened… here's why".
+- 3–5 hashtags: 1–2 topical (#Nvidia, #Mars), 1–2 category (#science, #space), plus #Shorts.
+- Cover: 3–5 huge words, one big icon, one contrasting number badge. Readable at phone-thumbnail size.
+
+## Production rules (house style)
+- Visuals drawn in code (engine.py), icons from Twemoji (CC-BY 4.0, credit in the description).
+- Music and sound effects self-synthesized (music/synthlib.py). No Higgsfield music.
+- Higgsfield only for narration (text2speech_v2 / elevenlabs, voice "Harrison").
+- Verify facts against several sources. For trending or news topics, cite the sources in the description.
+  Avoid unproven allegations about real people.
+- After each project, report the credits it used and the credits left (Higgsfield `transactions` + `balance`).
+
+## Sources
+- TubeBuddy: https://www.tubebuddy.com/blog/10-youtube-shorts-niches/
+- Adam Connell, Shorts statistics: https://adamconnell.me/youtube-shorts-statistics/
+- DemandSage: https://www.demandsage.com/youtube-shorts-statistics/
+- OpusClip, length and retention: https://www.opus.pro/blog/ideal-youtube-shorts-length-format-retention
+- Retention curve playbook: https://aibrify.com/blog/youtube-shorts-retention-curve-playbook
+- Short-form retention editing: https://www.asendify.co/blog/short-form-retention-editing/
+- JoinBrands best practices: https://joinbrands.com/blog/youtube-shorts-best-practices/
