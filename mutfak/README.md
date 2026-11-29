@@ -32,7 +32,7 @@ TÜRKPATENT kaydı ayrıca kontrol edilmeli.
 `logo/logo.py` → `logo/svg/` (vektör; yazılar HarfBuzz ile dizilip path'e çevrilir) ve `sablon/logo_svg.js`
 (şablonlara gömülen logo). `node logo/render.js` → `logo/png/` (şeffaf).
 - Kulplu oval bakır tepsi: dış kenar bakır, iç kenar zeytin, en içte noktalı dövme çizgisi.
-- İçinde Great Vibes ile "bi tepsi", altında Raleway ile "EV MUTFAĞI · MALATYA".
+- İçinde Great Vibes ile "bi tepsi", altında Raleway ile "EV MUTFAĞI"; ikisi de tepsinin tam ortasında.
 - Sürümler: `logo_acik` (krem zemin), `logo_koyu` (koyu zeytin zemin), `logo_zeytin` (açık zeytin zemin, story),
   `logo_beyaz` (fotoğraf üstü filigran), `profil` (Instagram 1080×1080, açık ve koyu), `sticker` (yuvarlak kutu
   sticker'ı, "Tepsi boş dönmez").

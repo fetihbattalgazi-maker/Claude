@@ -1,7 +1,7 @@
 """Bi Tepsi logo üreteci (v2: oval bakır tepsi içinde el yazısı).
 
 Logo: kulplu oval tepsi; dış kenar bakır, iç kenar zeytin, en içte noktalı dövme çizgisi.
-İçinde Great Vibes ile "bi tepsi", altında Raleway ile "EV MUTFAĞI · MALATYA".
+İçinde Great Vibes ile "bi tepsi", altında Raleway ile "EV MUTFAĞI". İkisi de mürekkep sınırlarına göre ortalanır.
 Yazılar HarfBuzz ile dizilip fontTools ile vektöre (path) çevrilir; SVG'ler font gerektirmez.
 
 Kullanım: python3 mutfak/logo/logo.py   ->  mutfak/logo/svg/*.svg ve mutfak/sablon/logo_svg.js
@@ -13,6 +13,7 @@ import math
 import os
 
 import uharfbuzz as hb
+from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
@@ -49,7 +50,7 @@ def _hbfont(key):
 
 
 def yazi_yolu(key, text, size, tracking=0.0):
-    """Metni HarfBuzz ile dizer, path komutlarını ve genişliği döndürür (taban çizgisi y=0, sol x=0)."""
+    """Metni HarfBuzz ile dizer; path komutlarını ve mürekkep sınırlarını (xmin, xmax) döndürür (taban y=0)."""
     font = FONTS[key]
     upem = font['head'].unitsPerEm
     s = size / upem
@@ -61,20 +62,22 @@ def yazi_yolu(key, text, size, tracking=0.0):
     gs = font.getGlyphSet()
     x = 0.0
     cmds = []
+    bp = BoundsPen(gs)
     for info, pos in zip(buf.glyph_infos, buf.glyph_positions):
         name = order[info.codepoint]
         pen = SVGPathPen(gs)
         gx, gy = x + pos.x_offset, pos.y_offset
         gs[name].draw(TransformPen(pen, (s, 0, 0, -s, gx * s, -gy * s)))
+        gs[name].draw(TransformPen(bp, (s, 0, 0, -s, gx * s, -gy * s)))
         cmds.append(pen.getCommands())
         x += pos.x_advance + tracking * upem
-    width = (x - tracking * upem) * s
-    return ' '.join(c for c in cmds if c), width
+    xmin, _, xmax, _ = bp.bounds
+    return ' '.join(c for c in cmds if c), (xmin, xmax)
 
 
 def metin(key, text, size, cx, y, fill, tracking=0.0):
-    d, w = yazi_yolu(key, text, size, tracking)
-    return f'<path fill="{fill}" transform="translate({cx - w / 2:.2f} {y:.2f})" d="{d}"/>'
+    d, (xmin, xmax) = yazi_yolu(key, text, size, tracking)
+    return f'<path fill="{fill}" transform="translate({cx - (xmin + xmax) / 2:.2f} {y:.2f})" d="{d}"/>'
 
 
 def oval(tema, cx=300.0, cy=165.0):
@@ -88,7 +91,7 @@ def oval(tema, cx=300.0, cy=165.0):
         f'<path d="M{cx-258} {cy-25} q-34 25 0 50 M{cx+258} {cy-25} q34 25 0 50" fill="none" '
         f'stroke="{t["dis"]}" stroke-width="12" stroke-linecap="round"/>',
         metin('yazi', 'bi tepsi', 124, cx, cy + 8, t['yazi']),
-        metin('etiket', 'EV MUTFAĞI · MALATYA', 15, cx, cy + 76, t['alt'], tracking=0.4),
+        metin('etiket', 'EV MUTFAĞI', 17, cx, cy + 76, t['alt'], tracking=0.42),
     ]
     return ''.join(parca)
 
