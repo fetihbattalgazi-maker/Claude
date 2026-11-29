@@ -1,0 +1,50 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Raleway:wght@200;300;600;800&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box} body{background:transparent}
+.sheet{width:2160px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:24px;background:#d9dbcf}
+.c{position:relative;border-radius:24px;height:640px;display:grid;place-items:center}
+.no{position:absolute;top:20px;left:24px;font:800 24px Raleway}
+.ad{position:absolute;bottom:16px;left:0;right:0;text-align:center;font:600 19px Raleway;padding:0 20px}
+svg{width:560px;height:520px;overflow:visible}
+</style></head><body><div class="sheet" id="s"></div>
+<script>
+let uid=0;
+// Buhar: tabandan ince başlayıp kıvrılarak büyüyen duman şeridi. Daireler bir S eğrisi boyunca dizilir,
+// içlerinden kaydırılmış daha küçük daireler oyulur; geriye hilal biçimli, akan bir duman kalır.
+function bulut(x,y,s,col,flip=1){const id='m'+(uid++);
+ const N=90, o=[], ic=[];
+ for(let i=0;i<N;i++){const t=i/(N-1);
+  const cxp=38*Math.sin(t*Math.PI*1.25)-6*t, cyp=150-150*t, r=5+31*Math.pow(t,1.15);
+  o.push([cxp,cyp,r]);
+  if(t>0.28) ic.push([cxp+r*0.42, cyp+r*0.30, r*0.60]);}
+ const c=(a,f)=>a.map(([dx,dy,r])=>`<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="${r.toFixed(1)}" fill="${f}"/>`).join('');
+ return `<g transform="translate(${x} ${y}) scale(${s*flip} ${s})"><defs><mask id="${id}"><rect x="-120" y="-80" width="300" height="300" fill="#fff"/>${c(ic,'#000')}</mask></defs>
+ <g mask="url(#${id})">${c(o,col)}</g></g>`}
+const tag=(t,x,y,col,ls=10,fs=22,anchor='middle')=>`<text xml:space="preserve" x="${x}" y="${y}" text-anchor="${anchor}" font-family="Raleway" font-weight="800" font-size="${fs}" letter-spacing="${ls}" fill="${col}">${t}</text>`;
+const V=[
+ // 1: Büyük ince T, tepesinden buhar (referansın en yakın uyarlaması)
+ {bg:'#F7F3EA',t:'#B5652F',ad:'İnce "T" harfi, tepesinden buhar yükseliyor · tek renk bakır',
+  g:c=>`${bulut(200,20,1.3,c)}<path d="M150 230 L410 230 L410 248 L290 248 L290 470 L270 470 L270 248 L150 248 Z" fill="${c}"/>${tag('b i   t e p s i',280,510,c,12)}`,col:'#B5652F'},
+ // 2: Oval tepsi (1 numara) + buhar tepsiden taşıyor
+ {bg:'#F7F3EA',t:'#0F7C7A',ad:'Oval tepsi (1 numara) + buhar kenardan taşıyor · turkuaz',
+  g:c=>`<ellipse cx="280" cy="330" rx="235" ry="120" fill="none" stroke="${c}" stroke-width="11"/><ellipse cx="280" cy="330" rx="212" ry="101" fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+   <path d="M30 305 q-32 25 0 50 M530 305 q32 25 0 50" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round"/>
+   <rect x="166" y="200" width="52" height="22" fill="#F7F3EA"/>${bulut(190,18,1.25,c)}
+   <text x="280" y="345" text-anchor="middle" font-family="Marcellus" font-size="88" fill="${c}">Bi Tepsi</text>${tag('EV MUTFAĞI · MALATYA',280,385,c,5,16)}`,col:'#0F7C7A'},
+ // 3: Büyük ince B
+ {bg:'#1C2541',t:'#F2A65A',ad:'İnce "B" harfi ve buhar · gece mavisi zemin, kayısı',
+  g:c=>`${bulut(200,10,1.2,c)}<text x="280" y="470" text-anchor="middle" font-family="Raleway" font-weight="200" font-size="330" fill="${c}">B</text>${tag('b i   t e p s i',280,515,c,12)}`,col:'#F2A65A'},
+ // 4: T = elde taşınan tepsi, üstünde buhar
+ {bg:'#F7F3EA',t:'#6E7D3A',ad:'"T" elde taşınan tepsi, üstündeki yemekten buhar · zeytin',
+  g:c=>`${bulut(272,26,1.2,c)}<path d="M200 240 q80 -60 160 0 Z" fill="${c}"/><path d="M130 246 L430 246 Q430 262 414 262 L146 262 Q130 262 130 246 Z" fill="${c}"/><rect x="271" y="262" width="18" height="210" fill="${c}"/>${tag('b i   t e p s i',280,512,c,12)}`,col:'#6E7D3A'},
+ // 5: Yandan sığ tepsi, büyük buhar, isim altında aralıklı
+ {bg:'#E07A3A',t:'#F7F3EA',ad:'Yandan görünen tepsi, üstünden kocaman buhar · kayısı zemin',
+  g:c=>`${bulut(250,52,1.95,c)}<path d="M80 360 L480 360 L452 392 Q448 398 438 398 L122 398 Q112 398 108 392 Z" fill="${c}"/><path d="M80 360 q-30 -4 -36 16 M480 360 q30 -4 36 16" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/>
+   <text x="280" y="470" text-anchor="middle" font-family="Marcellus" font-size="64" fill="${c}">Bi Tepsi</text>${tag('e v   m u t f a ğ ı',280,510,c,6,16)}`,col:'#F7F3EA'},
+ // 6: bt monogram ince çizgi, t'den buhar
+ {bg:'#F6E3E1',t:'#3F5A24',ad:'"bt" ince monogram, t’nin tepesinden buhar · fıstık yeşili, gül zemin',
+  g:c=>`${bulut(352,36,1.05,c)}<text x="280" y="440" text-anchor="middle" font-family="Raleway" font-weight="200" font-size="280" letter-spacing="-10" fill="${c}">bt</text>${tag('b i   t e p s i',280,500,'#C9677A',12)}`,col:'#3F5A24'},
+];
+document.getElementById('s').innerHTML=V.map((v,i)=>`<div class="c" style="background:${v.bg}"><div class="no" style="color:${v.t}">${i+1}</div><svg viewBox="0 0 560 540">${v.g(v.col)}</svg><div class="ad" style="color:${v.t}">${v.ad}</div></div>`).join('');
+</script></body></html>
