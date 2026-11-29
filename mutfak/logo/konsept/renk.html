@@ -1,0 +1,39 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Raleway:wght@600;800&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box} body{background:transparent}
+.sheet{width:2160px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:24px;background:#d9dbcf}
+.c{position:relative;border-radius:24px;height:470px;display:grid;place-items:center}
+.no{position:absolute;top:20px;left:24px;font:800 24px Raleway}
+.ad{position:absolute;bottom:16px;left:0;right:0;text-align:center;font:600 19px Raleway}
+.sw{position:absolute;top:22px;right:24px;display:flex;gap:6px} .sw i{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.5)}
+svg{width:600px;height:auto;overflow:visible}
+</style></head><body><div class="sheet" id="s"></div>
+<script>
+const cx=300,cy=165;
+// tek kenar (1) veya çift kenar (9)
+function logo(o){
+ const kulp=`<path d="M42 140 q-34 25 0 50" fill="none" stroke="${o.kulp}" stroke-width="12" stroke-linecap="round"/><path d="M558 140 q34 25 0 50" fill="none" stroke="${o.kulp}" stroke-width="12" stroke-linecap="round"/>`;
+ let s='';
+ if(o.dolgu) s+=`<ellipse cx="${cx}" cy="${cy}" rx="250" ry="130" fill="${o.dolgu}"/>`;
+ if(o.cift){ s+=`<ellipse cx="${cx}" cy="${cy}" rx="250" ry="130" fill="none" stroke="${o.dis}" stroke-width="10"/><ellipse cx="${cx}" cy="${cy}" rx="236" ry="118" fill="none" stroke="${o.ic}" stroke-width="4"/><ellipse cx="${cx}" cy="${cy}" rx="222" ry="106" fill="none" stroke="${o.ic}" stroke-width="1.4" stroke-dasharray="1.5 7" stroke-linecap="round"/>`;}
+ else { s+=`<ellipse cx="${cx}" cy="${cy}" rx="250" ry="130" fill="none" stroke="${o.dis}" stroke-width="12"/><ellipse cx="${cx}" cy="${cy}" rx="226" ry="110" fill="none" stroke="${o.ic}" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>`;}
+ s+=kulp+`<text x="${cx}" y="180" text-anchor="middle" font-family="Marcellus" font-size="92" fill="${o.yazi}">Bi Tepsi</text>`;
+ s+=`<text x="${cx}" y="222" text-anchor="middle" font-family="Raleway" font-weight="800" font-size="16" letter-spacing="4" fill="${o.tag1}">EV MUTFAĞI · <tspan fill="${o.tag2||o.tag1}">MALATYA</tspan></text>`;
+ return s;
+}
+const V=[
+ {ad:'Şu anki 9: bakır + zeytin, krem zemin',bg:'#F7F3EA',t:'#6E7D3A',cift:1,dis:'#B5652F',ic:'#6E7D3A',kulp:'#B5652F',yazi:'#3D4526',tag1:'#6E7D3A',tag2:'#B5652F'},
+ {ad:'Bakır zemin, krem tepsi: en sıcak',bg:'#B5652F',t:'#F7F3EA',cift:1,dis:'#F7F3EA',ic:'#F2C9A3',kulp:'#F7F3EA',yazi:'#F7F3EA',tag1:'#F2C9A3'},
+ {ad:'Koyu zeytin zemin, bakır tepsi: premium',bg:'#2F3620',t:'#DDE3C3',cift:1,dis:'#D07A3E',ic:'#9AAB63',kulp:'#D07A3E',yazi:'#F7F3EA',tag1:'#9AAB63',tag2:'#D07A3E'},
+ {ad:'Kayısı turuncusu: canlı, iştah açıcı',bg:'#F7F3EA',t:'#3D4526',cift:0,dis:'#E8762C',ic:'#E8762C',kulp:'#E8762C',yazi:'#3D4526',tag1:'#6E7D3A'},
+ {ad:'Kayısı zemin, koyu zeytin tepsi: cesur',bg:'#E8762C',t:'#2F3620',cift:1,dis:'#2F3620',ic:'#2F3620',kulp:'#2F3620',yazi:'#2F3620',tag1:'#2F3620',tag2:'#F7F3EA'},
+ {ad:'Pekmez bordosu + bakır: geleneksel, zengin',bg:'#5E1F1F',t:'#F2C9A3',cift:1,dis:'#D9A15B',ic:'#F2C9A3',kulp:'#D9A15B',yazi:'#F7F3EA',tag1:'#D9A15B'},
+ {ad:'Çini mavisi + bakır: en sıra dışı',bg:'#F7F3EA',t:'#1E3F66',cift:1,dis:'#B5652F',ic:'#1E3F66',kulp:'#B5652F',yazi:'#1E3F66',tag1:'#1E3F66',tag2:'#B5652F'},
+ {ad:'Açık zeytin dolu tepsi, bakır kulp',bg:'#F7F3EA',t:'#3D4526',cift:1,dolgu:'#9AAB63',dis:'#B5652F',ic:'#F7F3EA',kulp:'#B5652F',yazi:'#2F3620',tag1:'#2F3620',tag2:'#F7F3EA'},
+ {ad:'Siyah + altın bakır: lüks butik',bg:'#1B1B18',t:'#D9B26A',cift:1,dis:'#D9B26A',ic:'#8C7A4E',kulp:'#D9B26A',yazi:'#F3EBDD',tag1:'#D9B26A'},
+];
+document.getElementById('s').innerHTML=V.map((v,i)=>{
+ const cols=[v.bg,v.dis,v.ic,v.yazi].filter((c,j,a)=>a.indexOf(c)==j);
+ return `<div class="c" style="background:${v.bg}"><div class="no" style="color:${v.t}">${i+1}</div><div class="sw">${cols.map(c=>`<i style="background:${c}"></i>`).join('')}</div><svg viewBox="0 0 600 330">${logo(v)}</svg><div class="ad" style="color:${v.t}">${v.ad}</div></div>`}).join('');
+</script></body></html>
