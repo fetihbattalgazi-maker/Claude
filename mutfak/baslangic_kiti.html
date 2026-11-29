@@ -38,9 +38,10 @@ section>p{max-width:65ch;color:var(--muted)}
 table{border-collapse:collapse;width:100%;min-width:420px;font-variant-numeric:tabular-nums}
 td,th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-size:15px}
 th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-td:last-child,th:last-child{text-align:right;color:var(--visne);font-weight:800;white-space:nowrap}
+table:not(.rk) td:last-child,table:not(.rk) th:last-child{text-align:right;color:var(--visne);font-weight:800;white-space:nowrap}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
 .cols>div{min-width:0}
+.rk td:last-child{text-align:right;font-weight:800;white-space:nowrap}
 .formula{margin-top:16px;padding:14px 18px;border-left:4px solid var(--fistik);background:var(--card);border-radius:0 10px 10px 0}
 ol.steps{padding-left:22px;display:grid;gap:10px;margin-top:12px;max-width:68ch}
 ol.steps b{color:var(--fg)}
@@ -91,10 +92,12 @@ ol.steps b{color:var(--fg)}
       <figure><img src="03_menu_yemek.png" alt="Ev yemekleri fiyat menüsü"><figcaption>Ev yemekleri menüsü</figcaption></figure>
       <figure><img src="05_acilis_duyurusu.png" alt="Siparişler açıldı duyurusu"><figcaption>Açılış duyurusu</figcaption></figure>
       <figure><img src="04_story_gunun_menusu.png" alt="Bugün fırında story şablonu"><figcaption>Story: bugün fırında</figcaption></figure>
+      <figure><img src="07_tanisma_paketi.png" alt="Tanışma paketi kampanya şablonu"><figcaption>Tanışma paketi / kampanya</figcaption></figure>
+      <figure><img src="08_kutu_etiketi.png" alt="Yuvarlak kutu etiketi"><figcaption>Kutu etiketi (10 cm sticker)</figcaption></figure>
     </div>
     <p class="warn">Öne çıkan kapakları:</p>
     <div class="covers">
-      <img src="06_kapak_menu.png" alt="Menü kapağı"><img src="07_kapak_siparis.png" alt="Sipariş kapağı"><img src="08_kapak_yorumlar.png" alt="Yorumlar kapağı"><img src="09_kapak_teslimat.png" alt="Teslimat kapağı"><img src="10_kapak_pastalar.png" alt="Pastalar kapağı">
+      <img src="06_kapak_menu.png" alt="Menü kapağı"><img src="06_kapak_siparis.png" alt="Sipariş kapağı"><img src="06_kapak_yorumlar.png" alt="Yorumlar kapağı"><img src="06_kapak_teslimat.png" alt="Teslimat kapağı"><img src="06_kapak_pastalar.png" alt="Pastalar kapağı"><img src="06_kapak_mutfagimiz.png" alt="Mutfağımız kapağı"><img src="06_kapak_kampanya.png" alt="Kampanya kapağı">
     </div>
   </section>
 
@@ -125,6 +128,24 @@ ol.steps b{color:var(--fg)}
       </table></div>
     </div>
     <p class="formula"><b>Fiyat ≈ (malzeme + kutu/ambalaj) × 2,5 – 3</b>. Emek, gaz/elektrik ve fire bu katsayının içinde. Katsayı 2'nin altına düşüyorsa fiyatı artır veya ürünü menüden çıkar.</p>
+  </section>
+
+  <section>
+    <h2>Rakipler: Malatya'nın lideri kim?</h2>
+    <p>Telefon ekran görüntülerinden, 29 Kasım 2026. Malatya'da evden ev yemeği satışının talebi kanıtlanmış durumda.</p>
+    <div class="tblw"><table class="rk">
+      <tr><th>Hesap</th><th>Şehir</th><th>Takipçi</th></tr>
+      <tr><td>@usta_ev_yemekleri_malatya · evden, 1.874 gönderi</td><td>Malatya</td><td>30,4 bin</td></tr>
+      <tr><td>@fenomenev · dükkân + butik pasta</td><td>Malatya</td><td>7.302</td></tr>
+      <tr><td>@melomevyemekleri_ · restoran</td><td>Elazığ</td><td>4.859</td></tr>
+      <tr><td>@ev_yemeklerim41 · evden, kişisel marka</td><td>İstanbul</td><td>2.880</td></tr>
+      <tr><td>@gurme_ev_yemekleri24 · evden, logolu kampanyalar</td><td>Dubai</td><td>1.989</td></tr>
+    </table></div>
+    <div class="cols" style="margin-top:20px">
+      <div><p><b>Liderin güçlü yanı:</b> Yöresel ve geniş ürün yelpazesi (içli köfte, kiraz yaprağı sarması, kömbe, karın bumbar, reçel), neredeyse her gün Reels, süreç videoları, şehir dışına gönderim, sabitlenmiş TV röportajı ve memnuniyet öne çıkanı.</p></div>
+      <div><p><b>Liderin boşluğu:</b> Logo ve marka yok, şeffaf plastik kaplar ve dağınık çekimler, görselde fiyat yok, pasta ikinci planda. Biz aynı yöresel ürünleri marka, temiz fotoğraf, açık fiyat ve paketlerle sunarak ayrışırız.</p></div>
+    </div>
+    <p class="formula"><b>Diğerlerinden aldıklarımız:</b> "X alana Y hediye" kampanyaları ve kaplarda isimli etiket (@ev_yemeklerim41), hijyen için "temizlik" öne çıkanı, tasarımlı "tanışma paketi" afişleri (@gurme_ev_yemekleri24). Bunlar için kampanya şablonu, kutu etiketi ve iki yeni kapak eklendi.</p>
   </section>
 
   <section>

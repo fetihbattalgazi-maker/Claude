@@ -43,6 +43,50 @@ Instagram doğrudan taranamadı (giriş duvarı, ağ erişimi yok). Takipçi say
 - **İmza ürün:** Kaymaklı kayısı tatlısı ve kayısılı pasta, her hafta Reels'te.
 - **Profil:** Adda "Malatya" geçsin (ör. @gunkurusu.malatya). Bio'da DM + WhatsApp ve teslimat bölgesi.
 
+## Ekran görüntüsü incelemesi (29 Kasım 2026, telefondan)
+
+| Hesap | Şehir | Takipçi | Gönderi | Tür |
+|---|---|---|---|---|
+| @usta_ev_yemekleri_malatya | Malatya | 30,4 bin | 1.874 | Evden; **Malatya'nın lideri** |
+| @fenomenev | Malatya | 7.302 | 284 | Dükkân (Fahrikayahan) + butik pasta |
+| @melomevyemekleri_ | Elazığ | 4.859 | 37 | Restoran, mavi tikli |
+| @ev_yemeklerim41 | İstanbul | 2.880 | 602 | Evden, mavi tikli, kişisel marka |
+| @gurme_ev_yemekleri24 | Dubai | 1.989 | 331 | Evden, logolu, tasarımlı kampanyalar |
+
+### Lider: @usta_ev_yemekleri_malatya (30 bin)
+- **Ürünler yöresel ve geniş:** içli köfte, kiraz yaprağı sarması, yaprak sarma, kömbe, pasta, tatlı, reçel,
+  karın bumbar. Hammadde de satıyor ("Tokat yaprağımız satışta").
+- **3–4 gün önceden sipariş**, **şehir dışına gönderim**. Bio'da WhatsApp butonu.
+- **Hacim:** 1.874 gönderi, neredeyse hepsi Reels. Süreç videoları (elde içli köfte yuvarlama), ürünlerin
+  kaplarda dizildiği "sipariş hazır" çekimleri.
+- **Güven:** Sabitlenmiş gönderi bir TV röportajı. Öne çıkanlar: siparişler, memnuniyet (müşteri mesajları),
+  tarifler, müthiş lezzetler.
+- **Zayıf yanı:** Logo ve marka yok; şeffaf plastik kaplar, dağınık arka plan, aynı süs kabakları; görselde fiyat
+  yok. Pasta tarafı ikincil.
+
+### Diğerlerinden alınacaklar
+- **Kampanya mekaniği (@ev_yemeklerim41):** "3 kg sarma alana 1 kg hediye", "35 içli köfte alana 5 hediye",
+  "2 kg sarma + 20 içli köfte alana 5 cheesecake". Sabitlenmiş kampanya gönderisi.
+- **Güven öne çıkanı (@ev_yemeklerim41):** "temizlik" öne çıkanı ile mutfağın hijyenini gösteriyor; kaplarda isim,
+  telefon ve "afiyet şifa olsun" etiketi; kişisel sohbet Reels'leri.
+- **Paket ve tasarım (@gurme_ev_yemekleri24):** Logolu kimlik, "Tanışma paketi Menü 1 / Menü 2", "Kaçmaz ekonomik
+  paket" gibi fiyatlı, tasarımlı kampanya afişleri. Takipçisi az ama görsel olarak en profesyoneli.
+- **Dükkân hesapları (@fenomenev, @melom):** Takipçi dükkândan geliyor, gönderi az. Bizim modelimize uymuyor.
+
+### Sonuç: konumlanmamız
+Malatya'da talep kanıtlanmış (lider evden 30 bin takipçi). Lider "bol, yöresel, samimi" ama markasız.
+Biz **aynı yöresel ürünleri marka, temiz fotoğraf, şeffaf fiyat ve paketlerle** sunarak ayrışırız. Pasta tarafı
+liderde zayıf; kayısılı imza ürünlerle burayı alırız.
+
+### Bu incelemeyle eklenenler
+- Şablon: **Tanışma paketi / kampanya** (`07_tanisma_paketi.png`), **kutu etiketi** (`08_kutu_etiketi.png`,
+  10 cm yuvarlak sticker; ürün, üretim, son tüketim ve alerjen alanları yasal etiket ihtiyacını da karşılar).
+- Öne çıkanlara **Mutfağımız** (hijyen) ve **Kampanya** kapakları.
+- Menüye aday ürünler: Malatya kömbesi, kiraz yaprağı sarması, kayısı reçeli; şehir dışına kargo (dondurulmuş
+  içli köfte ve mantı) ikinci aşamada.
+- İçerik: haftada 1 süreç Reels'i (elde içli köfte, mantı açma), "sipariş hazır" kutulama videosu, müşteri
+  mesajlarını memnuniyet öne çıkanında toplama.
+
 ## Kaynaklar
 - Malatya hesapları: instagram.com/cennetevyemekleri44, /sweetnes.butik.pasta, /damaktadievyemeklerimalatya,
   /malatya_butik_pasta, /malatyayoreselevyemekleri; armut.com/yesilyurt-pasta; creamolivia.com
