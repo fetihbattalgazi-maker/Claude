@@ -8,7 +8,7 @@ const pngDir = path.join(__dirname, 'png');
 fs.mkdirSync(pngDir, { recursive: true });
 
 // Hedef genişlikler (px). Profil fotoğrafı Instagram için 1080.
-const widths = { yatay: 2400, dikey: 1800, profil: 1080, amblem: 1024, muhur: 1200 };
+const widths = { logo: 2400, profil: 1080, sticker: 1200 };
 
 (async () => {
   const browser = await chromium.launch();
