@@ -42,7 +42,7 @@ The current format pairs English narration with Turkish subtitles, which serves 
   in creator thumbnails, without a person): `make_frame(..., cta_at=<end of last sentence + 0.45>)` and
   `make_timeline(..., end_pad=CTA_LEN + 0.2)`. A circular wipe opens a dark stage, the YouTube icon drops in, then a
   white bar (logo avatar, "LogicCoreLab" typed in, "SCIENCE • SPACE • TECH", red SUBSCRIBE button, bell) flies in
-  tilted and settles. A mouse cursor clicks SUBSCRIBE (shine sweep, ripple, confetti, gray "SUBSCRIBED") and then the
+  tilted and settles over the channel's navy grid backdrop (cyan + red glows, floating particles; not black, so it does not read as "video over"). A mouse cursor clicks SUBSCRIBE (shine sweep, ripple, confetti, gray "SUBSCRIBED") and then the
   bell (fills + rings). The YouTube icon is drawn unmodified in its brand colours (`engine.yt_icon`), only to point
   viewers to the channel. Pass the same `cta_at` to `autoscore.make` for the click and bell sounds.
 

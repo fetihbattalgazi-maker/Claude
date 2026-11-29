@@ -1,6 +1,6 @@
 """LogicCoreLab shorts engine: 4K vertical (2160x3840) frame renderer with brand look,
 animated Turkish subtitles and parallel chunked encoding. Design coordinates are 1080x1920."""
-import math, os, subprocess, sys
+import math, os, random, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -326,16 +326,34 @@ def _cursor(d, x, y, sc=1.0, alpha=1.0):
     A = int(255 * alpha); k = 1.5 * sc
     poly = [(P(x + px * k), P(y + py * k)) for px, py in pts]
     d.polygon(poly, fill=(255, 255, 255, A), outline=(10, 10, 10, A), width=P(4))
+_STAGE = [None]
+_br = random.Random(5); _BOKEH = [(_br.uniform(40, 1040), _br.uniform(0, 1920), _br.uniform(6, 22), _br.uniform(0.6, 1.6), _br.uniform(0, 6.28)) for _ in range(26)]
+def _cta_stage():
+    """End-card backdrop: the channel's navy grid background with a cyan glow behind the bar and a red one behind the YouTube icon."""
+    if _STAGE[0] is None:
+        st = bg().convert('RGBA'); g = Image.new('RGBA', (W // 8, H // 8), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+        gd.ellipse([W // 8 * 0.0, H // 8 * 0.47, W // 8 * 1.0, H // 8 * 0.68], fill=(0, 190, 255, 95))
+        gd.ellipse([W // 8 * 0.3, H // 8 * 0.32, W // 8 * 0.7, H // 8 * 0.47], fill=(255, 40, 40, 70))
+        g = g.filter(ImageFilter.GaussianBlur(22)).resize((W, H), Image.BILINEAR)
+        _STAGE[0] = Image.alpha_composite(st, g).convert('RGB')
+    return _STAGE[0]
 def cta(fr, lt):
     """End card v3: YouTube-style subscribe bar (owner's reference), cursor clicks SUBSCRIBE then the bell."""
     d = ImageDraw.Draw(fr, 'RGBA')
-    r = 2300 * eio(prog(lt, 0, 0.4))
-    d.ellipse([P(540 - r), P(960 - r), P(540 + r), P(960 + r)], fill=(12, 12, 16, 245))
+    r = 2300 * eio(prog(lt, 0, 0.45))
+    if r > 1:
+        m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).ellipse([P(540 - r), P(960 - r), P(540 + r), P(960 + r)], fill=255)
+        fr.paste(_cta_stage(), (0, 0), m)
+        d.ellipse([P(540 - r), P(960 - r), P(540 + r), P(960 + r)], outline=(0, 200, 255, int(200 * (1 - prog(lt, 0.3, 0.2)))), width=P(10))
+    for k, (bx0, by0, br, sp, ph) in enumerate(_BOKEH):
+        yy = (by0 - lt * sp * 60) % 1920; a = 0.5 + 0.5 * math.sin(lt * 2 + ph)
+        col = (0, 200, 255) if k % 3 else (255, 70, 70)
+        d.ellipse([P(bx0 - br), P(yy - br), P(bx0 + br), P(yy + br)], fill=col + (int(60 * a * prog(lt, 0.2, 0.4)),))
     # YouTube icon drops in above the bar
     u = prog(lt, 0.12, 0.5)
     if u > 0:
         yt_icon(d, 540, 760 - 420 * (1 - back(u)) + 6 * math.sin(lt * 3), 230)
-        txt(d, "DON'T MISS THE NEXT ONE", 540, 900, 40, (200, 200, 210), prog(lt, 0.5, 0.3), stroke=0)
+        txt(d, "DON'T MISS THE NEXT ONE", 540, 900, 42, WHITE, prog(lt, 0.5, 0.3), stroke=4, shadow=True)
     # the bar flies in tilted and settles
     cx, cy, cw, ch = CTA_CARD; e = prog(lt, 0.25, 0.6)
     if e > 0:
