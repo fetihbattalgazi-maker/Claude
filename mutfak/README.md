@@ -2,7 +2,7 @@
 
 Evde üretilen pasta, kek, kurabiye ve ev yemeklerinin Instagram (DM + WhatsApp Business) üzerinden Malatya
 merkezde (Yeşilyurt, Battalgazi) satışı. Sıfırdan başlangıç: Kasım 2026. Marka ismi henüz seçilmedi;
-şablonlarda çalışma ismi "Bir Tepsi" kullanılıyor.
+marka adı **Bi Tepsi** (slogan: "Tepsi boş dönmez", kullanıcı adı önerisi @bitepsi.malatya).
 
 ## Klasör
 - `sablon/sablonlar.html`: Instagram şablonları (gönderi 1080×1350, story 1080×1920, öne çıkan kapakları).
@@ -22,10 +22,10 @@ merkezde (Yeşilyurt, Battalgazi) satışı. Sıfırdan başlangıç: Kasım 202
 Yazı tipleri (Google Fonts, Türkçe destekli): Playfair Display (başlık ve italik notlar), Manrope (metin).
 Logo damgası: üstten görünen tepsi (dış halka, dövme bakır çizgisi, üç içli köfte).
 
-## İsim adayları: tepsi ailesi (beraber seçilecek)
+## İsim: Bi Tepsi
 Slogan: **Tepsi boş dönmez.** Görsel karşılaştırma: `sablon/out/00_isim_adaylari.png`.
-Bir Tepsi · Bakır Tepsi · Dolu Tepsi · Tepsi Dolusu · Komşu Tepsisi · Sini · Kayısılı Tepsi · Annemin Tepsisi ·
-Tepsiden. Kısa liste: **Bir Tepsi** (samimi) ve **Bakır Tepsi** (kurumsal). Instagram kullanıcı adı ve
+Bi Tepsi (seçildi) · Bakır Tepsi · Dolu Tepsi · Tepsi Dolusu · Komşu Tepsisi · Sini · Kayısılı Tepsi · Annemin Tepsisi ·
+Tepsiden. Seçilen: **Bi Tepsi**. Instagram kullanıcı adı ve
 TÜRKPATENT kaydı ayrıca kontrol edilmeli.
 
 ## Fiyat menüsü (başlangıç önerisi, Kasım 2026)
