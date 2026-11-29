@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 const path = require('path');
 const fs = require('fs');
 
-const ad = process.argv[2] || 'Gün Kurusu';
+const ad = process.argv[2] || "Bir Tepsi";
 const out = path.join(__dirname, 'out');
 fs.mkdirSync(out, { recursive: true });
 
