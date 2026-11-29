@@ -3,7 +3,7 @@
 Yazılar fontTools ile vektöre (path) çevrilir; SVG'ler font gerektirmez, matbaaya ve tabelaya doğrudan gider.
 Kullanım: python3 mutfak/logo/logo.py   ->  mutfak/logo/svg/*.svg
 PNG için ardından: node mutfak/logo/render.js
-Fontlar (SIL Open Font License): Playfair Display, Manrope (Google Fonts), fonts/ klasöründe.
+Fontlar (SIL Open Font License): Marcellus (başlık), Raleway (etiket), fonts/ klasöründe.
 """
 import math
 import os
@@ -21,10 +21,10 @@ C = dict(yesil='#9AAB63', koyu='#3D4526', zeytin='#6E7D3A', adacayi='#DDE3C3',
          krem='#F7F3EA', bakir='#B5652F', bakir_acik='#D9895A')
 
 FONTS = {k: TTFont(os.path.join(HERE, 'fonts', f)) for k, f in
-         dict(baslik='pf700.woff', italik='pf500i.woff', etiket='mr800.woff').items()}
+         dict(baslik='marcellus.woff', italik='marcellus.woff', etiket='rw800.woff').items()}
 
-# Playfair'de bu çiftler sıkı durmalı (font birimi, 1000 em).
-KERN = {('T', 'e'): -45, ('B', 'ı'): -5, ('B', 'i'): -5}
+# Marcellus'ta bu çiftler sıkı durmalı (font birimi, 2048 em).
+KERN = {('T', 'e'): -70}
 
 
 def _glyph(font, ch):
@@ -63,7 +63,7 @@ def text_paths(fontkey, text, size, x=0.0, y=0.0, tracking=0.0, tittle_color=Non
                 sub = RecordingPen()
                 sub.value = cont
                 sub.replay(bp)
-                target = accent if bp.bounds and bp.bounds[1] > 450 else main
+                target = accent if bp.bounds and bp.bounds[1] > font['OS/2'].sxHeight * 1.02 else main
                 sp = SVGPathPen(gs)
                 sub.replay(TransformPen(sp, (s, 0, 0, -s, tx * s, y)))
                 target.append(sp.getCommands())
@@ -87,6 +87,10 @@ def text_svg(fontkey, text, size, x, y, fill, tracking=0.0, tittle_color=None, a
     return out + '</g>', w
 
 
+MOTIF = os.environ.get('MOTIF', 'kofte')  # 'kofte' veya 'trilece'
+_MID = 0
+
+
 def mark(cx, cy, r, color, bg=None, accent=None):
     """Amblem: üstten görünen bakır tepsi, dövme kenar ve içinde üç içli köfte. r = dış yarıçap."""
     k = r / 50.0
@@ -101,10 +105,27 @@ def mark(cx, cy, r, color, bg=None, accent=None):
     for i in range(28):
         a = 2 * math.pi * i / 28
         out.append(f'<circle cx="{cx + 33.2*k*math.cos(a):.2f}" cy="{cy + 33.2*k*math.sin(a):.2f}" r="{1.15*k:.2f}" fill="{color}"/>')
-    # üç içli köfte: uçları sivri badem formu
-    kofte = 'M -11.5 0 C -8 -9.6, 8 -9.6, 11.5 0 C 8 9.6, -8 9.6, -11.5 0 Z'
-    for (dx, dy, rot) in ((0, -8.6, 0), (-12.6, 7.4, 0), (12.6, 7.4, 0)):
-        out.append(f'<path d="{kofte}" fill="{accent}" transform="translate({cx + dx*k:.2f} {cy + dy*k:.2f}) rotate({rot}) scale({k:.3f})"/>')
+    if MOTIF == 'trilece':
+        # trileçe karamelinin taranmış deseni: karamel disk, üstünde kremanın dalgalı çizgileri (maske ile oyulur)
+        global _MID
+        _MID += 1
+        mid = f'tr{_MID}'
+        rr = 27 * k
+        out.append(f'<defs><mask id="{mid}"><rect x="{cx-rr-2}" y="{cy-rr-2}" width="{2*rr+4}" height="{2*rr+4}" fill="#fff"/>')
+        for j in range(-3, 4):
+            yy = cy + j * 7.2 * k
+            pts = []
+            for t in range(0, 61):
+                xx = cx - rr - 4 + (2 * rr + 8) * t / 60
+                ph = 1 if j % 2 else -1
+                pts.append(f'{xx:.2f},{yy + ph * 2.1 * k * math.sin((xx - cx) / (5.2 * k)):.2f}')
+            out.append(f'<polyline points="{" ".join(pts)}" fill="none" stroke="#000" stroke-width="{1.7*k:.2f}" stroke-linecap="round"/>')
+        out.append(f'</mask></defs><circle cx="{cx}" cy="{cy}" r="{rr:.2f}" fill="{accent}" mask="url(#{mid})"/>')
+    else:
+        # üç içli köfte: uçları sivri badem formu
+        kofte = 'M -11.5 0 C -8 -9.6, 8 -9.6, 11.5 0 C 8 9.6, -8 9.6, -11.5 0 Z'
+        for (dx, dy, rot) in ((0, -8.6, 0), (-12.6, 7.4, 0), (12.6, 7.4, 0)):
+            out.append(f'<path d="{kofte}" fill="{accent}" transform="translate({cx + dx*k:.2f} {cy + dy*k:.2f}) rotate({rot}) scale({k:.3f})"/>')
     return ''.join(out)
 
 

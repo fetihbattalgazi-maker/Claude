@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Instagram Şablonları</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Raleway:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap">
 <style>
 /* Renk paleti: açık zeytin, koyu zeytin, zeytin çiçeği, krem, bakır vurgu. Ayrıntı: mutfak/README.md */
 :root{
@@ -13,9 +13,9 @@
   --zeytin:#6E7D3A;   /* ikincil vurgu, etiketler */
   --krem:#F7F3EA;     /* açık zemin */
   --bakir:#B5652F;    /* fiyat rozeti ve küçük vurgular: bakır tepsi */
-  --display:'Playfair Display', Georgia, serif;
-  --body:'Manrope', 'Segoe UI', Arial, sans-serif;
-  --el:'Playfair Display', Georgia, serif;
+  --display:'Marcellus', 'Raleway', Georgia, serif;  /* ₺ işareti Raleway'den gelir */
+  --body:'Raleway', 'Segoe UI', Arial, sans-serif;
+  --el:'Raleway', 'Segoe UI', Arial, sans-serif;  /* italik notlar */
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:transparent;display:flex;flex-wrap:wrap;gap:40px;padding:40px;font-family:var(--body);color:var(--koyu)}
@@ -42,10 +42,10 @@ body{background:transparent;display:flex;flex-wrap:wrap;gap:40px;padding:40px;fo
 #urun .foto{left:0;top:0;width:1080px;height:860px}
 #urun .kart{position:absolute;left:64px;right:64px;top:800px;background:var(--krem);border-radius:36px 36px 0 0;padding:56px 56px 0}
 #urun .etiket{font-family:var(--el);font-style:italic;font-size:40px;color:var(--zeytin);line-height:1}
-#urun h1{font-family:var(--display);font-weight:600;font-size:84px;line-height:1.02;margin-top:8px}
+#urun h1{font-family:var(--display);font-weight:400;font-size:84px;line-height:1.02;margin-top:8px}
 #urun .detay{font-size:30px;margin-top:22px;color:rgba(61,69,38,.8)}
 #urun .fiyat{position:absolute;right:64px;top:700px;width:220px;height:220px;border-radius:50%;background:var(--bakir);color:#fff;display:grid;place-items:center;text-align:center;transform:rotate(-8deg);box-shadow:0 10px 30px rgba(61,69,38,.25);z-index:2}
-#urun .fiyat b{font-family:var(--display);font-size:62px;font-weight:400;display:block;line-height:1}
+#urun .fiyat b{font-family:var(--body);font-size:58px;font-weight:800;display:block;line-height:1}
 #urun .fiyat small{font-size:22px;font-weight:800;letter-spacing:.08em}
 #urun .ust{position:absolute;left:48px;top:44px;background:var(--krem);border-radius:60px;padding:12px 26px 12px 12px}
 #urun .ust .damga{width:58px;height:58px;font-size:30px}
@@ -54,14 +54,14 @@ body{background:transparent;display:flex;flex-wrap:wrap;gap:40px;padding:40px;fo
 /* 2-3: menü */
 .menu{padding:76px 80px 0}
 .menu .bas{display:flex;justify-content:space-between;align-items:flex-start}
-.menu h1{font-family:var(--display);font-weight:600;font-size:96px;line-height:1;margin-top:44px}
+.menu h1{font-family:var(--display);font-weight:400;font-size:96px;line-height:1;margin-top:44px}
 .menu .not{font-family:var(--el);font-style:italic;font-size:34px;color:var(--bakir);margin-top:4px}
 .menu ul{list-style:none;margin-top:34px;display:flex;flex-direction:column;gap:14px}
 .menu li{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:18px}
 .menu li .u{font-size:34px;font-weight:800;display:flex;align-items:baseline;gap:16px}
 .menu li .u::after{content:"";flex:1;border-bottom:3px dotted rgba(61,69,38,.3);transform:translateY(-8px)}
 .menu li .o{font-size:24px;font-weight:600;color:rgba(61,69,38,.62);grid-column:1;margin-top:-16px}
-.menu li .f{font-family:var(--display);font-size:40px;color:var(--bakir);white-space:nowrap}
+.menu li .f{font-family:var(--body);font-weight:700;font-size:40px;color:var(--bakir);white-space:nowrap}
 .menu li.imza .u{color:var(--koyu)}
 .menu li.imza .u span{background:var(--zeytin);color:#fff;font-size:18px;letter-spacing:.12em;padding:5px 12px;border-radius:30px;text-transform:uppercase;transform:translateY(-6px)}
 .menu .dipnot{position:absolute;left:80px;right:80px;bottom:126px;font-size:24px;color:rgba(61,69,38,.7);line-height:1.45;border-top:3px solid var(--adacayi);padding-top:20px}
@@ -78,11 +78,11 @@ body{background:transparent;display:flex;flex-wrap:wrap;gap:40px;padding:40px;fo
 #story{background:var(--yesil)}
 #story .ic{position:absolute;inset:0;padding:150px 80px}
 #story .gun{font-family:var(--el);font-style:italic;font-size:56px;color:var(--koyu)}
-#story h1{font-family:var(--display);font-weight:600;font-size:132px;line-height:.95;color:var(--koyu);margin-top:10px}
+#story h1{font-family:var(--display);font-weight:400;font-size:132px;line-height:.95;color:var(--koyu);margin-top:10px}
 #story .foto{left:80px;right:80px;top:640px;height:620px;border-radius:40px;background-color:var(--adacayi)}
 #story ul{list-style:none;position:absolute;left:80px;right:80px;top:1320px;display:flex;flex-direction:column;gap:14px}
 #story li{background:var(--krem);border-radius:22px;padding:22px 30px;display:flex;justify-content:space-between;font-size:36px;font-weight:800}
-#story li i{font-style:normal;color:var(--bakir);font-family:var(--display);font-weight:400}
+#story li i{font-style:normal;color:var(--bakir);font-family:var(--body);font-weight:800}
 #story .cta{position:absolute;left:80px;right:80px;bottom:150px;background:var(--koyu);color:var(--krem);border-radius:80px;text-align:center;padding:30px;font-size:38px;font-weight:800}
 #story .marka{position:absolute;left:80px;top:70px}
 #story .marka .ad{color:var(--koyu);font-size:36px}
@@ -95,8 +95,8 @@ body{background:transparent;display:flex;flex-wrap:wrap;gap:40px;padding:40px;fo
 #duyuru .marka .ad{color:var(--koyu)}
 #duyuru .marka .damga{background:var(--koyu);color:var(--adacayi)}
 #duyuru .marka .alt{color:var(--koyu)}
-#duyuru h1{font-family:var(--display);font-weight:600;font-size:150px;line-height:.95;margin-top:520px}
-#duyuru h1 em{font-style:italic;color:var(--adacayi)}
+#duyuru h1{font-family:var(--display);font-weight:400;font-size:150px;line-height:.95;margin-top:520px}
+#duyuru h1 em{font-style:normal;color:var(--adacayi)}
 #duyuru p{font-size:36px;line-height:1.4;margin-top:34px;max-width:860px;color:rgba(247,243,234,.85)}
 #duyuru .rozetler{display:flex;gap:16px;margin-top:44px;flex-wrap:wrap}
 #duyuru .rozetler span{border:3px solid var(--adacayi);border-radius:60px;padding:12px 26px;font-size:28px;font-weight:800;color:var(--adacayi)}
@@ -107,8 +107,8 @@ body{background:transparent;display:flex;flex-wrap:wrap;gap:40px;padding:40px;fo
 
 /* 7: tanışma paketi / kampanya */
 #paket .ic{position:absolute;inset:0;padding:76px 80px}
-#paket h1{font-family:var(--display);font-weight:600;font-size:104px;line-height:.98;margin-top:46px}
-#paket h1 em{font-style:italic;color:var(--zeytin)}
+#paket h1{font-family:var(--display);font-weight:400;font-size:104px;line-height:.98;margin-top:46px}
+#paket h1 em{font-style:normal;color:var(--zeytin)}
 #paket .not{font-family:var(--el);font-style:italic;font-size:36px;color:var(--zeytin);margin-top:8px}
 #paket .kalemler{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:44px}
 #paket .kalem{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 6px 20px rgba(61,69,38,.08)}
@@ -117,8 +117,8 @@ body{background:transparent;display:flex;flex-wrap:wrap;gap:40px;padding:40px;fo
 #paket .kalem p{padding:18px 20px 22px;font-size:27px;font-weight:800;line-height:1.2}
 #paket .kalem p small{display:block;font-size:22px;font-weight:600;color:rgba(61,69,38,.6);margin-top:4px}
 #paket .fiyatlar{display:flex;align-items:center;gap:28px;margin-top:46px}
-#paket .eski{font-size:44px;color:rgba(61,69,38,.5);text-decoration:line-through;font-family:var(--display)}
-#paket .yeni{background:var(--bakir);color:#fff;font-family:var(--display);font-size:84px;padding:10px 40px;border-radius:24px;transform:rotate(-2deg)}
+#paket .eski{font-size:42px;color:rgba(61,69,38,.5);text-decoration:line-through;font-family:var(--body);font-weight:600}
+#paket .yeni{background:var(--bakir);color:#fff;font-family:var(--body);font-weight:800;font-size:84px;padding:10px 40px;border-radius:24px;transform:rotate(-2deg)}
 #paket .hediye{margin-top:30px;font-size:30px;font-weight:800;color:var(--koyu);background:var(--adacayi);display:inline-block;padding:14px 26px;border-radius:40px}
 
 /* 8: kutu etiketi (sticker, 10 cm baskı için 1181 px) */

@@ -19,7 +19,7 @@ marka adı **Bi Tepsi** (slogan: "Tepsi boş dönmez", kullanıcı adı önerisi
 | Krem | `#F7F3EA` | Açık zemin |
 | Bakır | `#B5652F` | Fiyat rozeti, alt başlık |
 
-Yazı tipleri (Google Fonts, Türkçe destekli): Playfair Display (başlık ve italik notlar), Manrope (metin).
+Yazı tipleri (Google Fonts, Türkçe destekli): Marcellus (logo ve başlıklar), Raleway (metin, fiyatlar, notlar). Marcellus'ta ₺ yok ve sıfırı O harfine benzediği için fiyatlar Raleway ile yazılır.
 Logo damgası: üstten görünen tepsi (dış halka, dövme bakır çizgisi, üç içli köfte).
 
 ## İsim: Bi Tepsi
@@ -33,7 +33,7 @@ TÜRKPATENT kaydı ayrıca kontrol edilmeli.
 - Amblem: üstten bakır tepsi, dövme kenar, üç içli köfte. "i" noktaları bakır.
 - Sürümler: yatay (açık / koyu / beyaz), dikey sloganlı (açık / koyu), Instagram profil 1080×1080,
   amblem (açık / koyu / beyaz / uygulama ikonu), yuvarlak mühür (kutu sticker'ı).
-- Fontlar `logo/fonts/` (Playfair Display, Manrope; SIL Open Font License).
+- Fontlar `logo/fonts/` (Marcellus, Raleway; SIL Open Font License).
 
 ## Fiyat menüsü (başlangıç önerisi, Kasım 2026)
 Malatya pastanelerinde yaş pasta online 1.100–2.565 ₺ aralığında. Ev ürünü bu aralığın alt-orta bandından
