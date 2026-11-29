@@ -216,46 +216,67 @@ def subs_from(EN, TR, T, D, lang='tr'):
         for p_ in parts:
             b = a + (end - T[i]) * len(p_) / tot; items.append((a, b, p_)); a = b
     return build_subs(items, lang)
-# ---------- end card: like / comment / save / subscribe ----------
+# ---------- end card: YouTube-style Like / Comment / Save / Subscribe ----------
+# Buttons follow YouTube's dark-theme look (#272727 pills, white Subscribe pill) using Google's Material Symbols
+# (Apache 2.0, shorts/assets/ui) and Roboto. No YouTube logo or trademark artwork is used.
 CTA_LEN = 2.6
 CTA_TAPS = [0.55, 0.95, 1.35, 1.75]
-CTA_BTNS = [('like', 'LIKE', 'LIKED', 300, 1000, (62, 130, 246)), ('comment', 'COMMENT', 'COMMENT', 780, 1000, (62, 130, 246)),
-            ('save', 'SAVE', 'SAVED', 300, 1170, (245, 184, 64)), ('bell', 'SUBSCRIBE', 'SUBSCRIBED', 780, 1170, (90, 94, 110))]
+YT_PILL = (39, 39, 39); YT_TEXT = (241, 241, 241); YT_SUB = (241, 241, 241)
+CTA_BTNS = [('thumb_up', 'Like', 'Liked', 300, 1000), ('chat_bubble', 'Comment', 'Comment', 780, 1000),
+            ('bookmark', 'Save', 'Saved', 300, 1170), ('notifications', 'Subscribe', 'Subscribed', 780, 1170)]
+_ui, _rob = {}, {}
+def _ui_icon(name, filled, px):
+    key = (name, filled, px)
+    if key not in _ui:
+        im = Image.open(os.path.join(HERE, 'assets', 'ui', f"{name}{'_fill1' if filled else ''}_24px.png")).convert('RGBA')
+        _ui[key] = im.resize((px, px), Image.LANCZOS)
+    return _ui[key]
+def _roboto(sz):
+    k = max(2, int(sz * S))
+    if k not in _rob:
+        f = ImageFont.truetype(os.path.join(HERE, 'assets', 'ui', 'Roboto.ttf'), k)
+        try: f.set_variation_by_name('Medium')
+        except Exception: pass
+        _rob[k] = f
+    return _rob[k]
 _cta_loaded = [False]
 def cta(fr, lt):
-    """Animated end card drawn over the last scene; lt = seconds since the card started."""
+    """YouTube-style animated end card drawn over the last scene; lt = seconds since the card started."""
     if not _cta_loaded[0]:
-        for n, c in [('like', '1f44d'), ('comment', '1f4ac'), ('save', '1f516'), ('bell', '1f514'), ('hand', '1f446')]: load_icon(n, c)
-        _cta_loaded[0] = True
+        load_icon('hand', '1f446'); _cta_loaded[0] = True
     d = ImageDraw.Draw(fr, 'RGBA')
-    d.rectangle([0, 0, W, H], fill=(6, 8, 22, int(242 * eio(prog(lt, 0, 0.3)))))
+    d.rectangle([0, 0, W, H], fill=(15, 15, 15, int(242 * eio(prog(lt, 0, 0.3)))))
     logo(fr, 'mark', 540, 540, 300 * back(prog(lt, 0.05, 0.4)))
     logo(fr, 'word', 540, 780, 560 * back(prog(lt, 0.15, 0.4)))
-    for k, (ic, lab, done, x, y, onc) in enumerate(CTA_BTNS):
+    for k, (ic, lab, done, x, y) in enumerate(CTA_BTNS):
         s = back(prog(lt, 0.2 + k * 0.07, 0.35))
         if s <= 0.01: continue
         tap = CTA_TAPS[k]; on = lt >= tap + 0.05
-        bump = 1 + 0.12 * math.sin(math.pi * clamp((lt - tap) / 0.25)) if lt >= tap else 1
-        w, h = 430 * s * bump, 130 * s * bump
-        base = RED if ic == 'bell' else (40, 44, 62)
-        col = onc if on else base
-        d.rounded_rectangle([P(x - w / 2), P(y - h / 2), P(x + w / 2), P(y + h / 2)], radius=P(h / 2), fill=col + (255,))
-        ang = 18 * math.sin((lt - tap) * 30) * max(0, 1 - (lt - tap) / 0.8) if (ic == 'bell' and on) else 0
-        isz = 78 * s * bump
-        if ang:
-            im = _raw['bell'].resize((max(4, int(isz * S)),) * 2, Image.LANCZOS).rotate(ang, resample=Image.BICUBIC)
-            fr.paste(im, (P(x - w / 2 + 70 * s) - im.width // 2, P(y) - im.height // 2), im)
-        else: icon(fr, ic, x - w / 2 + 70 * s, y, isz)
+        bump = 1 + 0.08 * math.sin(math.pi * clamp((lt - tap) / 0.22)) if lt >= tap else 1
+        sub = ic == 'notifications'
+        bgc = (YT_SUB if not on else YT_PILL) if sub else YT_PILL
+        fgc = (15, 15, 15) if (sub and not on) else YT_TEXT
+        w, h = 420 * s * bump, 116 * s * bump
+        d.rounded_rectangle([P(x - w / 2), P(y - h / 2), P(x + w / 2), P(y + h / 2)], radius=P(h / 2), fill=bgc + (255,))
         lab_ = done if on else lab
-        fs = min(40, int(250 / max(1, text_w(d, lab_, 40)) * 40)) * s * bump
-        txt(d, lab_, x + 35 * s, y, fs, WHITE)
-    seq = [(540, 1450)] + [(x + 120, y + 70) for _, _, _, x, y, _ in CTA_BTNS]
+        f = _roboto(44 * s * bump); tw = d.textlength(lab_, font=f) / S
+        show_icon = not sub or on
+        isz = int(60 * s * bump * S); gap = 18 * s
+        total = tw + ((isz / S) + gap if show_icon else 0); x0 = x - total / 2
+        if show_icon:
+            im = _ui_icon(ic, on, max(4, isz))
+            if sub and on:
+                ang = 16 * math.sin((lt - tap) * 30) * max(0, 1 - (lt - tap) / 0.8)
+                if abs(ang) > 0.3: im = im.rotate(ang, resample=Image.BICUBIC)
+            fr.paste(im, (P(x0), P(y) - im.height // 2), im); x0 += isz / S + gap
+        d.text((P(x0), P(y)), lab_, font=f, fill=fgc + (255,), anchor='lm')
+    seq = [(540, 1450)] + [(x + 120, y + 70) for _, _, _, x, y in CTA_BTNS]
     times = [0.2] + CTA_TAPS
     if lt > 0.2:
         k = max(i for i in range(len(times)) if times[i] <= lt)
         if k < len(seq) - 1:
-            u = eio(clamp((lt - times[k]) / (times[k + 1] - times[k]) * 1.6)); (x0, y0), (x1, y1) = seq[k], seq[k + 1]
-            hx, hy = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
+            u = eio(clamp((lt - times[k]) / (times[k + 1] - times[k]) * 1.6)); (xa, ya), (xb, yb) = seq[k], seq[k + 1]
+            hx, hy = xa + (xb - xa) * u, ya + (yb - ya) * u
         else: hx, hy = seq[-1]
         press = 0.85 if any(0 <= lt - tp < 0.12 for tp in CTA_TAPS) else 1.0
         icon(fr, 'hand', hx, hy, 120 * press, alpha=1 - prog(lt, CTA_LEN - 0.4, 0.3))

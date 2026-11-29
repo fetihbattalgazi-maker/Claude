@@ -39,8 +39,10 @@ The current format pairs English narration with Turkish subtitles, which serves 
   Use them through `engine.logo(fr, 'mark'|'word'|'', cx, cy, width)`. Do not redraw or recolor the logo.
 - Watermark (top of every scene) = logo mark + wordmark, via `watermark(d, fr)`.
 - Every video ends with the animated end card: `make_frame(..., cta_at=<end of last sentence + 0.45>)` and
-  `make_timeline(..., end_pad=CTA_LEN + 0.2)`. A hand taps LIKE → COMMENT → SAVE → SUBSCRIBE; the buttons
-  change to LIKED / SAVED / SUBSCRIBED and the bell rings. Pass the same `cta_at` to `autoscore.make` for
+  `make_timeline(..., end_pad=CTA_LEN + 0.2)`. YouTube-style dark-theme buttons (#272727 pills, white
+  Subscribe pill, Roboto, Google Material Symbols in `assets/ui`, Apache 2.0). A hand taps Like → Comment →
+  Save → Subscribe; the icons fill in, Subscribe turns into a gray "Subscribed" pill with a ringing bell.
+  Never use the YouTube logo or other trademark artwork. Pass the same `cta_at` to `autoscore.make` for
   the click and bell sounds.
 
 ## Production rules (house style)
