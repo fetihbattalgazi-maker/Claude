@@ -38,13 +38,13 @@ The current format pairs English narration with Turkish subtitles, which serves 
   `logo.png` (full), `logo_mark.png` (brain + flask symbol), `logo_word.png` ("logiccorelab" wordmark).
   Use them through `engine.logo(fr, 'mark'|'word'|'', cx, cy, width)`. Do not redraw or recolor the logo.
 - Watermark (top of every scene) = logo mark + wordmark, via `watermark(d, fr)`.
-- Every video ends with the animated end card (v2, owner's choice 2026-11-29): `make_frame(..., cta_at=<end of
-  last sentence + 0.45>)` and `make_timeline(..., end_pad=CTA_LEN + 0.2)`. A circular wipe opens a dark stage, the
-  channel logo flies in from the left and the YouTube icon from the right (meeting with a shockwave, "logo × YouTube"),
-  the wordmark rises, then a YouTube-style Like pill and the red SUBSCRIBE pill slide up. A hand taps Like (icon fills,
-  particle burst) and Subscribe (shine sweep, ripple, confetti, gray "Subscribed" + ringing bell). The YouTube icon is
-  drawn unmodified to its brand colours (`engine.yt_icon`), only to point viewers to the channel; buttons use Roboto +
-  Material Symbols (Apache 2.0). Pass the same `cta_at` to `autoscore.make` for the click and bell sounds.
+- Every video ends with the animated end card (v3, owner's reference 2026-11-29: the classic "subscribe bar" held up
+  in creator thumbnails, without a person): `make_frame(..., cta_at=<end of last sentence + 0.45>)` and
+  `make_timeline(..., end_pad=CTA_LEN + 0.2)`. A circular wipe opens a dark stage, the YouTube icon drops in, then a
+  white bar (logo avatar, "LogicCoreLab" typed in, "SCIENCE • SPACE • TECH", red SUBSCRIBE button, bell) flies in
+  tilted and settles. A mouse cursor clicks SUBSCRIBE (shine sweep, ripple, confetti, gray "SUBSCRIBED") and then the
+  bell (fills + rings). The YouTube icon is drawn unmodified in its brand colours (`engine.yt_icon`), only to point
+  viewers to the channel. Pass the same `cta_at` to `autoscore.make` for the click and bell sounds.
 
 ## Production rules (house style)
 - Visuals drawn in code (engine.py), icons from Twemoji (CC-BY 4.0, credit in the description).
