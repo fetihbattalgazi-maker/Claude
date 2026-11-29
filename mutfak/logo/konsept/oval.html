@@ -1,0 +1,48 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Raleway:wght@600;800&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box} body{background:transparent;font-family:Raleway,Arial}
+.sheet{width:2160px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:24px;background:#e4e6d8}
+.c{position:relative;background:#F7F3EA;border-radius:24px;height:470px;display:grid;place-items:center}
+.c.k{background:#3D4526} .no{position:absolute;top:20px;left:24px;font:800 24px Raleway;color:#B5652F}
+.ad{position:absolute;bottom:18px;left:0;right:0;text-align:center;font:600 19px Raleway;color:#6E7D3A}
+.c.k .ad{color:#DDE3C3} svg{width:620px;height:auto;overflow:visible}
+</style></head><body><div class="sheet" id="s"></div>
+<script>
+const Z='#6E7D3A',K='#3D4526',A='#9AAB63',CI='#DDE3C3',KR='#F7F3EA',B='#B5652F',KA='#E0893F';
+const W=600,H=330,cx=300,cy=165;
+const kulp=(col,w=12)=>`<path d="M42 140 q-34 25 0 50" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><path d="M558 140 q34 25 0 50" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+const ad=(col,y=180,fs=92)=>`<text x="${cx}" y="${y}" text-anchor="middle" font-family="Marcellus" font-size="${fs}" fill="${col}">Bi Tepsi</text>`;
+const tag=(col,y=222,t='EV MUTFAĞI · MALATYA',fs=16)=>`<text x="${cx}" y="${y}" text-anchor="middle" font-family="Raleway" font-weight="800" font-size="${fs}" letter-spacing="4" fill="${col}">${t}</text>`;
+const ell=(rx,ry,col,w,extra='')=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="${col}" stroke-width="${w}" ${extra}/>`;
+// tırtıllı (dilimli) kenar
+function dilimli(rx,ry,n,d,col,fill='none',w=0){let p='';for(let i=0;i<=n*8;i++){const t=i/(n*8)*2*Math.PI;const r=1+d*Math.abs(Math.sin(t*n/2));const x=cx+rx*r*Math.cos(t),y=cy+ry*r*Math.sin(t);p+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return `<path d="${p}Z" fill="${fill}" stroke="${col}" stroke-width="${w}"/>`}
+// dövme izleri
+function dovme(rx1,ry1,rx2,ry2,col,n=90){let s='',seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ for(let i=0;i<n;i++){const t=rnd()*2*Math.PI,f=rnd();const rx=rx2+(rx1-rx2)*f,ry=ry2+(ry1-ry2)*f;s+=`<ellipse cx="${(cx+rx*Math.cos(t)).toFixed(1)}" cy="${(cy+ry*Math.sin(t)).toFixed(1)}" rx="${(2+rnd()*2.5).toFixed(1)}" ry="${(1.5+rnd()*1.5).toFixed(1)}" fill="${col}" opacity="${(.35+rnd()*.4).toFixed(2)}"/>`}return s}
+const kayisi=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -14 C-12 -14 -16 -4 -15 3 C-13 11 -6 15 0 15 C6 15 13 11 15 3 C16 -4 12 -14 0 -14Z" fill="${KA}"/><path d="M0 -13 C-4 -4 -3 7 0 15" fill="none" stroke="${B}" stroke-width="1.6"/><path d="M1 -13 C4 -21 12 -22 17 -19 C12 -14 6 -12 1 -13Z" fill="${Z}"/></g>`;
+const V=[
+ // 1 orijinal, inceltilmiş
+ [ell(250,130,Z,12)+ell(226,110,Z,3,'stroke-dasharray="2 9" stroke-linecap="round"')+kulp(Z)+ad(K)+tag(B),'Orijinal: ince çizgi, noktalı iç kenar'],
+ // 2 dolu açık zeytin
+ [`<ellipse cx="${cx}" cy="${cy}" rx="250" ry="130" fill="${A}"/>`+ell(228,111,KR,2.5,'stroke-dasharray="2 8" stroke-linecap="round"')+kulp(A,14)+ad(K)+tag(K),'Dolu tepsi: açık zeytin zemin'],
+ // 3 bakır renkli tepsi, dövme izleri
+ [`<ellipse cx="${cx}" cy="${cy}" rx="250" ry="130" fill="${B}"/>`+dovme(246,126,214,100,'#8E4A1F',140)+`<ellipse cx="${cx}" cy="${cy}" rx="212" ry="98" fill="${KR}"/>`+kulp(B,14)+ad(K)+tag(Z),'Gerçek bakır tepsi: dövme izli kenar'],
+ // 4 tırtıllı kenar (dilimli bakır tepsi)
+ [dilimli(240,124,40,.045,Z,'none',9)+ell(216,104,Z,2)+kulp(Z)+ad(K)+tag(B),'Tırtıllı kenar: geleneksel dilimli tepsi'],
+ // 5 koyu zemin
+ [`<ellipse cx="${cx}" cy="${cy}" rx="250" ry="130" fill="${K}"/>`+ell(230,112,A,3)+ell(220,104,A,1.2,'stroke-dasharray="1.5 7" stroke-linecap="round"')+kulp(A,14)+ad(KR)+tag(A),'Koyu zeytin, açık yazı: premium'],
+ // 6 slogan iç kenarda
+ [ell(250,130,Z,12)+ell(222,106,Z,2)+kulp(Z)+`<path id="ust" d="M118 165 A182 86 0 0 1 482 165" fill="none"/><path id="alt" d="M96 165 A204 104 0 0 0 504 165" fill="none"/>`+
+  `<text font-family="Raleway" font-weight="800" font-size="15" letter-spacing="5" fill="${B}"><textPath href="#ust" startOffset="50%" text-anchor="middle">EV MUTFAĞI · MALATYA</textPath></text>`+
+  `<text font-family="Raleway" font-weight="800" font-size="15" letter-spacing="5" fill="${Z}"><textPath href="#alt" startOffset="50%" text-anchor="middle">TEPSİ BOŞ DÖNMEZ</textPath></text>`+ad(K,192,96),'Slogan iç kenarda kıvrılıyor'],
+ // 7 kayısılı
+ [ell(250,130,Z,12)+ell(226,110,Z,3,'stroke-dasharray="2 9" stroke-linecap="round"')+kulp(Z)+kayisi(300,92,1.2)+ad(K,200,88)+tag(B,240),'Üstünde küçük Malatya kayısısı'],
+ // 8 dikdörtgen fırın tepsisi
+ [`<rect x="60" y="45" width="480" height="240" rx="38" fill="none" stroke="${Z}" stroke-width="12"/><rect x="82" y="66" width="436" height="198" rx="24" fill="none" stroke="${Z}" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>`+
+  `<path d="M60 135 h-22 a10 10 0 0 0 0 60 h22" fill="none" stroke="${Z}" stroke-width="12" stroke-linejoin="round"/><path d="M540 135 h22 a10 10 0 0 1 0 60 h-22" fill="none" stroke="${Z}" stroke-width="12"/>`+ad(K)+tag(B),'Dikdörtgen fırın tepsisi (börek, trileçe tepsisi)'],
+ // 9 çift renk: bakır dış, zeytin iç
+ [ell(250,130,B,10)+ell(236,118,Z,4)+ell(222,106,Z,1.4,'stroke-dasharray="1.5 7" stroke-linecap="round"')+kulp(B,12)+ad(K)+`<text x="${cx}" y="222" text-anchor="middle" font-family="Raleway" font-weight="800" font-size="16" letter-spacing="4" fill="${Z}">EV MUTFAĞI · <tspan fill="${B}">MALATYA</tspan></text>`,'Bakır dış kenar, zeytin iç kenar'],
+];
+document.getElementById('s').innerHTML=V.map((v,i)=>`<div class="c${i==4?' k':''}"><div class="no">${i+1}</div><svg viewBox="0 0 ${W} ${H}">${v[0]}</svg><div class="ad">${v[1]}</div></div>`).join('');
+</script></body></html>
