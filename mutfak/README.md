@@ -9,13 +9,13 @@ marka adı **Bi Tepsi** (slogan: "Tepsi boş dönmez", kullanıcı adı önerisi
 - `sablon/render.js`: PNG çıktısı. `node mutfak/sablon/render.js "Seçilen İsim"` → `sablon/out/`.
 - `sablon/isimler.html` + `render_isimler.js`: isim adayları karşılaştırma görseli.
 
-## Renk paleti (v2, yeşil)
+## Renk paleti (v3, açık zeytin)
 | Ad | Hex | Kullanım |
 |---|---|---|
-| Zeytin yeşili | `#3E6B48` | Ana renk, logo damgası |
-| Çam | `#1E3A2B` | Yazılar, koyu zeminler |
-| Zeytin açık | `#7C9A5B` | "Yöresel" etiketi, ikincil vurgu |
-| Adaçayı | `#C9D8C0` | Fotoğraf zemini, yumuşak vurgu |
+| Açık zeytin | `#9AAB63` | Ana renk, logo zemini |
+| Koyu zeytin | `#3D4526` | Yazılar, koyu zeminler |
+| Zeytin | `#6E7D3A` | "Yöresel" etiketi, ikincil vurgu |
+| Zeytin çiçeği | `#DDE3C3` | Fotoğraf zemini, yumuşak vurgu |
 | Krem | `#F7F3EA` | Açık zemin |
 | Bakır | `#B5652F` | Fiyat rozeti, alt başlık |
 

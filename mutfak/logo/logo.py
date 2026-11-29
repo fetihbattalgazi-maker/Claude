@@ -17,7 +17,7 @@ from fontTools.ttLib import TTFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'svg')
 
-C = dict(yesil='#3E6B48', koyu='#1E3A2B', zeytin='#7C9A5B', adacayi='#C9D8C0',
+C = dict(yesil='#9AAB63', koyu='#3D4526', zeytin='#6E7D3A', adacayi='#DDE3C3',
          krem='#F7F3EA', bakir='#B5652F', bakir_acik='#D9895A')
 
 FONTS = {k: TTFont(os.path.join(HERE, 'fonts', f)) for k, f in
@@ -116,7 +116,7 @@ def svg(w, h, body, bg=None):
 
 def yatay(theme):
     """Yatay logo: amblem + Bi Tepsi + alt satır."""
-    t = dict(acik=(C['yesil'], C['koyu'], C['bakir'], C['bakir'], C['bakir']),
+    t = dict(acik=(C['zeytin'], C['koyu'], C['bakir'], C['bakir'], C['bakir']),
              koyu=(C['adacayi'], C['krem'], C['adacayi'], C['bakir_acik'], C['bakir_acik']),
              beyaz=('#FFFFFF', '#FFFFFF', '#FFFFFF', '#FFFFFF', '#FFFFFF'))[theme]
     mcol, tcol, scol, tit, kofte = t
@@ -129,31 +129,31 @@ def yatay(theme):
 
 
 def dikey(theme):
-    t = dict(acik=(C['yesil'], C['koyu'], C['bakir'], C['bakir'], C['bakir'], None),
+    t = dict(acik=(C['zeytin'], C['koyu'], C['bakir'], C['bakir'], C['bakir'], None),
              koyu=(C['adacayi'], C['krem'], C['adacayi'], C['bakir_acik'], C['bakir_acik'], None))[theme]
     mcol, tcol, scol, tit, kofte, _ = t
     W, H = 900, 820
     body = mark(W / 2, 200, 180, mcol, accent=kofte)
     word, _ = text_svg('baslik', 'Bi Tepsi', 190, W / 2, 560, tcol, tittle_color=tit, anchor='middle')
     tag, _ = text_svg('etiket', 'EV MUTFAĞI · MALATYA', 34, W / 2, 640, scol, tracking=0.24, anchor='middle')
-    slogan, _ = text_svg('italik', 'Tepsi boş dönmez.', 52, W / 2, 740, scol if theme == 'koyu' else C['zeytin'], anchor='middle')
+    slogan, _ = text_svg('italik', 'Tepsi boş dönmez.', 52, W / 2, 740, scol if theme == 'koyu' else C['koyu'], anchor='middle')
     return svg(W, H, body + word + tag + slogan)
 
 
 def profil():
     """Instagram profil fotoğrafı 1080x1080. Instagram daireye kırptığı için her şey merkez dairede."""
     W = 1080
-    body = mark(540, 400, 230, C['krem'], accent=C['bakir_acik'])
-    word, _ = text_svg('baslik', 'Bi Tepsi', 170, 540, 790, C['krem'], tittle_color=C['bakir_acik'], anchor='middle')
-    tag, _ = text_svg('etiket', 'MALATYA', 34, 540, 862, C['adacayi'], tracking=0.4, anchor='middle')
+    body = mark(540, 400, 230, C['koyu'], accent=C['bakir'])
+    word, _ = text_svg('baslik', 'Bi Tepsi', 170, 540, 790, C['koyu'], tittle_color=C['bakir'], anchor='middle')
+    tag, _ = text_svg('etiket', 'MALATYA', 34, 540, 862, C['koyu'], tracking=0.4, anchor='middle')
     return svg(W, W, body + word + tag, bg=C['yesil'])
 
 
 def amblem(theme):
     W = 512
     if theme == 'uygulama':
-        return svg(W, W, mark(256, 256, 256, C['krem'], bg=C['yesil'], accent=C['bakir_acik']))
-    col = dict(acik=C['yesil'], koyu=C['adacayi'], beyaz='#FFFFFF')[theme]
+        return svg(W, W, mark(256, 256, 256, C['koyu'], bg=C['yesil'], accent=C['bakir']))
+    col = dict(acik=C['zeytin'], koyu=C['adacayi'], beyaz='#FFFFFF')[theme]
     acc = dict(acik=C['bakir'], koyu=C['bakir_acik'], beyaz='#FFFFFF')[theme]
     return svg(W, W, mark(256, 256, 246, col, accent=acc))
 
@@ -163,8 +163,8 @@ def muhur():
     W = 1000
     cx = cy = W / 2
     body = [f'<circle cx="{cx}" cy="{cy}" r="490" fill="{C["yesil"]}"/>',
-            f'<circle cx="{cx}" cy="{cy}" r="462" fill="none" stroke="{C["krem"]}" stroke-width="4"/>',
-            f'<circle cx="{cx}" cy="{cy}" r="318" fill="none" stroke="{C["krem"]}" stroke-width="4"/>']
+            f'<circle cx="{cx}" cy="{cy}" r="462" fill="none" stroke="{C["koyu"]}" stroke-width="4"/>',
+            f'<circle cx="{cx}" cy="{cy}" r="318" fill="none" stroke="{C["koyu"]}" stroke-width="4"/>']
     # kenar yazısı: üst yay ve alt yay, ikisi de soldan sağa okunur
     font = FONTS['etiket']
     gs = font.getGlyphSet()
@@ -188,15 +188,15 @@ def muhur():
             g.draw(TransformPen(sp, (s, 0, 0, -s, -g.width * s / 2, 0)))
             x, y = cx + r * math.cos(mid), cy + r * math.sin(mid)
             rot = math.degrees(mid) + 90 if ust else math.degrees(mid) - 90
-            body.append(f'<path fill="{C["krem"]}" transform="translate({x:.2f} {y:.2f}) rotate({rot:.2f})" d="{sp.getCommands()}"/>')
+            body.append(f'<path fill="{C["koyu"]}" transform="translate({x:.2f} {y:.2f}) rotate({rot:.2f})" d="{sp.getCommands()}"/>')
             angle = angle + step if ust else angle - step
 
     yay('Bİ TEPSİ · MALATYA', True)
     yay('TEPSİ BOŞ DÖNMEZ', False)
     for side in (-1, 1):  # iki yay arasında küçük ayraç noktaları
-        body.append(f'<circle cx="{cx + side*(R+18):.2f}" cy="{cy}" r="9" fill="{C["bakir_acik"]}"/>')
-    body.append(mark(cx, cy - 62, 150, C['krem'], accent=C['bakir_acik']))
-    word, _ = text_svg('baslik', 'Bi Tepsi', 88, cx, cy + 178, C['krem'], tittle_color=C['bakir_acik'], anchor='middle')
+        body.append(f'<circle cx="{cx + side*(R+18):.2f}" cy="{cy}" r="9" fill="{C["bakir"]}"/>')
+    body.append(mark(cx, cy - 62, 150, C['koyu'], accent=C['bakir']))
+    word, _ = text_svg('baslik', 'Bi Tepsi', 88, cx, cy + 178, C['koyu'], tittle_color=C['bakir'], anchor='middle')
     body.append(word)
     return svg(W, W, ''.join(body))
 

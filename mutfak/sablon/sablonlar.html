@@ -5,12 +5,12 @@
 <title>Instagram Şablonları</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;700;800&display=swap">
 <style>
-/* Renk paleti: zeytin ve çam yeşili, adaçayı, krem, bakır vurgu. Ayrıntı: mutfak/README.md */
+/* Renk paleti: açık zeytin, koyu zeytin, zeytin çiçeği, krem, bakır vurgu. Ayrıntı: mutfak/README.md */
 :root{
-  --yesil:#3E6B48;    /* ana renk: zeytin yaprağı yeşili */
-  --adacayi:#C9D8C0;  /* yumuşak zemin, fotoğraf alanı */
-  --koyu:#1E3A2B;     /* yazı ve koyu zemin: çam yeşili */
-  --zeytin:#7C9A5B;   /* ikincil vurgu, etiketler */
+  --yesil:#9AAB63;    /* ana renk: açık zeytin yeşili */
+  --adacayi:#DDE3C3;  /* yumuşak zemin, fotoğraf alanı */
+  --koyu:#3D4526;     /* yazı ve koyu zemin: koyu zeytin */
+  --zeytin:#6E7D3A;   /* ikincil vurgu, etiketler */
   --krem:#F7F3EA;     /* açık zemin */
   --bakir:#B5652F;    /* fiyat rozeti ve küçük vurgular: bakır tepsi */
   --display:'Playfair Display', Georgia, serif;
@@ -26,14 +26,14 @@ body{background:transparent;display:flex;flex-wrap:wrap;gap:40px;padding:40px;fo
 
 /* ortak parçalar */
 .marka{display:flex;align-items:center;gap:18px}
-.damga{width:74px;height:74px;border-radius:50%;background:var(--yesil);display:grid;place-items:center;color:var(--krem);font-family:var(--display);font-size:40px;line-height:1}
+.damga{width:74px;height:74px;border-radius:50%;background:var(--yesil);display:grid;place-items:center;color:var(--koyu);font-family:var(--display);font-size:40px;line-height:1}
 .damga svg{width:84%;height:84%}
 .marka .ad{font-family:var(--display);font-size:42px;line-height:1}
 .marka .alt{font-size:19px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--bakir);margin-top:6px}
 .foto{position:absolute;background:
-  repeating-linear-gradient(45deg,rgba(30,58,43,.06) 0 18px,rgba(30,58,43,.0) 18px 36px),var(--adacayi);
-  display:grid;place-items:center;color:rgba(30,58,43,.55);font-weight:800;font-size:30px;letter-spacing:.1em;text-transform:uppercase}
-.foto span{border:3px dashed rgba(30,58,43,.35);padding:18px 30px;border-radius:14px}
+  repeating-linear-gradient(45deg,rgba(61,69,38,.06) 0 18px,rgba(61,69,38,.0) 18px 36px),var(--adacayi);
+  display:grid;place-items:center;color:rgba(61,69,38,.55);font-weight:800;font-size:30px;letter-spacing:.1em;text-transform:uppercase}
+.foto span{border:3px dashed rgba(61,69,38,.35);padding:18px 30px;border-radius:14px}
 .alt-serit{position:absolute;left:0;right:0;bottom:0;height:96px;background:var(--koyu);color:var(--krem);display:flex;align-items:center;justify-content:space-between;padding:0 64px;font-size:28px;font-weight:600}
 .alt-serit b{color:var(--adacayi);font-weight:800}
 .dal{position:absolute;pointer-events:none}
@@ -43,8 +43,8 @@ body{background:transparent;display:flex;flex-wrap:wrap;gap:40px;padding:40px;fo
 #urun .kart{position:absolute;left:64px;right:64px;top:800px;background:var(--krem);border-radius:36px 36px 0 0;padding:56px 56px 0}
 #urun .etiket{font-family:var(--el);font-style:italic;font-size:40px;color:var(--zeytin);line-height:1}
 #urun h1{font-family:var(--display);font-weight:600;font-size:84px;line-height:1.02;margin-top:8px}
-#urun .detay{font-size:30px;margin-top:22px;color:rgba(30,58,43,.8)}
-#urun .fiyat{position:absolute;right:64px;top:700px;width:220px;height:220px;border-radius:50%;background:var(--bakir);color:#fff;display:grid;place-items:center;text-align:center;transform:rotate(-8deg);box-shadow:0 10px 30px rgba(30,58,43,.25);z-index:2}
+#urun .detay{font-size:30px;margin-top:22px;color:rgba(61,69,38,.8)}
+#urun .fiyat{position:absolute;right:64px;top:700px;width:220px;height:220px;border-radius:50%;background:var(--bakir);color:#fff;display:grid;place-items:center;text-align:center;transform:rotate(-8deg);box-shadow:0 10px 30px rgba(61,69,38,.25);z-index:2}
 #urun .fiyat b{font-family:var(--display);font-size:62px;font-weight:400;display:block;line-height:1}
 #urun .fiyat small{font-size:22px;font-weight:800;letter-spacing:.08em}
 #urun .ust{position:absolute;left:48px;top:44px;background:var(--krem);border-radius:60px;padding:12px 26px 12px 12px}
@@ -59,42 +59,42 @@ body{background:transparent;display:flex;flex-wrap:wrap;gap:40px;padding:40px;fo
 .menu ul{list-style:none;margin-top:34px;display:flex;flex-direction:column;gap:14px}
 .menu li{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:18px}
 .menu li .u{font-size:34px;font-weight:800;display:flex;align-items:baseline;gap:16px}
-.menu li .u::after{content:"";flex:1;border-bottom:3px dotted rgba(30,58,43,.3);transform:translateY(-8px)}
-.menu li .o{font-size:24px;font-weight:600;color:rgba(30,58,43,.62);grid-column:1;margin-top:-16px}
+.menu li .u::after{content:"";flex:1;border-bottom:3px dotted rgba(61,69,38,.3);transform:translateY(-8px)}
+.menu li .o{font-size:24px;font-weight:600;color:rgba(61,69,38,.62);grid-column:1;margin-top:-16px}
 .menu li .f{font-family:var(--display);font-size:40px;color:var(--bakir);white-space:nowrap}
 .menu li.imza .u{color:var(--koyu)}
 .menu li.imza .u span{background:var(--zeytin);color:#fff;font-size:18px;letter-spacing:.12em;padding:5px 12px;border-radius:30px;text-transform:uppercase;transform:translateY(-6px)}
-.menu .dipnot{position:absolute;left:80px;right:80px;bottom:126px;font-size:24px;color:rgba(30,58,43,.7);line-height:1.45;border-top:3px solid var(--adacayi);padding-top:20px}
+.menu .dipnot{position:absolute;left:80px;right:80px;bottom:126px;font-size:24px;color:rgba(61,69,38,.7);line-height:1.45;border-top:3px solid var(--adacayi);padding-top:20px}
 .menu.koyu{background:var(--koyu);color:var(--krem)}
 .menu.koyu li .o{color:rgba(247,243,234,.62)}
 .menu.koyu li .u::after{border-color:rgba(247,243,234,.28)}
 .menu.koyu li .f{color:var(--adacayi)}
-.menu.koyu .dipnot{color:rgba(247,243,234,.72);border-color:rgba(62,107,72,.5)}
-.menu.koyu .alt-serit{background:var(--yesil);color:var(--krem)}
-.menu.koyu .alt-serit b{color:var(--adacayi)}
+.menu.koyu .dipnot{color:rgba(247,243,234,.72);border-color:rgba(154,171,99,.5)}
+.menu.koyu .alt-serit{background:var(--yesil);color:var(--koyu)}
+.menu.koyu .alt-serit b{color:var(--koyu)}
 .menu.koyu li.imza .u{color:var(--krem)}
 
 /* 4: story */
 #story{background:var(--yesil)}
 #story .ic{position:absolute;inset:0;padding:150px 80px}
-#story .gun{font-family:var(--el);font-style:italic;font-size:56px;color:var(--adacayi)}
-#story h1{font-family:var(--display);font-weight:600;font-size:132px;line-height:.95;color:var(--krem);margin-top:10px}
+#story .gun{font-family:var(--el);font-style:italic;font-size:56px;color:var(--koyu)}
+#story h1{font-family:var(--display);font-weight:600;font-size:132px;line-height:.95;color:var(--koyu);margin-top:10px}
 #story .foto{left:80px;right:80px;top:640px;height:620px;border-radius:40px;background-color:var(--adacayi)}
 #story ul{list-style:none;position:absolute;left:80px;right:80px;top:1320px;display:flex;flex-direction:column;gap:14px}
 #story li{background:var(--krem);border-radius:22px;padding:22px 30px;display:flex;justify-content:space-between;font-size:36px;font-weight:800}
 #story li i{font-style:normal;color:var(--bakir);font-family:var(--display);font-weight:400}
 #story .cta{position:absolute;left:80px;right:80px;bottom:150px;background:var(--koyu);color:var(--krem);border-radius:80px;text-align:center;padding:30px;font-size:38px;font-weight:800}
 #story .marka{position:absolute;left:80px;top:70px}
-#story .marka .ad{color:var(--krem);font-size:36px}
-#story .marka .damga{background:var(--koyu);width:60px;height:60px;font-size:32px}
+#story .marka .ad{color:var(--koyu);font-size:36px}
+#story .marka .damga{color:var(--adacayi);background:var(--koyu);width:60px;height:60px;font-size:32px}
 
 /* 5: açılış duyurusu */
 #duyuru{background:var(--koyu);color:var(--krem)}
 #duyuru .halka{position:absolute;width:1300px;height:1300px;border-radius:50%;left:-110px;top:-640px;background:var(--yesil)}
 #duyuru .ic{position:absolute;inset:0;padding:96px 84px}
-#duyuru .marka .ad{color:var(--krem)}
+#duyuru .marka .ad{color:var(--koyu)}
 #duyuru .marka .damga{background:var(--koyu);color:var(--adacayi)}
-#duyuru .marka .alt{color:var(--krem)}
+#duyuru .marka .alt{color:var(--koyu)}
 #duyuru h1{font-family:var(--display);font-weight:600;font-size:150px;line-height:.95;margin-top:520px}
 #duyuru h1 em{font-style:italic;color:var(--adacayi)}
 #duyuru p{font-size:36px;line-height:1.4;margin-top:34px;max-width:860px;color:rgba(247,243,234,.85)}
@@ -108,16 +108,16 @@ body{background:transparent;display:flex;flex-wrap:wrap;gap:40px;padding:40px;fo
 /* 7: tanışma paketi / kampanya */
 #paket .ic{position:absolute;inset:0;padding:76px 80px}
 #paket h1{font-family:var(--display);font-weight:600;font-size:104px;line-height:.98;margin-top:46px}
-#paket h1 em{font-style:normal;color:var(--yesil)}
+#paket h1 em{font-style:italic;color:var(--zeytin)}
 #paket .not{font-family:var(--el);font-style:italic;font-size:36px;color:var(--zeytin);margin-top:8px}
 #paket .kalemler{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:44px}
-#paket .kalem{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 6px 20px rgba(30,58,43,.08)}
+#paket .kalem{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 6px 20px rgba(61,69,38,.08)}
 #paket .kalem .foto{position:relative;height:230px;font-size:18px}
 #paket .kalem .foto span{padding:8px 12px;border-width:2px}
 #paket .kalem p{padding:18px 20px 22px;font-size:27px;font-weight:800;line-height:1.2}
-#paket .kalem p small{display:block;font-size:22px;font-weight:600;color:rgba(30,58,43,.6);margin-top:4px}
+#paket .kalem p small{display:block;font-size:22px;font-weight:600;color:rgba(61,69,38,.6);margin-top:4px}
 #paket .fiyatlar{display:flex;align-items:center;gap:28px;margin-top:46px}
-#paket .eski{font-size:44px;color:rgba(30,58,43,.5);text-decoration:line-through;font-family:var(--display)}
+#paket .eski{font-size:44px;color:rgba(61,69,38,.5);text-decoration:line-through;font-family:var(--display)}
 #paket .yeni{background:var(--bakir);color:#fff;font-family:var(--display);font-size:84px;padding:10px 40px;border-radius:24px;transform:rotate(-2deg)}
 #paket .hediye{margin-top:30px;font-size:30px;font-weight:800;color:var(--koyu);background:var(--adacayi);display:inline-block;padding:14px 26px;border-radius:40px}
 
@@ -128,8 +128,8 @@ body{background:transparent;display:flex;flex-wrap:wrap;gap:40px;padding:40px;fo
 #etiket .alt{font-size:30px;letter-spacing:.22em;font-weight:800;color:var(--zeytin);text-transform:uppercase;margin-top:10px}
 #etiket .afiyet{font-family:var(--el);font-style:italic;font-size:62px;color:var(--yesil);margin-top:18px}
 #etiket .satir{width:780px;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;text-align:left;font-size:34px;font-weight:700;margin-top:26px}
-#etiket .satir span{border-bottom:3px solid rgba(30,58,43,.3)}
-#etiket .alerjen{font-size:24px;color:rgba(30,58,43,.7);margin-top:24px;max-width:760px;line-height:1.4}
+#etiket .satir span{border-bottom:3px solid rgba(61,69,38,.3)}
+#etiket .alerjen{font-size:24px;color:rgba(61,69,38,.7);margin-top:24px;max-width:760px;line-height:1.4}
 #etiket .ig{font-size:32px;font-weight:800;margin-top:16px;color:var(--koyu)}
 </style>
 </head>
@@ -242,7 +242,7 @@ body{background:transparent;display:flex;flex-wrap:wrap;gap:40px;padding:40px;fo
 </section>
 
 <!-- 6 · Öne çıkan kapakları -->
-<section class="page p11 kapak" style="background:var(--yesil);color:var(--krem)"><div>₺<small>Menü</small></div></section>
+<section class="page p11 kapak" style="background:var(--yesil);color:var(--koyu)"><div>₺<small>Menü</small></div></section>
 <section class="page p11 kapak" style="background:var(--koyu);color:var(--adacayi)"><div>✎<small>Sipariş</small></div></section>
 <section class="page p11 kapak" style="background:var(--zeytin);color:var(--krem)"><div>★<small>Yorumlar</small></div></section>
 <section class="page p11 kapak" style="background:var(--adacayi);color:var(--koyu)"><div>➜<small>Teslimat</small></div></section>
@@ -255,7 +255,7 @@ body{background:transparent;display:flex;flex-wrap:wrap;gap:40px;padding:40px;fo
   const ad = new URLSearchParams(location.search).get('ad') || 'Bi Tepsi';
   document.querySelectorAll('[data-ad]').forEach(e => e.textContent = ad);
   document.querySelectorAll('[data-ig]').forEach(e => e.textContent = '@' + (new URLSearchParams(location.search).get('ig') || 'bitepsi.malatya'));
-  const tepsi = '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44.00" fill="none" stroke="currentColor" stroke-width="6.00"/><circle cx="50" cy="50" r="37.50" fill="none" stroke="currentColor" stroke-width="1.60"/><circle cx="83.20" cy="50.00" r="1.15" fill="currentColor"/><circle cx="82.37" cy="57.39" r="1.15" fill="currentColor"/><circle cx="79.91" cy="64.40" r="1.15" fill="currentColor"/><circle cx="75.96" cy="70.70" r="1.15" fill="currentColor"/><circle cx="70.70" cy="75.96" r="1.15" fill="currentColor"/><circle cx="64.40" cy="79.91" r="1.15" fill="currentColor"/><circle cx="57.39" cy="82.37" r="1.15" fill="currentColor"/><circle cx="50.00" cy="83.20" r="1.15" fill="currentColor"/><circle cx="42.61" cy="82.37" r="1.15" fill="currentColor"/><circle cx="35.60" cy="79.91" r="1.15" fill="currentColor"/><circle cx="29.30" cy="75.96" r="1.15" fill="currentColor"/><circle cx="24.04" cy="70.70" r="1.15" fill="currentColor"/><circle cx="20.09" cy="64.40" r="1.15" fill="currentColor"/><circle cx="17.63" cy="57.39" r="1.15" fill="currentColor"/><circle cx="16.80" cy="50.00" r="1.15" fill="currentColor"/><circle cx="17.63" cy="42.61" r="1.15" fill="currentColor"/><circle cx="20.09" cy="35.60" r="1.15" fill="currentColor"/><circle cx="24.04" cy="29.30" r="1.15" fill="currentColor"/><circle cx="29.30" cy="24.04" r="1.15" fill="currentColor"/><circle cx="35.60" cy="20.09" r="1.15" fill="currentColor"/><circle cx="42.61" cy="17.63" r="1.15" fill="currentColor"/><circle cx="50.00" cy="16.80" r="1.15" fill="currentColor"/><circle cx="57.39" cy="17.63" r="1.15" fill="currentColor"/><circle cx="64.40" cy="20.09" r="1.15" fill="currentColor"/><circle cx="70.70" cy="24.04" r="1.15" fill="currentColor"/><circle cx="75.96" cy="29.30" r="1.15" fill="currentColor"/><circle cx="79.91" cy="35.60" r="1.15" fill="currentColor"/><circle cx="82.37" cy="42.61" r="1.15" fill="currentColor"/><path d="M -11.5 0 C -8 -9.6, 8 -9.6, 11.5 0 C 8 9.6, -8 9.6, -11.5 0 Z" fill="#D9895A" transform="translate(50.00 41.40) rotate(0) scale(1.000)"/><path d="M -11.5 0 C -8 -9.6, 8 -9.6, 11.5 0 C 8 9.6, -8 9.6, -11.5 0 Z" fill="#D9895A" transform="translate(37.40 57.40) rotate(0) scale(1.000)"/><path d="M -11.5 0 C -8 -9.6, 8 -9.6, 11.5 0 C 8 9.6, -8 9.6, -11.5 0 Z" fill="#D9895A" transform="translate(62.60 57.40) rotate(0) scale(1.000)"/></svg>';
+  const tepsi = '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44.00" fill="none" stroke="currentColor" stroke-width="6.00"/><circle cx="50" cy="50" r="37.50" fill="none" stroke="currentColor" stroke-width="1.60"/><circle cx="83.20" cy="50.00" r="1.15" fill="currentColor"/><circle cx="82.37" cy="57.39" r="1.15" fill="currentColor"/><circle cx="79.91" cy="64.40" r="1.15" fill="currentColor"/><circle cx="75.96" cy="70.70" r="1.15" fill="currentColor"/><circle cx="70.70" cy="75.96" r="1.15" fill="currentColor"/><circle cx="64.40" cy="79.91" r="1.15" fill="currentColor"/><circle cx="57.39" cy="82.37" r="1.15" fill="currentColor"/><circle cx="50.00" cy="83.20" r="1.15" fill="currentColor"/><circle cx="42.61" cy="82.37" r="1.15" fill="currentColor"/><circle cx="35.60" cy="79.91" r="1.15" fill="currentColor"/><circle cx="29.30" cy="75.96" r="1.15" fill="currentColor"/><circle cx="24.04" cy="70.70" r="1.15" fill="currentColor"/><circle cx="20.09" cy="64.40" r="1.15" fill="currentColor"/><circle cx="17.63" cy="57.39" r="1.15" fill="currentColor"/><circle cx="16.80" cy="50.00" r="1.15" fill="currentColor"/><circle cx="17.63" cy="42.61" r="1.15" fill="currentColor"/><circle cx="20.09" cy="35.60" r="1.15" fill="currentColor"/><circle cx="24.04" cy="29.30" r="1.15" fill="currentColor"/><circle cx="29.30" cy="24.04" r="1.15" fill="currentColor"/><circle cx="35.60" cy="20.09" r="1.15" fill="currentColor"/><circle cx="42.61" cy="17.63" r="1.15" fill="currentColor"/><circle cx="50.00" cy="16.80" r="1.15" fill="currentColor"/><circle cx="57.39" cy="17.63" r="1.15" fill="currentColor"/><circle cx="64.40" cy="20.09" r="1.15" fill="currentColor"/><circle cx="70.70" cy="24.04" r="1.15" fill="currentColor"/><circle cx="75.96" cy="29.30" r="1.15" fill="currentColor"/><circle cx="79.91" cy="35.60" r="1.15" fill="currentColor"/><circle cx="82.37" cy="42.61" r="1.15" fill="currentColor"/><path d="M -11.5 0 C -8 -9.6, 8 -9.6, 11.5 0 C 8 9.6, -8 9.6, -11.5 0 Z" fill="#B5652F" transform="translate(50.00 41.40) rotate(0) scale(1.000)"/><path d="M -11.5 0 C -8 -9.6, 8 -9.6, 11.5 0 C 8 9.6, -8 9.6, -11.5 0 Z" fill="#B5652F" transform="translate(37.40 57.40) rotate(0) scale(1.000)"/><path d="M -11.5 0 C -8 -9.6, 8 -9.6, 11.5 0 C 8 9.6, -8 9.6, -11.5 0 Z" fill="#B5652F" transform="translate(62.60 57.40) rotate(0) scale(1.000)"/></svg>';
   document.querySelectorAll('[data-ilk]').forEach(e => e.innerHTML = tepsi);
 </script>
 </body>

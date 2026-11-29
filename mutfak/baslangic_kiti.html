@@ -4,12 +4,12 @@
 <style>
 /* Düzen: tek sütun çalışma defteri; her bölüm bir karar, şablonlar ızgarada */
 :root{
-  --bg:#F7F3EA; --fg:#1E3A2B; --muted:#5d6f62; --line:#dde3d4; --card:#fcfaf4;
-  --kayisi:#3E6B48; --fistik:#7C9A5B; --visne:#B5652F;
+  --bg:#F7F3EA; --fg:#3D4526; --muted:#686f55; --line:#e1e3cf; --card:#fcfaf4;
+  --kayisi:#6E7D3A; --fistik:#6E7D3A; --visne:#B5652F;
   --display:'Playfair Display',Georgia,serif; --body:'Manrope','Segoe UI',Arial,sans-serif; --el:'Playfair Display',Georgia,serif;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#12211a;--fg:#eef2e8;--muted:#a9b8aa;--line:#2c4236;--card:#182b22;--kayisi:#9cc6a2;--fistik:#b5cc94;--visne:#e09a68;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#12211a;--fg:#eef2e8;--muted:#a9b8aa;--line:#2c4236;--card:#182b22;--kayisi:#9cc6a2;--fistik:#b5cc94;--visne:#e09a68;color-scheme:dark}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1e2113;--fg:#f0f1e6;--muted:#b3b89a;--line:#3a3f26;--card:#262a18;--kayisi:#b9c98a;--fistik:#c9d6a0;--visne:#e09a68;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1e2113;--fg:#f0f1e6;--muted:#b3b89a;--line:#3a3f26;--card:#262a18;--kayisi:#b9c98a;--fistik:#c9d6a0;--visne:#e09a68;color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body)}
 .wrap{max-width:980px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h1{font-family:var(--display);font-weight:700;font-size:clamp(38px,7vw,64px);line-height:1.05;text-wrap:balance}
@@ -36,7 +36,7 @@ section>p{max-width:65ch;color:var(--muted)}
 .logos figure{margin:0;min-width:0}
 .logos img{width:100%;display:block;border-radius:10px;border:1px solid var(--line);padding:14px;box-sizing:border-box}
 .logos .l img{background:#F7F3EA}
-.logos .d img{background:#1E3A2B}
+.logos .d img{background:#3D4526}
 .logos .w2{grid-column:span 2}
 @media (max-width:480px){.logos .w2{grid-column:span 1}}
 .logos figcaption{font-size:13px;color:var(--muted);margin-top:6px}
@@ -95,12 +95,12 @@ ol.steps b{color:var(--fg)}
 
   <section>
     <h2>Renk paleti</h2>
-    <p>Yeşil tonlar: zeytin yaprağı, çam, adaçayı. Fiyat rozetleri ve küçük vurgular için bakır tepsi rengi. Yeşil zemin, pasta ve yemek fotoğraflarının sıcak renklerini öne çıkarır.</p>
+    <p>Ana renk açık zeytin yeşili; yazılar ve koyu zeminler koyu zeytin. Fiyat rozetleri ve küçük vurgular için bakır tepsi rengi. Açık zeytin zeminde yazılar her zaman koyu zeytin, krem değil.</p>
     <div class="sw">
-      <div><i style="background:#3E6B48"></i><p><b>Zeytin yeşili</b><br><code>#3E6B48</code></p></div>
-      <div><i style="background:#1E3A2B"></i><p><b>Çam (koyu)</b><br><code>#1E3A2B</code></p></div>
-      <div><i style="background:#7C9A5B"></i><p><b>Zeytin açık</b><br><code>#7C9A5B</code></p></div>
-      <div><i style="background:#C9D8C0"></i><p><b>Adaçayı</b><br><code>#C9D8C0</code></p></div>
+      <div><i style="background:#9AAB63"></i><p><b>Açık zeytin (ana)</b><br><code>#9AAB63</code></p></div>
+      <div><i style="background:#3D4526"></i><p><b>Koyu zeytin</b><br><code>#3D4526</code></p></div>
+      <div><i style="background:#6E7D3A"></i><p><b>Zeytin</b><br><code>#6E7D3A</code></p></div>
+      <div><i style="background:#DDE3C3"></i><p><b>Zeytin çiçeği</b><br><code>#DDE3C3</code></p></div>
       <div><i style="background:#F7F3EA"></i><p><b>Krem</b><br><code>#F7F3EA</code></p></div>
       <div><i style="background:#B5652F"></i><p><b>Bakır</b><br><code>#B5652F</code></p></div>
     </div>
