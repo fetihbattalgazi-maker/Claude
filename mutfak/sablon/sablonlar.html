@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Instagram Şablonları</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&family=Caveat:wght@600;700&display=swap">
+<style>
+/* Renk paleti: Malatya kayısısı, pekmez, fıstık, kaymak. Ayrıntı: mutfak/README.md */
+:root{
+  --kayisi:#E8893A;      /* ana renk: gün kurusu kayısı turuncusu */
+  --kayisi-acik:#F7C78F; /* yumuşak vurgu */
+  --pekmez:#4A2A1C;      /* yazı ve koyu zemin: dut pekmezi kahvesi */
+  --fistik:#7F9B4E;      /* ikincil vurgu: Antep fıstığı yeşili */
+  --kaymak:#FBF4E6;      /* zemin: kaymak beyazı */
+  --visne:#A33B3B;       /* fiyat rozeti, kampanya */
+  --display:'Young Serif', Georgia, serif;
+  --body:'Nunito Sans', 'Segoe UI', Arial, sans-serif;
+  --el:'Caveat', 'Comic Sans MS', cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ddd;display:flex;flex-wrap:wrap;gap:40px;padding:40px;font-family:var(--body);color:var(--pekmez)}
+.page{position:relative;overflow:hidden;background:var(--kaymak);flex:none}
+.p45{width:1080px;height:1350px}
+.p916{width:1080px;height:1920px}
+.p11{width:400px;height:400px}
+
+/* ortak parçalar */
+.marka{display:flex;align-items:center;gap:18px}
+.damga{width:74px;height:74px;border-radius:50%;background:var(--kayisi);display:grid;place-items:center;color:var(--kaymak);font-family:var(--display);font-size:40px;line-height:1}
+.marka .ad{font-family:var(--display);font-size:42px;line-height:1}
+.marka .alt{font-size:20px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--fistik);margin-top:6px}
+.foto{position:absolute;background:
+  repeating-linear-gradient(45deg,rgba(74,42,28,.06) 0 18px,rgba(74,42,28,.0) 18px 36px),var(--kayisi-acik);
+  display:grid;place-items:center;color:rgba(74,42,28,.55);font-weight:800;font-size:30px;letter-spacing:.1em;text-transform:uppercase}
+.foto span{border:3px dashed rgba(74,42,28,.35);padding:18px 30px;border-radius:14px}
+.alt-serit{position:absolute;left:0;right:0;bottom:0;height:96px;background:var(--pekmez);color:var(--kaymak);display:flex;align-items:center;justify-content:space-between;padding:0 64px;font-size:28px;font-weight:600}
+.alt-serit b{color:var(--kayisi-acik);font-weight:800}
+.dal{position:absolute;pointer-events:none}
+
+/* 1: ürün tanıtım */
+#urun .foto{left:0;top:0;width:1080px;height:860px}
+#urun .kart{position:absolute;left:64px;right:64px;top:800px;background:var(--kaymak);border-radius:36px 36px 0 0;padding:56px 56px 0}
+#urun .etiket{font-family:var(--el);font-size:52px;color:var(--fistik);line-height:1}
+#urun h1{font-family:var(--display);font-weight:400;font-size:84px;line-height:1.02;margin-top:8px}
+#urun .detay{font-size:30px;margin-top:22px;color:rgba(74,42,28,.8)}
+#urun .fiyat{position:absolute;right:64px;top:700px;width:220px;height:220px;border-radius:50%;background:var(--visne);color:#fff;display:grid;place-items:center;text-align:center;transform:rotate(-8deg);box-shadow:0 10px 30px rgba(74,42,28,.25);z-index:2}
+#urun .fiyat b{font-family:var(--display);font-size:62px;font-weight:400;display:block;line-height:1}
+#urun .fiyat small{font-size:22px;font-weight:800;letter-spacing:.08em}
+#urun .ust{position:absolute;left:48px;top:44px;background:var(--kaymak);border-radius:60px;padding:12px 26px 12px 12px}
+#urun .ust .damga{width:58px;height:58px;font-size:30px}
+#urun .ust .ad{font-size:32px}
+
+/* 2-3: menü */
+.menu{padding:76px 80px 0}
+.menu .bas{display:flex;justify-content:space-between;align-items:flex-start}
+.menu h1{font-family:var(--display);font-weight:400;font-size:96px;line-height:1;margin-top:44px}
+.menu .not{font-family:var(--el);font-size:44px;color:var(--kayisi);margin-top:4px}
+.menu ul{list-style:none;margin-top:34px;display:flex;flex-direction:column;gap:14px}
+.menu li{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:18px}
+.menu li .u{font-size:34px;font-weight:800;display:flex;align-items:baseline;gap:16px}
+.menu li .u::after{content:"";flex:1;border-bottom:3px dotted rgba(74,42,28,.3);transform:translateY(-8px)}
+.menu li .o{font-size:24px;font-weight:600;color:rgba(74,42,28,.62);grid-column:1;margin-top:-16px}
+.menu li .f{font-family:var(--display);font-size:40px;color:var(--visne);white-space:nowrap}
+.menu li.imza .u{color:var(--pekmez)}
+.menu li.imza .u span{background:var(--fistik);color:#fff;font-size:18px;letter-spacing:.12em;padding:5px 12px;border-radius:30px;text-transform:uppercase;transform:translateY(-6px)}
+.menu .dipnot{position:absolute;left:80px;right:80px;bottom:126px;font-size:24px;color:rgba(74,42,28,.7);line-height:1.45;border-top:3px solid var(--kayisi-acik);padding-top:20px}
+.menu.koyu{background:var(--pekmez);color:var(--kaymak)}
+.menu.koyu li .o{color:rgba(251,244,230,.62)}
+.menu.koyu li .u::after{border-color:rgba(251,244,230,.28)}
+.menu.koyu li .f{color:var(--kayisi-acik)}
+.menu.koyu .dipnot{color:rgba(251,244,230,.72);border-color:rgba(232,137,58,.5)}
+.menu.koyu .alt-serit{background:var(--kayisi);color:var(--pekmez)}
+.menu.koyu .alt-serit b{color:var(--pekmez)}
+.menu.koyu li.imza .u{color:var(--kaymak)}
+
+/* 4: story */
+#story{background:var(--kayisi)}
+#story .ic{position:absolute;inset:0;padding:150px 80px}
+#story .gun{font-family:var(--el);font-size:72px;color:var(--pekmez)}
+#story h1{font-family:var(--display);font-weight:400;font-size:132px;line-height:.95;color:var(--kaymak);margin-top:10px}
+#story .foto{left:80px;right:80px;top:640px;height:620px;border-radius:40px;background-color:var(--kayisi-acik)}
+#story ul{list-style:none;position:absolute;left:80px;right:80px;top:1320px;display:flex;flex-direction:column;gap:14px}
+#story li{background:var(--kaymak);border-radius:22px;padding:22px 30px;display:flex;justify-content:space-between;font-size:36px;font-weight:800}
+#story li i{font-style:normal;color:var(--visne);font-family:var(--display);font-weight:400}
+#story .cta{position:absolute;left:80px;right:80px;bottom:150px;background:var(--pekmez);color:var(--kaymak);border-radius:80px;text-align:center;padding:30px;font-size:38px;font-weight:800}
+#story .marka{position:absolute;left:80px;top:70px}
+#story .marka .ad{color:var(--pekmez);font-size:36px}
+#story .marka .damga{background:var(--pekmez);width:60px;height:60px;font-size:32px}
+
+/* 5: açılış duyurusu */
+#duyuru{background:var(--pekmez);color:var(--kaymak)}
+#duyuru .halka{position:absolute;width:1300px;height:1300px;border-radius:50%;left:-110px;top:-640px;background:var(--kayisi)}
+#duyuru .ic{position:absolute;inset:0;padding:96px 84px}
+#duyuru .marka .ad{color:var(--pekmez)}
+#duyuru .marka .damga{background:var(--pekmez);color:var(--kayisi)}
+#duyuru .marka .alt{color:var(--pekmez)}
+#duyuru h1{font-family:var(--display);font-weight:400;font-size:150px;line-height:.95;margin-top:520px}
+#duyuru h1 em{font-style:normal;color:var(--kayisi)}
+#duyuru p{font-size:36px;line-height:1.4;margin-top:34px;max-width:860px;color:rgba(251,244,230,.85)}
+#duyuru .rozetler{display:flex;gap:16px;margin-top:44px;flex-wrap:wrap}
+#duyuru .rozetler span{border:3px solid var(--kayisi);border-radius:60px;padding:12px 26px;font-size:28px;font-weight:800;color:var(--kayisi-acik)}
+
+/* 6: öne çıkan kapakları */
+.kapak{display:grid;place-items:center;text-align:center;font-family:var(--display);font-size:64px;line-height:1}
+.kapak small{display:block;font-family:var(--body);font-weight:800;font-size:30px;letter-spacing:.12em;text-transform:uppercase;margin-top:14px}
+</style>
+</head>
+<body>
+
+<!-- 1 · Ürün tanıtım gönderisi (4:5) -->
+<section class="page p45" id="urun">
+  <div class="foto"><span>Ürün fotoğrafı</span></div>
+  <div class="ust marka"><div class="damga" data-ilk></div><div class="ad" data-ad></div></div>
+  <div class="fiyat"><div><b>480₺</b><small>12'Lİ KUTU</small></div></div>
+  <div class="kart">
+    <div class="etiket">Malatya'nın imzası</div>
+    <h1>Kaymaklı<br>Kayısı Tatlısı</h1>
+    <p class="detay">Gün kurusu kayısı · tereyağı · taze kaymak · Antep fıstığı</p>
+  </div>
+  <div class="alt-serit"><span>Sipariş: <b>DM</b> veya <b>WhatsApp</b></span><span>1 gün önceden</span></div>
+</section>
+
+<!-- 2 · Tatlı fiyat menüsü (4:5) -->
+<section class="page p45 menu" id="menu-tatli">
+  <div class="bas"><div class="marka"><div class="damga" data-ilk></div><div><div class="ad" data-ad></div><div class="alt">ev mutfağı · Malatya</div></div></div></div>
+  <h1>Pasta &amp; Tatlı</h1>
+  <div class="not">hepsi evde, el emeğiyle</div>
+  <ul>
+    <li><div class="u">Yaş pasta · 6–8 kişilik</div><div class="f">1.150₺</div><div class="o">Çikolatalı, meyveli veya frambuazlı</div></li>
+    <li><div class="u">Yaş pasta · 10–12 kişilik</div><div class="f">1.550₺</div></li>
+    <li><div class="u">Tasarım / butik pasta</div><div class="f">1.900₺+</div><div class="o">Doğum günü, nişan, isim günü · 2 gün önceden</div></li>
+    <li class="imza"><div class="u">Kaymaklı kayısı tatlısı <span>yöresel</span></div><div class="f">480₺</div><div class="o">12'li kutu</div></li>
+    <li><div class="u">San Sebastian cheesecake</div><div class="f">950₺</div><div class="o">Bütün, 8 dilim</div></li>
+    <li><div class="u">Islak kek</div><div class="f">420₺</div><div class="o">Tepsi, 12 dilim</div></li>
+    <li><div class="u">Kayısılı / havuçlu cevizli kek</div><div class="f">380₺</div></li>
+    <li><div class="u">Malatya kurabiyesi · 1 kg</div><div class="f">650₺</div></li>
+  </ul>
+  <p class="dipnot">Pastalarda %50 kapora alınır. Siparişler en az 1 gün önceden. Fiyatlar Kasım 2026 içindir.</p>
+  <div class="alt-serit"><span>Sipariş: <b>DM</b> · <b>WhatsApp</b></span><span>Yeşilyurt · Battalgazi</span></div>
+</section>
+
+<!-- 3 · Ev yemekleri fiyat menüsü (4:5, koyu) -->
+<section class="page p45 menu koyu" id="menu-yemek">
+  <div class="bas"><div class="marka"><div class="damga" data-ilk></div><div><div class="ad" data-ad></div><div class="alt">ev mutfağı · Malatya</div></div></div></div>
+  <h1>Ev Yemekleri</h1>
+  <div class="not">anne eli değmiş gibi</div>
+  <ul>
+    <li><div class="u">El açması mantı · çiğ</div><div class="f">650₺</div><div class="o">1 kg · dondurucuya uygun</div></li>
+    <li><div class="u">Yoğurtlu mantı · pişmiş</div><div class="f">240₺</div><div class="o">1 porsiyon</div></li>
+    <li class="imza"><div class="u">Malatya içli köftesi <span>yöresel</span></div><div class="f">900₺</div><div class="o">20'li · çiğ, kızartmaya hazır</div></li>
+    <li><div class="u">Zeytinyağlı yaprak sarma</div><div class="f">780₺</div><div class="o">1 kg</div></li>
+    <li class="imza"><div class="u">Analı kızlı <span>yöresel</span></div><div class="f">520₺</div><div class="o">4 kişilik</div></li>
+    <li><div class="u">Su böreği</div><div class="f">1.250₺</div><div class="o">Tepsi, 12 dilim</div></li>
+    <li><div class="u">Tuzlu kurabiye / poğaça</div><div class="f">520₺</div><div class="o">1 kg</div></li>
+  </ul>
+  <p class="dipnot">Günlük üretim sınırlıdır, kontenjan dolunca sipariş kapanır. Fiyatlar Kasım 2026 içindir.</p>
+  <div class="alt-serit"><span>Sipariş: <b>DM</b> · <b>WhatsApp</b></span><span>Yeşilyurt · Battalgazi</span></div>
+</section>
+
+<!-- 4 · Günün menüsü story (9:16) -->
+<section class="page p916" id="story">
+  <div class="marka"><div class="damga" data-ilk></div><div class="ad" data-ad></div></div>
+  <div class="ic">
+    <div class="gun">Cuma için</div>
+    <h1>Bugün<br>fırında</h1>
+  </div>
+  <div class="foto"><span>Fotoğraf / video</span></div>
+  <ul>
+    <li>Islak kek <i>420₺</i></li>
+    <li>Yoğurtlu mantı <i>240₺</i></li>
+    <li>Kaymaklı kayısı tatlısı <i>480₺</i></li>
+  </ul>
+  <div class="cta">Son 6 sipariş · DM at</div>
+</section>
+
+<!-- 5 · Açılış duyurusu (4:5) -->
+<section class="page p45" id="duyuru">
+  <div class="halka"></div>
+  <div class="ic">
+    <div class="marka"><div class="damga" data-ilk></div><div><div class="ad" data-ad></div><div class="alt">ev mutfağı · Malatya</div></div></div>
+    <h1>Siparişler<br><em>açıldı.</em></h1>
+    <p>Pasta, kek ve ev yemekleri; her gün sınırlı sayıda, kendi mutfağımızda.</p>
+    <div class="rozetler"><span>El emeği</span><span>Katkısız</span><span>Yeşilyurt · Battalgazi</span></div>
+  </div>
+</section>
+
+<!-- 6 · Öne çıkan kapakları -->
+<section class="page p11 kapak" style="background:var(--kayisi);color:var(--kaymak)"><div>₺<small>Menü</small></div></section>
+<section class="page p11 kapak" style="background:var(--pekmez);color:var(--kayisi-acik)"><div>✎<small>Sipariş</small></div></section>
+<section class="page p11 kapak" style="background:var(--fistik);color:var(--kaymak)"><div>★<small>Yorumlar</small></div></section>
+<section class="page p11 kapak" style="background:var(--kayisi-acik);color:var(--pekmez)"><div>➜<small>Teslimat</small></div></section>
+<section class="page p11 kapak" style="background:var(--visne);color:var(--kaymak)"><div>♥<small>Pastalar</small></div></section>
+
+<script>
+  // İsim şablona URL'den gelir: sablonlar.html?ad=Gün%20Kurusu
+  const ad = new URLSearchParams(location.search).get('ad') || 'Gün Kurusu';
+  document.querySelectorAll('[data-ad]').forEach(e => e.textContent = ad);
+  document.querySelectorAll('[data-ilk]').forEach(e => e.textContent = ad.trim()[0].toLocaleUpperCase('tr'));
+</script>
+</body>
+</html>

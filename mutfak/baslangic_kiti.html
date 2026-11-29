@@ -1,0 +1,156 @@
+<title>Gün Kurusu Başlangıç Kiti</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&family=Caveat:wght@700&display=swap">
+<style>
+/* Düzen: tek sütun çalışma defteri; her bölüm bir karar, şablonlar ızgarada */
+:root{
+  --bg:#FBF4E6; --fg:#4A2A1C; --muted:#7a6153; --line:#ead9bf; --card:#fffaf1;
+  --kayisi:#E8893A; --fistik:#6f8a42; --visne:#A33B3B;
+  --display:'Young Serif',Georgia,serif; --body:'Nunito Sans','Segoe UI',Arial,sans-serif; --el:'Caveat',cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#241611;--fg:#f6e9d6;--muted:#c2a993;--line:#4a3328;--card:#2e1d16;--kayisi:#F09A50;--fistik:#a3bf6f;--visne:#e07373;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#241611;--fg:#f6e9d6;--muted:#c2a993;--line:#4a3328;--card:#2e1d16;--kayisi:#F09A50;--fistik:#a3bf6f;--visne:#e07373;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body)}
+.wrap{max-width:980px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(38px,7vw,64px);line-height:1.05;text-wrap:balance}
+h1 em{font-style:normal;color:var(--kayisi)}
+.lead{font-size:18px;color:var(--muted);max-width:62ch;margin-top:12px}
+h2{font-family:var(--display);font-weight:400;font-size:28px;margin:56px 0 6px;text-wrap:balance}
+.el{font-family:var(--el);color:var(--kayisi);font-size:24px}
+section>p{max-width:65ch;color:var(--muted)}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:16px}
+.names div{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px 16px}
+.names b{font-family:var(--display);font-weight:400;font-size:21px;display:block}
+.names span{font-size:14px;color:var(--muted)}
+.names .pick{border-color:var(--kayisi);box-shadow:inset 0 0 0 1px var(--kayisi)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:16px}
+.sw div{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.sw i{display:block;height:72px}
+.sw p{padding:8px 12px;font-size:14px;line-height:1.35}
+.sw code{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:16px}
+.grid figure{margin:0}
+.grid img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+.grid figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.covers{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.covers img{width:72px;height:72px;border-radius:50%}
+.tblw{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;min-width:420px;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-size:15px}
+th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+td:last-child,th:last-child{text-align:right;color:var(--visne);font-weight:800;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.cols>div{min-width:0}
+.formula{margin-top:16px;padding:14px 18px;border-left:4px solid var(--fistik);background:var(--card);border-radius:0 10px 10px 0}
+ol.steps{padding-left:22px;display:grid;gap:10px;margin-top:12px;max-width:68ch}
+ol.steps b{color:var(--fg)}
+.warn{font-size:14px;color:var(--muted);margin-top:10px}
+.src{font-size:13px;color:var(--muted)}
+.src a{color:inherit}
+</style>
+
+<div class="wrap">
+  <div class="el">Malatya · ev mutfağı · Instagram</div>
+  <h1>Pasta, kek ve ev yemekleri için <em>başlangıç kiti</em></h1>
+  <p class="lead">İsim adayları, renk paleti, Instagram şablonları, ilk fiyat menüsü ve başlamadan önceki yasal adımlar. "Gün Kurusu" şimdilik çalışma ismi; isim seçilince bütün şablonlar tek komutla yeniden üretilir.</p>
+
+  <section>
+    <h2>İsim adayları</h2>
+    <p>Hepsi Malatya'ya ya da Türk sofra kültürüne bağlı. Seçmeden önce Instagram kullanıcı adının boş olduğunu ve TÜRKPATENT kaydını kontrol et.</p>
+    <div class="names">
+      <div class="pick"><b>Gün Kurusu</b><span>Malatya'nın gün kurusu kayısısı. Sabırla, elde yapılan iş.</span></div>
+      <div><b>Arslantepe Mutfak</b><span>Malatya'daki UNESCO höyüğü. Güçlü yerel kimlik.</span></div>
+      <div><b>Avlu Mutfağı</b><span>Eski Malatya evlerinin avlusu, komşuya tepsi gönderme.</span></div>
+      <div><b>Sini Başı</b><span>Yer sofrası, kalabalık aile sofrası.</span></div>
+      <div><b>Nenemin Oklavası</b><span>El açması mantı ve börek vurgusu.</span></div>
+      <div><b>Kayısı Dalı</b><span>Sade, akılda kalır, şehirle eşleşir.</span></div>
+      <div><b>Bir Tepsi</b><span>"Bir tepsi gönderdik" komşuluk geleneği.</span></div>
+      <div><b>Tandır &amp; Tepsi</b><span>Hamur işi ve fırın vurgusu.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Renk paleti</h2>
+    <p>Malatya'nın kendi malzemelerinden: kayısı, dut pekmezi, fıstık, kaymak. Turuncu, akışta pasta fotoğraflarının yanında sıcak ve iştah açıcı durur.</p>
+    <div class="sw">
+      <div><i style="background:#E8893A"></i><p><b>Kayısı</b><br><code>#E8893A</code></p></div>
+      <div><i style="background:#F7C78F"></i><p><b>Açık kayısı</b><br><code>#F7C78F</code></p></div>
+      <div><i style="background:#4A2A1C"></i><p><b>Pekmez</b><br><code>#4A2A1C</code></p></div>
+      <div><i style="background:#7F9B4E"></i><p><b>Fıstık</b><br><code>#7F9B4E</code></p></div>
+      <div><i style="background:#FBF4E6"></i><p><b>Kaymak</b><br><code>#FBF4E6</code></p></div>
+      <div><i style="background:#A33B3B"></i><p><b>Vişne</b><br><code>#A33B3B</code></p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Instagram şablonları</h2>
+    <p>Gönderiler 1080×1350 (4:5), story 1080×1920. Çizgili alanlar senin çekeceğin ürün fotoğrafının yeri; fotoğrafı gün ışığında, pencere kenarında çek.</p>
+    <div class="grid">
+      <figure><img src="01_urun.png" alt="Ürün tanıtım gönderisi şablonu"><figcaption>Ürün tanıtımı</figcaption></figure>
+      <figure><img src="02_menu_tatli.png" alt="Pasta ve tatlı fiyat menüsü"><figcaption>Pasta &amp; tatlı menüsü</figcaption></figure>
+      <figure><img src="03_menu_yemek.png" alt="Ev yemekleri fiyat menüsü"><figcaption>Ev yemekleri menüsü</figcaption></figure>
+      <figure><img src="05_acilis_duyurusu.png" alt="Siparişler açıldı duyurusu"><figcaption>Açılış duyurusu</figcaption></figure>
+      <figure><img src="04_story_gunun_menusu.png" alt="Bugün fırında story şablonu"><figcaption>Story: bugün fırında</figcaption></figure>
+    </div>
+    <p class="warn">Öne çıkan kapakları:</p>
+    <div class="covers">
+      <img src="06_kapak_menu.png" alt="Menü kapağı"><img src="07_kapak_siparis.png" alt="Sipariş kapağı"><img src="08_kapak_yorumlar.png" alt="Yorumlar kapağı"><img src="09_kapak_teslimat.png" alt="Teslimat kapağı"><img src="10_kapak_pastalar.png" alt="Pastalar kapağı">
+    </div>
+  </section>
+
+  <section>
+    <h2>İlk fiyat menüsü</h2>
+    <p>Malatya'da pastanelerin online yaş pasta fiyatları yaklaşık 1.100–2.565 ₺. Ev ürünü bu aralığın alt-orta bandından başlıyor. Bunlar başlangıç önerisi; ilk haftada kendi malzeme maliyetinle doğrula.</p>
+    <div class="cols">
+      <div class="tblw"><table>
+        <tr><th>Pasta &amp; tatlı</th><th>Fiyat</th></tr>
+        <tr><td>Yaş pasta, 6–8 kişilik</td><td>1.150 ₺</td></tr>
+        <tr><td>Yaş pasta, 10–12 kişilik</td><td>1.550 ₺</td></tr>
+        <tr><td>Tasarım / butik pasta</td><td>1.900 ₺+</td></tr>
+        <tr><td>Kaymaklı kayısı tatlısı, 12'li</td><td>480 ₺</td></tr>
+        <tr><td>San Sebastian, 8 dilim</td><td>950 ₺</td></tr>
+        <tr><td>Islak kek, tepsi</td><td>420 ₺</td></tr>
+        <tr><td>Kayısılı / havuçlu kek</td><td>380 ₺</td></tr>
+        <tr><td>Malatya kurabiyesi, 1 kg</td><td>650 ₺</td></tr>
+      </table></div>
+      <div class="tblw"><table>
+        <tr><th>Ev yemekleri</th><th>Fiyat</th></tr>
+        <tr><td>El açması mantı, çiğ, 1 kg</td><td>650 ₺</td></tr>
+        <tr><td>Yoğurtlu mantı, porsiyon</td><td>240 ₺</td></tr>
+        <tr><td>Malatya içli köftesi, 20'li</td><td>900 ₺</td></tr>
+        <tr><td>Zeytinyağlı yaprak sarma, 1 kg</td><td>780 ₺</td></tr>
+        <tr><td>Analı kızlı, 4 kişilik</td><td>520 ₺</td></tr>
+        <tr><td>Su böreği, tepsi</td><td>1.250 ₺</td></tr>
+        <tr><td>Tuzlu kurabiye / poğaça, 1 kg</td><td>520 ₺</td></tr>
+      </table></div>
+    </div>
+    <p class="formula"><b>Fiyat ≈ (malzeme + kutu/ambalaj) × 2,5 – 3</b>. Emek, gaz/elektrik ve fire bu katsayının içinde. Katsayı 2'nin altına düşüyorsa fiyatı artır veya ürünü menüden çıkar.</p>
+  </section>
+
+  <section>
+    <h2>Başlamadan önce: yasal adımlar</h2>
+    <p>Kaynaklar 2026 rakamlarında birbirini tutmuyor. Aşağıdakileri vergi dairesi ve il tarım müdürlüğünden teyit et.</p>
+    <ol class="steps">
+      <li><b>Hijyen eğitimi belgesi.</b> MEB onaylı; Malatya Halk Eğitim Merkezi kurslarından alınır.</li>
+      <li><b>Esnaf muaflığı belgesi.</b> Vergi dairesinden veya Dijital Vergi Dairesi'nden. Şartlar: evde ve kendi emeğinle üretim, iş yeri ve sanayi tipi makine yok, satış internet üzerinden. Yıllık hasılat sınırı kaynaklarda yaklaşık 1,9 milyon ₺ olarak geçiyor.</li>
+      <li><b>Malatya İl Tarım ve Orman Müdürlüğü.</b> Ev üretimi gıda için işletme kaydı istenip istenmediğini sor.</li>
+      <li><b>Etiket.</b> Her kutuda ürün adı, üretim tarihi, son tüketim tarihi ve alerjenler (gluten, süt, yumurta, fındık/fıstık).</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>İlk iki hafta</h2>
+    <ol class="steps">
+      <li><b>Gün 1–2:</b> İsmi seç. Instagram işletme hesabı ve WhatsApp Business aç; bio ve öne çıkanları kur.</li>
+      <li><b>Gün 3–5:</b> İlk 9 gönderi: açılış duyurusu, iki menü, üç ürün tanıtımı, bir "mutfaktan" videosu, bir kayısı tatlısı Reels'i, bir "nasıl sipariş verilir" gönderisi.</li>
+      <li><b>Gün 6–7:</b> Komşulara, iş yerine ve okul velilerine tadım tepsisi; gelen yorumları story'de paylaş.</li>
+      <li><b>2. hafta:</b> Haftada 3 Reels, her gün "bugün fırında" story'si, haftalık sipariş kontenjanı.</li>
+    </ol>
+    <p class="formula"><b>Bio:</b> Ev yapımı pasta · kek · ev yemekleri | Malatya (Yeşilyurt–Battalgazi) | Sipariş: DM / WhatsApp, 1 gün önceden<br><b>Etiketler:</b> #malatya #malatyapasta #malatyaevyemekleri #yeşilyurt #battalgazi #evyapımı #butikpasta</p>
+  </section>
+
+  <section>
+    <h2>Kaynaklar</h2>
+    <p class="src">Esnaf muaflığı: <a href="https://www.parasut.com/blog/evden-e-ticaret-yapanlara-vergi-muafiyeti">Paraşüt</a>, <a href="https://www.ideasoft.com.tr/evden-eticaret-vergi-muafiyeti/">IdeaSoft</a>, <a href="https://www.alomaliye.com/2026/10/13/evlerde-uretilen-urunlerin-internetten-satisinda-esnaf-muafligi/">Alo Maliye</a> · Hijyen ve kayıt: <a href="https://ikas.com/tr/blog/evde-yemek-yapip-satmak">ikas</a>, <a href="https://www.tarimorman.gov.tr/Konular/Gida-Ve-Yem-Hizmetleri/Gida-Hizmetleri/Kayit-Onay">Tarım ve Orman Bakanlığı</a> · Fiyatlar: <a href="https://armut.com/malatya-pasta">Armut Malatya</a>, <a href="https://www.malatyapasta.com.tr/">Malatya Butik Pasta</a> · Yöresel lezzetler: <a href="https://yemek.com/malatya-yemekleri/">Yemek.com</a>, <a href="https://www.cnnturk.com/yasam/malatya-gastronomisi-kayisi-tatlisiyla-lezzet-rotasina-girdi-2305200">CNN Türk</a></p>
+  </section>
+</div>
