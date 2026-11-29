@@ -1,26 +1,26 @@
 <title>Bi Tepsi Başlangıç Kiti</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Raleway:ital,wght@0,400;0,600;0,700;0,800;1,500&display=swap">
 <style>
 /* Düzen: tek sütun çalışma defteri; her bölüm bir karar, şablonlar ızgarada */
 :root{
   --bg:#F7F3EA; --fg:#3D4526; --muted:#686f55; --line:#e1e3cf; --card:#fcfaf4;
   --kayisi:#6E7D3A; --fistik:#6E7D3A; --visne:#B5652F;
-  --display:'Playfair Display',Georgia,serif; --body:'Manrope','Segoe UI',Arial,sans-serif; --el:'Playfair Display',Georgia,serif;
+  --display:'Marcellus','Raleway',Georgia,serif; --body:'Raleway','Segoe UI',Arial,sans-serif; --el:'Raleway','Segoe UI',Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1e2113;--fg:#f0f1e6;--muted:#b3b89a;--line:#3a3f26;--card:#262a18;--kayisi:#b9c98a;--fistik:#c9d6a0;--visne:#e09a68;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#1e2113;--fg:#f0f1e6;--muted:#b3b89a;--line:#3a3f26;--card:#262a18;--kayisi:#b9c98a;--fistik:#c9d6a0;--visne:#e09a68;color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body)}
 .wrap{max-width:980px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1{font-family:var(--display);font-weight:700;font-size:clamp(38px,7vw,64px);line-height:1.05;text-wrap:balance}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(38px,7vw,64px);line-height:1.05;text-wrap:balance}
 h1 em{font-style:normal;color:var(--kayisi)}
 .lead{font-size:18px;color:var(--muted);max-width:62ch;margin-top:12px}
-h2{font-family:var(--display);font-weight:700;font-size:28px;margin:56px 0 6px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:400;font-size:28px;margin:56px 0 6px;text-wrap:balance}
 .el{font-family:var(--el);font-style:italic;color:var(--visne);font-size:22px}
 section>p{max-width:65ch;color:var(--muted)}
 .names{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:16px}
 .names div{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px 16px}
-.names b{font-family:var(--display);font-weight:700;font-size:21px;display:block}
+.names b{font-family:var(--display);font-weight:400;font-size:21px;display:block}
 .names span{font-size:14px;color:var(--muted)}
 .names .pick{border-color:var(--kayisi);box-shadow:inset 0 0 0 1px var(--kayisi)}
 .sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:16px}
@@ -82,7 +82,7 @@ ol.steps b{color:var(--fg)}
 
   <section>
     <h2>Logo</h2>
-    <p>Amblem: üstten görünen bakır tepsi; kenarında dövme izleri, ortasında üç Malatya içli köftesi. "Bi Tepsi" yazısındaki iki "i"nin noktası bakır renginde. Yazılar vektöre çevrildi; SVG dosyaları matbaaya, tabelaya ve sticker baskısına doğrudan gider.</p>
+    <p>Amblem: üstten görünen bakır tepsi; kenarında dövme izleri, ortasında bir kare trileçe dilimi. Dilimin karamel yüzeyinde kürdanla taranmış krema deseni var; alt kenarında krema ve pandispanya katmanı görünüyor. "Bi Tepsi" yazısındaki iki "i"nin noktası bakır renginde. Yazılar vektöre çevrildi; SVG dosyaları matbaaya, tabelaya ve sticker baskısına doğrudan gider.</p>
     <div class="logos">
       <figure class="w2 l"><img src="../logo/png/bitepsi_yatay_acik.png" alt="Yatay logo, açık zemin"><figcaption>Yatay · açık zemin</figcaption></figure>
       <figure class="w2 d"><img src="../logo/png/bitepsi_yatay_koyu.png" alt="Yatay logo, koyu zemin"><figcaption>Yatay · koyu zemin</figcaption></figure>
@@ -104,7 +104,7 @@ ol.steps b{color:var(--fg)}
       <div><i style="background:#F7F3EA"></i><p><b>Krem</b><br><code>#F7F3EA</code></p></div>
       <div><i style="background:#B5652F"></i><p><b>Bakır</b><br><code>#B5652F</code></p></div>
     </div>
-    <p style="margin-top:14px">Yazı tipleri: başlıklarda <b>Playfair Display</b> (klasik, kurumsal), metinlerde <b>Manrope</b> (temiz, okunaklı). Her ikisi de Türkçe karakterleri tam destekler ve ücretsizdir (Google Fonts).</p>
+    <p style="margin-top:14px">Yazı tipleri: logo ve başlıklarda <b>Marcellus</b> (şık, sade, premium), metin ve fiyatlarda <b>Raleway</b>. Her ikisi de Türkçe karakterleri tam destekler ve ücretsizdir (Google Fonts).</p>
   </section>
 
   <section>

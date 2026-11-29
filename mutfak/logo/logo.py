@@ -18,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'svg')
 
 C = dict(yesil='#9AAB63', koyu='#3D4526', zeytin='#6E7D3A', adacayi='#DDE3C3',
-         krem='#F7F3EA', bakir='#B5652F', bakir_acik='#D9895A')
+         krem='#F7F3EA', bakir='#B5652F', bakir_acik='#D9895A', kek='#E6BE85')
 
 FONTS = {k: TTFont(os.path.join(HERE, 'fonts', f)) for k, f in
          dict(baslik='marcellus.woff', italik='marcellus.woff', etiket='rw800.woff').items()}
@@ -87,8 +87,55 @@ def text_svg(fontkey, text, size, x, y, fill, tracking=0.0, tittle_color=None, a
     return out + '</g>', w
 
 
-MOTIF = os.environ.get('MOTIF', 'kofte')  # 'kofte' veya 'trilece'
+MOTIF = os.environ.get('MOTIF', 'dilim')  # 'dilim' (kare trileçe), 'trilece' (yuvarlak desen) veya 'kofte'
 _MID = 0
+
+
+def tuy_deseni(x0, y0, x1, y1, k, rh=4.3, cw=7.4, amp=5.0):
+    """Trileçe tüy deseni: yatay krema çizgileri, kürdanla sütun sütun bir aşağı bir yukarı çekilmiş."""
+    rh, cw, amp = rh * k, cw * k, amp * k
+    cx = (x0 + x1) / 2
+    yollar = []
+    y = y0 - amp
+    while y < y1 + amp:
+        pts = []
+        n = 200
+        for t in range(n + 1):
+            x = x0 - cw + (x1 - x0 + 2 * cw) * t / n
+            pos = (x - cx) / cw
+            j = round(pos)
+            u = min(1.0, abs(pos - j) * 2)
+            sign = 1 if j % 2 == 0 else -1
+            pts.append(f'{x:.2f} {y + sign * amp * (1 - u) ** 2.6:.2f}')
+        yollar.append('M ' + ' L '.join(pts))
+        y += rh
+    return ' '.join(yollar)
+
+
+def trilece_dilimi(cx, cy, k, color, accent):
+    """Tepsi üstünde kare trileçe dilimi: karamel üst yüz + tüy deseni, altta pandispanya kalınlığı."""
+    global _MID
+    _MID += 1
+    mid = f'dl{_MID}'
+    w, h, kal, r = 36 * k, 28 * k, 9.5 * k, 2.4 * k
+    x0, y0 = cx - w / 2, cy - (h + kal) / 2
+    mono = accent == color
+    desen = tuy_deseni(x0, y0, x0 + w, y0 + h, k)
+    out = [f'<defs><clipPath id="{mid}c"><rect x="{x0:.2f}" y="{y0:.2f}" width="{w:.2f}" height="{h:.2f}" rx="{r:.2f}"/></clipPath>']
+    if mono:
+        out.append(f'<mask id="{mid}m"><rect x="{x0-2:.2f}" y="{y0-2:.2f}" width="{w+4:.2f}" height="{h+kal+4:.2f}" fill="#fff"/>'
+                   f'<path d="{desen}" fill="none" stroke="#000" stroke-width="{1.0*k:.2f}" stroke-linecap="round"/>'
+                   f'<rect x="{x0-2:.2f}" y="{y0+h-0.6*k:.2f}" width="{w+4:.2f}" height="{1.8*k:.2f}" fill="#000"/></mask>')
+    out.append('</defs>')
+    if mono:
+        out.append(f'<g mask="url(#{mid}m)"><rect x="{x0:.2f}" y="{y0:.2f}" width="{w:.2f}" height="{h+kal:.2f}" rx="{r:.2f}" fill="{color}"/></g>')
+        return ''.join(out)
+    # pandispanya (yan yüz), karamel üst yüz, krema deseni
+    out.append(f'<rect x="{x0:.2f}" y="{y0+h-r:.2f}" width="{w:.2f}" height="{kal+r:.2f}" rx="{r:.2f}" fill="{C["kek"]}"/>')
+    out.append(f'<rect x="{x0:.2f}" y="{y0+h-r:.2f}" width="{w:.2f}" height="{r+2.6*k:.2f}" fill="#FFFFFF"/>')  # krema katmanı
+    out.append(f'<rect x="{x0:.2f}" y="{y0:.2f}" width="{w:.2f}" height="{h:.2f}" rx="{r:.2f}" fill="{accent}"/>')
+    out.append(f'<path d="{desen}" fill="none" stroke="#FFFFFF" stroke-width="{0.85*k:.2f}" stroke-linecap="round" clip-path="url(#{mid}c)"/>')
+    return ''.join(out)
 
 
 def mark(cx, cy, r, color, bg=None, accent=None):
@@ -105,7 +152,9 @@ def mark(cx, cy, r, color, bg=None, accent=None):
     for i in range(28):
         a = 2 * math.pi * i / 28
         out.append(f'<circle cx="{cx + 33.2*k*math.cos(a):.2f}" cy="{cy + 33.2*k*math.sin(a):.2f}" r="{1.15*k:.2f}" fill="{color}"/>')
-    if MOTIF == 'trilece':
+    if MOTIF == 'dilim':
+        out.append(trilece_dilimi(cx, cy, k, color, accent))
+    elif MOTIF == 'trilece':
         # trileçe deseni: karamel üstüne çekilmiş krema çizgileri, kürdanla sütun sütun ters yönde taranmış
         # (balık kılçığı / tüy deseni). Renkli sürümde çizgiler krem, tek renkli sürümde karamelden oyulur.
         global _MID

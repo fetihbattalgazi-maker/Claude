@@ -30,7 +30,8 @@ TÜRKPATENT kaydı ayrıca kontrol edilmeli.
 
 ## Logo
 `logo/logo.py` → `logo/svg/` (vektör, yazılar path'e çevrilmiş), `node logo/render.js` → `logo/png/` (şeffaf).
-- Amblem: üstten bakır tepsi, dövme kenar, üç içli köfte. "i" noktaları bakır.
+- Amblem: üstten bakır tepsi, dövme kenar; ortasında kare trileçe dilimi (karamel üstünde kürdanla taranmış
+  tüy deseni, altta krema ve pandispanya katmanı). "i" noktaları bakır. Eski köfteli sürüm: `MOTIF=kofte`.
 - Sürümler: yatay (açık / koyu / beyaz), dikey sloganlı (açık / koyu), Instagram profil 1080×1080,
   amblem (açık / koyu / beyaz / uygulama ikonu), yuvarlak mühür (kutu sticker'ı).
 - Fontlar `logo/fonts/` (Marcellus, Raleway; SIL Open Font License).
