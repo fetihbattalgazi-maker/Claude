@@ -1,0 +1,26 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Allura&family=Pinyon+Script&family=Dancing+Script:wght@600&family=Sacramento&family=Alex+Brush&family=Raleway:wght@600;800&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box} body{background:transparent}
+.sheet{width:2160px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:24px;background:#d9dbcf}
+.c{position:relative;border-radius:24px;height:520px;background:#F7F3EA;display:grid;place-items:center}
+.no{position:absolute;top:20px;left:24px;font:800 24px Raleway;color:#B5652F}
+.ad{position:absolute;bottom:16px;left:0;right:0;text-align:center;font:600 19px Raleway;color:#6E7D3A;padding:0 16px}
+svg{width:600px;height:420px;overflow:visible}
+</style></head><body><div class="sheet" id="s"></div>
+<script>
+const K='#3D4526',B='#B5652F',Z='#6E7D3A',A='#9AAB63',KR='#F7F3EA';
+const tepsiAlt=(col,y=270,w=210)=>`<path d="M${300-w} ${y} Q300 ${y+30} ${300+w} ${y}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round"/><path d="M${300-w} ${y} q-26 -6 -30 12 M${300+w} ${y} q26 -6 30 12" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round"/>`;
+const tag=(col,y=345)=>`<text x="300" y="${y}" text-anchor="middle" font-family="Raleway" font-weight="800" font-size="17" letter-spacing="7" fill="${col}">EV MUTFAĞI · MALATYA</text>`;
+const yazi=(f,fs,col,y=225,extra='')=>`<text x="300" y="${y}" text-anchor="middle" font-family="${f}" font-size="${fs}" fill="${col}" ${extra}>bi tepsi</text>`;
+const fontlar=[['Great Vibes',160,'Great Vibes · klasik, akıcı (şu anki)'],['Allura',170,'Allura · ince, zarif'],['Pinyon Script',120,'Pinyon Script · kaligrafik, resmî'],
+ ['Dancing Script',140,'Dancing Script · neşeli, kalın, en okunaklı'],['Sacramento',170,'Sacramento · tek çizgi, kalem gibi'],['Alex Brush',150,'Alex Brush · fırça, el yapımı']];
+const V=fontlar.map(([f,fs,ad])=>[yazi(f,fs,K)+tepsiAlt(B)+tag(Z),ad,KR]);
+// birleşimler (Great Vibes ile)
+V.push([`<ellipse cx="300" cy="200" rx="250" ry="130" fill="none" stroke="${B}" stroke-width="10"/><ellipse cx="300" cy="200" rx="236" ry="118" fill="none" stroke="${Z}" stroke-width="4"/><ellipse cx="300" cy="200" rx="222" ry="106" fill="none" stroke="${Z}" stroke-width="1.4" stroke-dasharray="1.5 7" stroke-linecap="round"/>`+
+ `<path d="M42 175 q-34 25 0 50 M558 175 q34 25 0 50" fill="none" stroke="${B}" stroke-width="12" stroke-linecap="round"/>`+yazi('Great Vibes',130,K,215)+`<text x="300" y="262" text-anchor="middle" font-family="Raleway" font-weight="800" font-size="15" letter-spacing="6" fill="${B}">EV MUTFAĞI · MALATYA</text>`,'Oval tepsi (9 numara) içinde el yazısı',KR]);
+V.push([yazi('Great Vibes',150,K,215)+`<path d="M110 262 L490 262 L466 292 Q462 298 452 298 L148 298 Q138 298 134 292 Z" fill="${A}"/><path d="M110 262 q-28 -4 -34 14 M490 262 q28 -4 34 14" fill="none" stroke="${A}" stroke-width="8" stroke-linecap="round"/>`+tag(B,350),'Yazı dolu bir tepsinin üstünde duruyor',KR]);
+V.push([yazi('Great Vibes',160,KR)+tepsiAlt('#D07A3E')+tag(A),'Koyu zeytin zemin, krem yazı, bakır tepsi',K]);
+document.getElementById('s').innerHTML=V.map((v,i)=>`<div class="c" style="background:${v[2]}"><div class="no">${i+1}</div><svg viewBox="0 0 600 420">${v[0]}</svg><div class="ad" style="${v[2]==K?'color:#DDE3C3':''}">${v[1]}</div></div>`).join('');
+document.fonts.ready.then(()=>document.body.dataset.ok=1);
+</script></body></html>
