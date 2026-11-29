@@ -85,9 +85,24 @@ def title(d, lines, t, t0=-1.0, cy=280, sz=82, colors=None, alpha=1.0):
     s = back(p)
     for i, l in enumerate(lines):
         txt(d, l, 540, cy + i * sz * 1.12, sz * s, (colors[i] if colors else WHITE), alpha * min(1, p * 3), stroke=5, shadow=True)
-def watermark(d):
-    txt(d, 'LOGICCORELAB', 540, 140, 34, CYAN, 0.8)
-    d.rounded_rectangle([P(470), P(168), P(610), P(173)], radius=P(2), fill=CYAN + (150,))
+_logo_raw, _logo_c = {}, {}
+def logo(fr, part, cx, cy, width, alpha=1.0):
+    """Channel logo (shorts/assets/logo_*.png, transparent). part: 'mark' | 'word' | ''."""
+    if width < 4 or alpha <= 0: return
+    if part not in _logo_raw:
+        _logo_raw[part] = Image.open(os.path.join(HERE, 'assets', f'logo_{part}.png' if part else 'logo.png')).convert('RGBA')
+    im0 = _logo_raw[part]; w = int(width * S); h = max(2, int(im0.height * w / im0.width)); key = (part, w)
+    if key not in _logo_c:
+        if len(_logo_c) > 200: _logo_c.clear()
+        _logo_c[key] = im0.resize((w, h), Image.LANCZOS)
+    im = _logo_c[key]; m = im.getchannel('A')
+    if alpha < 1: m = m.point(lambda v: int(v * alpha))
+    fr.paste(im, (P(cx) - w // 2, P(cy) - h // 2), m)
+def watermark(d, fr=None):
+    if fr is None:
+        txt(d, 'LOGICCORELAB', 540, 140, 34, CYAN, 0.8)
+        d.rounded_rectangle([P(470), P(168), P(610), P(173)], radius=P(2), fill=CYAN + (150,)); return
+    logo(fr, 'mark', 432, 145, 58, 0.95); logo(fr, 'word', 572, 147, 200, 0.95)
 def person(d, cx, cy, size, color, alpha=1.0, outline=None):
     A = int(255 * alpha); r = size * 0.22
     d.ellipse([P(cx - r), P(cy - size * 0.47), P(cx + r), P(cy - size * 0.47 + 2 * r)], fill=color + (A,))
@@ -101,9 +116,9 @@ def outro(fr, d, t, t_logic, t_brand, tagline='LOGIC > INTUITION'):
             a = math.radians(j * 30 + t * 25); r1, r2 = 230, 300 + 20 * math.sin(t * 4 + j)
             d.line([(P(540 + r1 * math.cos(a)), P(700 + r1 * math.sin(a))), (P(540 + r2 * math.cos(a)), P(700 + r2 * math.sin(a)))],
                    fill=YEL + (int(170 * p),), width=P(10))
-    icon(fr, 'bulb', 540, 700, 330 * back(prog(t, 0.05, 0.5)))
+    logo(fr, 'mark', 540, 700, 300 * back(prog(t, 0.05, 0.5)))
     s = back(prog(t, t_logic, 0.45)); txt(d, tagline, 540, 1010, 76 * s, WHITE, stroke=5, shadow=True)
-    s = back(prog(t, t_brand, 0.45)); txt(d, 'LogicCoreLab', 540, 1125, 104 * s, CYAN, stroke=5, shadow=True)
+    s = back(prog(t, t_brand, 0.45)); logo(fr, 'word', 540, 1125, 600 * s)
     s = back(prog(t, t_brand + 0.3, 0.45)) * (1 + 0.04 * math.sin(t * 6)); pill(d, 'FOLLOW FOR MORE', 540, 1262, 46, YEL, DARK, s)
 
 # ---------- subtitles ----------
@@ -201,17 +216,61 @@ def subs_from(EN, TR, T, D, lang='tr'):
         for p_ in parts:
             b = a + (end - T[i]) * len(p_) / tot; items.append((a, b, p_)); a = b
     return build_subs(items, lang)
-def make_frame(scene_fns, starts, fade_in, subs, no_wm=(), trf=0.35):
+# ---------- end card: like / comment / save / subscribe ----------
+CTA_LEN = 2.6
+CTA_TAPS = [0.55, 0.95, 1.35, 1.75]
+CTA_BTNS = [('like', 'LIKE', 'LIKED', 300, 1000, (62, 130, 246)), ('comment', 'COMMENT', 'COMMENT', 780, 1000, (62, 130, 246)),
+            ('save', 'SAVE', 'SAVED', 300, 1170, (245, 184, 64)), ('bell', 'SUBSCRIBE', 'SUBSCRIBED', 780, 1170, (90, 94, 110))]
+_cta_loaded = [False]
+def cta(fr, lt):
+    """Animated end card drawn over the last scene; lt = seconds since the card started."""
+    if not _cta_loaded[0]:
+        for n, c in [('like', '1f44d'), ('comment', '1f4ac'), ('save', '1f516'), ('bell', '1f514'), ('hand', '1f446')]: load_icon(n, c)
+        _cta_loaded[0] = True
+    d = ImageDraw.Draw(fr, 'RGBA')
+    d.rectangle([0, 0, W, H], fill=(6, 8, 22, int(242 * eio(prog(lt, 0, 0.3)))))
+    logo(fr, 'mark', 540, 540, 300 * back(prog(lt, 0.05, 0.4)))
+    logo(fr, 'word', 540, 780, 560 * back(prog(lt, 0.15, 0.4)))
+    for k, (ic, lab, done, x, y, onc) in enumerate(CTA_BTNS):
+        s = back(prog(lt, 0.2 + k * 0.07, 0.35))
+        if s <= 0.01: continue
+        tap = CTA_TAPS[k]; on = lt >= tap + 0.05
+        bump = 1 + 0.12 * math.sin(math.pi * clamp((lt - tap) / 0.25)) if lt >= tap else 1
+        w, h = 430 * s * bump, 130 * s * bump
+        base = RED if ic == 'bell' else (40, 44, 62)
+        col = onc if on else base
+        d.rounded_rectangle([P(x - w / 2), P(y - h / 2), P(x + w / 2), P(y + h / 2)], radius=P(h / 2), fill=col + (255,))
+        ang = 18 * math.sin((lt - tap) * 30) * max(0, 1 - (lt - tap) / 0.8) if (ic == 'bell' and on) else 0
+        isz = 78 * s * bump
+        if ang:
+            im = _raw['bell'].resize((max(4, int(isz * S)),) * 2, Image.LANCZOS).rotate(ang, resample=Image.BICUBIC)
+            fr.paste(im, (P(x - w / 2 + 70 * s) - im.width // 2, P(y) - im.height // 2), im)
+        else: icon(fr, ic, x - w / 2 + 70 * s, y, isz)
+        lab_ = done if on else lab
+        fs = min(40, int(250 / max(1, text_w(d, lab_, 40)) * 40)) * s * bump
+        txt(d, lab_, x + 35 * s, y, fs, WHITE)
+    seq = [(540, 1450)] + [(x + 120, y + 70) for _, _, _, x, y, _ in CTA_BTNS]
+    times = [0.2] + CTA_TAPS
+    if lt > 0.2:
+        k = max(i for i in range(len(times)) if times[i] <= lt)
+        if k < len(seq) - 1:
+            u = eio(clamp((lt - times[k]) / (times[k + 1] - times[k]) * 1.6)); (x0, y0), (x1, y1) = seq[k], seq[k + 1]
+            hx, hy = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
+        else: hx, hy = seq[-1]
+        press = 0.85 if any(0 <= lt - tp < 0.12 for tp in CTA_TAPS) else 1.0
+        icon(fr, 'hand', hx, hy, 120 * press, alpha=1 - prog(lt, CTA_LEN - 0.4, 0.3))
+def make_frame(scene_fns, starts, fade_in, subs, no_wm=(), trf=0.35, cta_at=None):
     def scene_abs(k, t):
         fr = bg(); d = ImageDraw.Draw(fr, 'RGBA'); r = scene_fns[k](fr, d, t)
         fr = r if isinstance(r, Image.Image) else fr
-        if k not in no_wm: watermark(ImageDraw.Draw(fr, 'RGBA'))
+        if k not in no_wm: watermark(ImageDraw.Draw(fr, 'RGBA'), fr)
         return fr
     def frame(t):
         k = max(i for i in range(len(starts)) if starts[i] <= t + 1e-9)
         fr = scene_abs(k, t); lt = t - starts[k]
         if k in fade_in and lt < trf: fr = Image.blend(scene_abs(k - 1, starts[k] - 0.001), fr, eio(lt / trf))
-        draw_sub(ImageDraw.Draw(fr, 'RGBA'), subs, t)
+        if cta_at is not None and t >= cta_at: cta(fr, t - cta_at)
+        else: draw_sub(ImageDraw.Draw(fr, 'RGBA'), subs, t)
         return fr
     return frame
 def cli(frame, total, here, workers=2):

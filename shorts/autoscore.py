@@ -17,7 +17,7 @@ MOODS = {
     'tense':   ([Dm, Am, E, Am],                       'pizz',    0.5,  900,  0.6,      True,   'A'),
 }
 
-def make(V, mood='curious', payoff=None, pops=(), ticks=(), out_dir=None, seed=7):
+def make(V, mood='curious', payoff=None, pops=(), ticks=(), out_dir=None, seed=7, cta_at=None):
     S, T, D, TOTAL = V.ST, V.T, V.D, V.TOTAL
     prog, inst, stepf, cut, B, groove, root = MOODS[mood]
     out_dir = out_dir or os.path.join(os.path.dirname(os.path.abspath(V.__file__)), 'out')
@@ -61,5 +61,14 @@ def make(V, mood='curious', payoff=None, pops=(), ticks=(), out_dir=None, seed=7
     for p in pops: pop(p)
     for t0, t1, cnt in ticks:
         for j in range(cnt): fx.tick(t0 + j * (t1 - t0) / cnt, 0.11)
+    if cta_at is not None:
+        import engine as E
+        for k, tp in enumerate(E.CTA_TAPS):
+            nn = int(0.04 * SR); x = np.arange(nn) / SR
+            fx.add(bp(fx.rng.standard_normal(nn), 1500, 6000) * np.exp(-x / 0.006), cta_at + tp, 0.35)
+            pop(cta_at + tp + 0.03, 0.18)
+        nn = int(1.0 * SR); x = np.arange(nn) / SR
+        fx.add((np.sin(2 * np.pi * 1318.5 * x) + 0.6 * np.sin(2 * np.pi * 1760 * x)) * np.exp(-x / 0.25) * (0.6 + 0.4 * np.sin(2 * np.pi * 14 * x)), cta_at + E.CTA_TAPS[-1] + 0.05, 0.2)
+        whoosh(cta_at - 0.1, 0.2)
     fx.write(os.path.join(out_dir, 'fx.wav'), fade=0.3)
     print('score ok', mood, round(TOTAL, 2), 's')

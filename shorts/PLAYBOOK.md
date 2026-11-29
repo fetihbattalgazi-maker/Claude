@@ -33,6 +33,16 @@ The current format pairs English narration with Turkish subtitles, which serves 
 - 3–5 hashtags: 1–2 topical (#Nvidia, #Mars), 1–2 category (#science, #space), plus #Shorts.
 - Cover: 3–5 huge words, one big icon, one contrasting number badge. Readable at phone-thumbnail size.
 
+## Brand: logo and end card
+- Channel logo: `shorts/assets/logo_original.png` (owner's original). Transparent cut-outs made from it:
+  `logo.png` (full), `logo_mark.png` (brain + flask symbol), `logo_word.png` ("logiccorelab" wordmark).
+  Use them through `engine.logo(fr, 'mark'|'word'|'', cx, cy, width)`. Do not redraw or recolor the logo.
+- Watermark (top of every scene) = logo mark + wordmark, via `watermark(d, fr)`.
+- Every video ends with the animated end card: `make_frame(..., cta_at=<end of last sentence + 0.45>)` and
+  `make_timeline(..., end_pad=CTA_LEN + 0.2)`. A hand taps LIKE → COMMENT → SAVE → SUBSCRIBE; the buttons
+  change to LIKED / SAVED / SUBSCRIBED and the bell rings. Pass the same `cta_at` to `autoscore.make` for
+  the click and bell sounds.
+
 ## Production rules (house style)
 - Visuals drawn in code (engine.py), icons from Twemoji (CC-BY 4.0, credit in the description).
 - Music and sound effects self-synthesized (music/synthlib.py). No Higgsfield music.

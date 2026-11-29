@@ -10,7 +10,7 @@ def make(out_dir, lines, icons, badge, sub=None):
     for name, code in icons: E.load_icon(name, code)
     names = [n for n, _ in icons]
     # vertical
-    fr = E.bg(); d = ImageDraw.Draw(fr, 'RGBA'); E.watermark(d)
+    fr = E.bg(); d = ImageDraw.Draw(fr, 'RGBA'); E.watermark(d, fr)
     y = 290
     for text, col in lines:
         sz = min(130, int(980 / max(1, E.text_w(d, text, 100)) * 100))
