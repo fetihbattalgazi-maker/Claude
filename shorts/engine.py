@@ -216,14 +216,13 @@ def subs_from(EN, TR, T, D, lang='tr'):
         for p_ in parts:
             b = a + (end - T[i]) * len(p_) / tot; items.append((a, b, p_)); a = b
     return build_subs(items, lang)
-# ---------- end card: YouTube-style Like / Comment / Save / Subscribe ----------
-# Buttons follow YouTube's dark-theme look (#272727 pills, white Subscribe pill) using Google's Material Symbols
-# (Apache 2.0, shorts/assets/ui) and Roboto. No YouTube logo or trademark artwork is used.
-CTA_LEN = 2.6
-CTA_TAPS = [0.55, 0.95, 1.35, 1.75]
-YT_PILL = (39, 39, 39); YT_TEXT = (241, 241, 241); YT_SUB = (241, 241, 241)
-CTA_BTNS = [('thumb_up', 'Like', 'Liked', 300, 1000), ('chat_bubble', 'Comment', 'Comment', 780, 1000),
-            ('bookmark', 'Save', 'Saved', 300, 1170), ('notifications', 'Subscribe', 'Subscribed', 780, 1170)]
+# ---------- end card v2: channel logo + YouTube logo, Like + Subscribe (owner's request 2026-11-29) ----------
+# YouTube icon drawn to its brand spec (#FF0000 rounded rectangle, white play triangle, unmodified) next to the
+# channel logo. Buttons: YouTube dark-theme Like pill (#272727, Material Symbols, Roboto) and the red Subscribe pill.
+CTA_LEN = 3.2
+CTA_TAPS = [1.25, 2.15]
+YT_RED = (255, 0, 0); YT_PILL = (39, 39, 39); YT_TEXT = (241, 241, 241)
+CTA_LIKE = (540, 1170); CTA_SUBB = (540, 1380)
 _ui, _rob = {}, {}
 def _ui_icon(name, filled, px):
     key = (name, filled, px)
@@ -240,46 +239,96 @@ def _roboto(sz):
         _rob[k] = f
     return _rob[k]
 _cta_loaded = [False]
+def yt_icon(d, cx, cy, w, alpha=1.0):
+    """YouTube play-button icon (brand colours, proportions ~1.43:1)."""
+    if w < 4 or alpha <= 0: return
+    h = w / 1.43; A = int(255 * alpha)
+    d.rounded_rectangle([P(cx - w / 2), P(cy - h / 2), P(cx + w / 2), P(cy + h / 2)], radius=P(h * 0.3), fill=YT_RED + (A,))
+    tw, th = w * 0.27, h * 0.42
+    d.polygon([(P(cx - tw * 0.42), P(cy - th / 2)), (P(cx - tw * 0.42), P(cy + th / 2)), (P(cx + tw * 0.58), P(cy))], fill=(255, 255, 255, A))
+def _burst(d, cx, cy, u, cols, n=14, r0=90, r1=230):
+    if not 0 < u < 1: return
+    for j in range(n):
+        a = j / n * 6.283 + 0.3; r = r0 + (r1 - r0) * eo(u); rr = 14 * (1 - u) + 3
+        c = cols[j % len(cols)]
+        d.ellipse([P(cx + r * math.cos(a) - rr), P(cy + r * math.sin(a) - rr), P(cx + r * math.cos(a) + rr), P(cy + r * math.sin(a) + rr)], fill=c + (int(255 * (1 - u)),))
+def _ring(d, cx, cy, u, col, r0, r1, wd=6):
+    if not 0 < u < 1: return
+    r = r0 + (r1 - r0) * eo(u)
+    d.ellipse([P(cx - r), P(cy - r), P(cx + r), P(cy + r)], outline=col + (int(220 * (1 - u)),), width=P(wd))
+def _pill_btn(fr, d, cx, cy, w, h, bgc, fgc, label, ic=None, filled=False, ic_rot=0.0, shine=None):
+    d.rounded_rectangle([P(cx - w / 2), P(cy - h / 2), P(cx + w / 2), P(cy + h / 2)], radius=P(h / 2), fill=bgc + (255,))
+    if shine is not None and 0 < shine < 1:
+        lay = Image.new('L', (P(w), P(h)), 0); ld = ImageDraw.Draw(lay)
+        x = -0.3 * w + 1.6 * w * shine
+        ld.polygon([(P(x), 0), (P(x + 70), 0), (P(x + 10), P(h)), (P(x - 60), P(h))], fill=110)
+        m = Image.new('L', (P(w), P(h)), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, P(w) - 1, P(h) - 1], radius=P(h / 2), fill=255)
+        from PIL import ImageChops
+        lay = ImageChops.multiply(lay, m); fr.paste((255, 255, 255), (P(cx - w / 2), P(cy - h / 2)), lay)
+    f = _roboto(h * 0.36); tw = d.textlength(label, font=f) / S
+    isz = int(h * 0.48 * S); gap = h * 0.14
+    total = tw + ((isz / S) + gap if ic else 0); x0 = cx - total / 2
+    if ic:
+        im = _ui_icon(ic, filled, max(4, isz))
+        if abs(ic_rot) > 0.3: im = im.rotate(ic_rot, resample=Image.BICUBIC)
+        fr.paste(im, (P(x0), P(cy) - im.height // 2), im); x0 += isz / S + gap
+    d.text((P(x0), P(cy)), label, font=f, fill=fgc + (255,), anchor='lm')
 def cta(fr, lt):
-    """YouTube-style animated end card drawn over the last scene; lt = seconds since the card started."""
+    """End card v2 drawn over the last scene; lt = seconds since the card started."""
     if not _cta_loaded[0]:
         load_icon('hand', '1f446'); _cta_loaded[0] = True
     d = ImageDraw.Draw(fr, 'RGBA')
-    d.rectangle([0, 0, W, H], fill=(15, 15, 15, int(242 * eio(prog(lt, 0, 0.3)))))
-    logo(fr, 'mark', 540, 540, 300 * back(prog(lt, 0.05, 0.4)))
-    logo(fr, 'word', 540, 780, 560 * back(prog(lt, 0.15, 0.4)))
-    for k, (ic, lab, done, x, y) in enumerate(CTA_BTNS):
-        s = back(prog(lt, 0.2 + k * 0.07, 0.35))
-        if s <= 0.01: continue
-        tap = CTA_TAPS[k]; on = lt >= tap + 0.05
-        bump = 1 + 0.08 * math.sin(math.pi * clamp((lt - tap) / 0.22)) if lt >= tap else 1
-        sub = ic == 'notifications'
-        bgc = (YT_SUB if not on else YT_PILL) if sub else YT_PILL
-        fgc = (15, 15, 15) if (sub and not on) else YT_TEXT
-        w, h = 420 * s * bump, 116 * s * bump
-        d.rounded_rectangle([P(x - w / 2), P(y - h / 2), P(x + w / 2), P(y + h / 2)], radius=P(h / 2), fill=bgc + (255,))
-        lab_ = done if on else lab
-        f = _roboto(44 * s * bump); tw = d.textlength(lab_, font=f) / S
-        show_icon = not sub or on
-        isz = int(60 * s * bump * S); gap = 18 * s
-        total = tw + ((isz / S) + gap if show_icon else 0); x0 = x - total / 2
-        if show_icon:
-            im = _ui_icon(ic, on, max(4, isz))
-            if sub and on:
-                ang = 16 * math.sin((lt - tap) * 30) * max(0, 1 - (lt - tap) / 0.8)
-                if abs(ang) > 0.3: im = im.rotate(ang, resample=Image.BICUBIC)
-            fr.paste(im, (P(x0), P(y) - im.height // 2), im); x0 += isz / S + gap
-        d.text((P(x0), P(y)), lab_, font=f, fill=fgc + (255,), anchor='lm')
-    seq = [(540, 1450)] + [(x + 120, y + 70) for _, _, _, x, y in CTA_BTNS]
-    times = [0.2] + CTA_TAPS
-    if lt > 0.2:
+    # 1) circular wipe into a dark stage
+    r = 2300 * eio(prog(lt, 0, 0.4))
+    d.ellipse([P(540 - r), P(960 - r), P(540 + r), P(960 + r)], fill=(12, 12, 16, 245))
+    # 2) channel logo flies in from the left, YouTube icon from the right; they meet with a shockwave
+    u1 = prog(lt, 0.12, 0.45); u2 = prog(lt, 0.2, 0.45)
+    LY = 680; lx = -250 + (340 + 250) * back(u1); yx = 1330 - (1330 - 765) * back(u2)
+    hit = prog(lt, 0.62, 0.55)
+    _ring(d, 550, LY, hit, (0, 200, 255), 110, 340, 6); _ring(d, 550, LY, prog(lt, 0.7, 0.55), YT_RED, 90, 300, 5)
+    bob = 6 * math.sin(lt * 3.2)
+    logo(fr, 'mark', lx, LY + bob, 290 * (1 + 0.08 * math.sin(math.pi * hit)) if u1 > 0 else 0)
+    yt_icon(d, yx, LY - bob, 250 * (1 + 0.08 * math.sin(math.pi * hit)) if u2 > 0 else 0)
+    s = eo(prog(lt, 0.55, 0.4))
+    if s > 0:
+        txt(d, '×', 552, LY, 96 * s, (200, 200, 210), s, stroke=0)
+        logo(fr, 'word', 540, 920 + 40 * (1 - s), 600, alpha=s)
+    # 3) Like button slides up, gets tapped
+    tl, ts = CTA_TAPS
+    for k, (cx, cy, t0) in enumerate([(CTA_LIKE[0], CTA_LIKE[1], 0.7), (CTA_SUBB[0], CTA_SUBB[1], 0.85)]):
+        a = prog(lt, t0, 0.4)
+        if a <= 0: continue
+        yy = cy + 160 * (1 - eo(a)); sc = 0.6 + 0.4 * back(a)
+        tap = tl if k == 0 else ts; on = lt >= tap + 0.04
+        press = 1 - 0.07 * math.sin(math.pi * clamp((lt - tap + 0.06) / 0.16)) if lt >= tap - 0.06 else 1
+        bump = 1 + 0.1 * math.sin(math.pi * clamp((lt - tap - 0.1) / 0.3)) if lt >= tap + 0.1 else 1
+        z = sc * press * bump
+        if k == 0:
+            _pill_btn(fr, d, cx, yy, 470 * z, 128 * z, YT_PILL, YT_TEXT, 'Liked' if on else 'Like', 'thumb_up', on,
+                      ic_rot=(18 * math.sin(math.pi * clamp((lt - tap) / 0.35)) if on else 0))
+            _ring(d, cx, yy, prog(lt, tap, 0.45), (62, 166, 255), 80, 300, 6)
+            _burst(d, cx - 120, yy, prog(lt, tap + 0.03, 0.55), [(62, 166, 255), (255, 255, 255), (255, 214, 0)])
+        else:
+            if on:
+                ang = 18 * math.sin((lt - tap) * 30) * max(0, 1 - (lt - tap) / 0.9)
+                _pill_btn(fr, d, cx, yy, 600 * z, 148 * z, YT_PILL, YT_TEXT, 'Subscribed', 'notifications', True, ic_rot=ang)
+            else:
+                pulse_ = 1 + 0.035 * math.sin(lt * 9) * prog(lt, 1.4, 0.2)
+                _pill_btn(fr, d, cx, yy, 600 * z * pulse_, 148 * z * pulse_, YT_RED, (255, 255, 255), 'SUBSCRIBE',
+                          shine=prog(lt, 1.55, 0.5))
+            _ring(d, cx, yy, prog(lt, tap, 0.5), YT_RED, 100, 380, 8)
+            _burst(d, cx, yy, prog(lt, tap + 0.03, 0.7), [YT_RED, (255, 255, 255), (255, 214, 0), (0, 200, 255)], n=22, r0=150, r1=420)
+    # 4) a tapping hand guides the eye
+    seq = [(700, 1750), (CTA_LIKE[0] + 175, CTA_LIKE[1] + 65), (CTA_SUBB[0] + 235, CTA_SUBB[1] + 75)]
+    times = [0.75, tl, ts]
+    if lt > 0.75:
         k = max(i for i in range(len(times)) if times[i] <= lt)
         if k < len(seq) - 1:
-            u = eio(clamp((lt - times[k]) / (times[k + 1] - times[k]) * 1.6)); (xa, ya), (xb, yb) = seq[k], seq[k + 1]
-            hx, hy = xa + (xb - xa) * u, ya + (yb - ya) * u
+            u = eio(clamp((lt - times[k]) / (times[k + 1] - times[k]) * 1.5)); (xa, ya), (xb, yb) = seq[k], seq[k + 1]
+            hx, hy = xa + (xb - xa) * u, ya + (yb - ya) * u - 60 * math.sin(math.pi * u)
         else: hx, hy = seq[-1]
-        press = 0.85 if any(0 <= lt - tp < 0.12 for tp in CTA_TAPS) else 1.0
-        icon(fr, 'hand', hx, hy, 120 * press, alpha=1 - prog(lt, CTA_LEN - 0.4, 0.3))
+        press = 0.82 if any(0 <= lt - tp < 0.12 for tp in CTA_TAPS) else 1.0
+        icon(fr, 'hand', hx, hy, 125 * press, alpha=prog(lt, 0.75, 0.2) * (1 - prog(lt, CTA_LEN - 0.55, 0.3)))
 def make_frame(scene_fns, starts, fade_in, subs, no_wm=(), trf=0.35, cta_at=None):
     def scene_abs(k, t):
         fr = bg(); d = ImageDraw.Draw(fr, 'RGBA'); r = scene_fns[k](fr, d, t)
