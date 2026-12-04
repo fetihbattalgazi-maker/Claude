@@ -24,3 +24,24 @@ Komşuya giden tepsi gibi: bol, taze, özenle.
 ## Paylaşırken
 - Önce gönderiyi paylaş ve profilde sabitle; aynı gün story'yi at, üstüne "Geri sayım" çıkartması ekle (açılış tarihi).
 - Story'ye "Bildirim al" çıkartması koyarsan açılış günü takipçilere otomatik hatırlatma gider.
+
+## Seçilen sürüm · "Pek yakında burada." (kullanıcının fotoğrafıyla)
+Görseller (Mac): `~/Downloads/bi tepsi/Bi_Tepsi_Pek_Yakinda_Gonderi.jpg` (1080×1350) ve `..._Story.jpg` (1080×1920).
+Fotoğraf: `IMG_3991.HEIC` (üstten çekim, limonlu ve orman meyveli tabaklar), `sips` ile JPG'ye çevrildi.
+Düzen: krem zemin, üstte logo + "Pek yakında burada.", ortada yuvarlak köşeli çerçevede fotoğrafın tamamı
+(yazı ürünün üstüne binmez), altta "Takipte kal @bitepsiden". Katman: `mutfak/gorsel/yakinda3.html`
+(`node mutfak/gorsel/render_yakinda3.js`); birleştirme Mac'te ffmpeg (pencere ölçüleri dosyanın başındaki notta).
+
+Açıklama:
+```
+Pek yakında burada. 🍋🫐
+
+Malatya'nın yeni ev mutfağı Bi Tepsi çok yakında siparişlere açılıyor. Limonlu ve orman meyveli mini cheesecake'ler, pastalar, kekler ve ev yemekleri; hepsi evde, kendi elimizle.
+
+Komşuya giden tepsi gibi: bol, taze, özenle.
+
+🔔 Açılış günü özel tanışma paketi için şimdiden takip et.
+📩 Ön sipariş ve sorular için DM
+
+#bitepsi #malatya #çokyakında #evyapımı #malatyapasta #cheesecake #evyemekleri #yeşilyurt #battalgazi
+```
