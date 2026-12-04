@@ -1,11 +1,13 @@
-# Gönderi 2 · Reels: mini cheesecake (40 sn)
+# Gönderi 2 · Reels: mini cheesecake (v2, 60 sn)
 
-Video: Mac'te `~/Downloads/bi tepsi/Bi_Tepsi_Reels_Cheesecake.mp4` (1080×1920, 30 fps, H.264 + AAC).
-Kurgu: `mutfak/video/kurgu.sh` (12 klip, sırasıyla; kesmeler 108 BPM müziğin vuruşlarında).
-Müzik: `mutfak/video/muzik.py` (kendi sentezimiz, telif yok). Yazılar ve kapanış: `mutfak/video/katmanlar.html`.
+Video: Mac'te `~/Downloads/bi tepsi/Bi_Tepsi_Reels_Cheesecake_v2.mp4` (1080×1920, 30 fps, 60 sn, H.264 + AAC).
+Kurgu: `mutfak/video/kurgu2.sh` (12 klip sırasıyla, 29 çekim; kesmeler 124 BPM müziğin vuruşlarında).
+Müzik: `mutfak/video/muzik2.py` (hareketli, kendi sentezimiz, telif yok). Katmanlar: `mutfak/video/katmanlar.html`.
+(v1, 40 sn: `kurgu.sh` + `muzik.py`; geri bildirimle değiştirildi: adım yazıları kaldırıldı, hareketler tam gösteriliyor.)
 
-Akış: 0-2 sn kanca (final ürün + "Mini cheesecake") → 11 adım (hızlandırma ve ağır çekimler,
-numaralı adım etiketleri) → 31 sn "Afiyet olsun" finali (müzikteki yükselişle) → 35,6 sn logo kapanışı (vuruşla).
+Akış: 0-2 sn kanca → hazırlık (her hareket önce geniş, sonra detay yakınlaşma ve ağır çekim) →
+32,9 sn drop: krema (muhallebi) kepçeyle dökülür ve kalıbı tam doldurur → limon ve böğürtlen sosu →
+52,3 sn "Afiyet olsun" → 56,1 sn logo.
 
 ## Açıklama
 ```
