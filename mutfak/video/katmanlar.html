@@ -48,6 +48,10 @@ body{background:transparent;font-family:Raleway,Arial,sans-serif}
 .sinema-son .logo svg{width:640px;height:auto;display:block}
 .sinema-son .slogan{font-family:Marcellus,serif;font-size:54px;color:rgba(247,243,234,.88);margin-top:46px}
 .sinema-son .alt{font-size:28px;font-weight:700;letter-spacing:.24em;color:#9AAB63;margin-top:30px}
+.sinema-beyaz{background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:120px}
+.sinema-beyaz .logo svg{width:640px;height:auto;display:block}
+.sinema-beyaz .slogan{font-family:Marcellus,serif;font-size:54px;color:#3D4526;margin-top:46px}
+.sinema-beyaz .alt{font-size:28px;font-weight:700;letter-spacing:.24em;color:#B5652F;margin-top:30px}
 </style>
 </head>
 <body>
@@ -64,7 +68,8 @@ K.push(['afiyet', `<div class="afiyet"><h2>Afiyet olsun</h2><p>Sipariş için DM
 K.push(['kapanis', `<div class="k kapanis"><div class="kose" style="left:-300px;top:-300px"></div><div class="kose" style="right:-300px;bottom:-300px"></div><div class="logo">${LOGO.acik}</div><div class="slogan">Tepsi boş dönmez.</div><div class="buton">Sipariş için DM 📩</div><div class="hesap">@bitepsi.malatya</div></div>`]);
 K.push(['baslik', `<div class="baslik"><div class="ust">Bİ TEPSİ MUTFAĞINDAN</div><h1>Mini cheesecake</h1><div class="cizgi"></div><p>limonlu &amp; orman meyveli</p></div>`]);
 K.push(['sinema_son', `<div class="k sinema-son"><div class="logo">${LOGO.koyu}</div><div class="slogan">Tepsi boş dönmez.</div><div class="alt">SİPARİŞ İÇİN DM · @BİTEPSİ.MALATYA</div></div>`]);
-document.getElementById('sahne').innerHTML = K.map(([ad, h]) => ad === 'kapanis' ? h.replace('class="k kapanis"', `class="k kapanis" data-ad="${ad}"`) : ad === 'sinema_son' ? h.replace('class="k sinema-son"', `class="k sinema-son" data-ad="${ad}"`) : `<div class="k" data-ad="${ad}">${h}</div>`).join('');
+K.push(['sinema_beyaz', `<div class="k sinema-beyaz"><div class="logo">${LOGO.acik}</div><div class="slogan">Tepsi boş dönmez.</div><div class="alt">SİPARİŞ İÇİN DM · @BİTEPSİ.MALATYA</div></div>`]);
+document.getElementById('sahne').innerHTML = K.map(([ad, h]) => ad === 'kapanis' ? h.replace('class="k kapanis"', `class="k kapanis" data-ad="${ad}"`) : ad === 'sinema_son' ? h.replace('class="k sinema-son"', `class="k sinema-son" data-ad="${ad}"`) : ad === 'sinema_beyaz' ? h.replace('class="k sinema-beyaz"', `class="k sinema-beyaz" data-ad="${ad}"`) : `<div class="k" data-ad="${ad}">${h}</div>`).join('');
 document.fonts.ready.then(() => document.body.dataset.ok = 1);
 </script>
 </body>

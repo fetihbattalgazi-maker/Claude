@@ -45,7 +45,7 @@ cekim() {
 
 logo() {
   local d=$(( 6 * B ))
-  nice -n 15 $F -hide_banner -v error -y -threads 2 -filter_threads 1 -loop 1 -t $d -i $K/sinema_son.png \
+  nice -n 15 $F -hide_banner -v error -y -threads 2 -filter_threads 1 -loop 1 -t $d -i $K/sinema_beyaz.png \
     -filter_complex "[0:v]fps=30,scale=1080:1920,scale=w='trunc(1080*(1+0.03*t/${d})/2)*2':h=-2:eval=frame,crop=1080:1920,setsar=1,fade=t=in:st=0.15:d=0.7,format=yuv420p[v]" \
     -map "[v]" -an -r 30 -c:v h264_videotoolbox -b:v 8M -profile:v high -pix_fmt yuv420p -t $d "$O/99.mp4"
   echo "çekim 99 tamam (logo)"

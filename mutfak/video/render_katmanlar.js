@@ -14,7 +14,7 @@ fs.mkdirSync(out, { recursive: true });
   await p.waitForSelector('body[data-ok]');
   for (const el of await p.$$('[data-ad]')) {
     const ad = await el.getAttribute('data-ad');
-    await el.screenshot({ path: path.join(out, ad + '.png'), omitBackground: !['kapanis', 'sinema_son'].includes(ad) });
+    await el.screenshot({ path: path.join(out, ad + '.png'), omitBackground: !['kapanis', 'sinema_son', 'sinema_beyaz'].includes(ad) });
   }
   await b.close();
   console.log(fs.readdirSync(out).length + ' katman -> ' + out);
