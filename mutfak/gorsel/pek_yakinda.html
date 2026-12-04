@@ -5,53 +5,36 @@
 <title>Pek Yakında Burada Afişi</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Raleway:wght@500;600;700;800&display=swap">
 <style>
-/* Tipografik duyuru afişi: fotoğraf ve çizim yok. Bakır zemin, ekranı dolduran dev yazı, ince krem çizgiler,
-   dönen yazılı mühür rozeti. Gönderi 1080x1350. */
-:root{--bakir:#B5652F;--bakir-koyu:#9E5426;--krem:#F7F3EA;--koyu:#2F3620;--acik:#DDE3C3}
+/* Tipografik duyuru afişi (fotoğraf yok), logo kahraman: zeytin yeşili zemin, ortada büyük logo krem tepsi
+   zemininde, yazılar küçük ve sakin. Gönderi 1080x1350. */
+:root{--zeytin:#6E7D3A;--zeytin-koyu:#58662C;--krem:#F7F3EA;--koyu:#2F3620;--bakir:#B5652F;--cicek:#DDE3C3}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#777;padding:40px;font-family:Raleway,Arial,sans-serif}
 .k{position:relative;width:1080px;height:1350px;overflow:hidden;color:var(--krem);
-  background:radial-gradient(ellipse at 30% 25%,#C2703A 0%,var(--bakir) 45%,var(--bakir-koyu) 100%)}
-.cizgi{position:absolute;left:70px;right:70px;height:2px;background:rgba(247,243,234,.55)}
-.ust{position:absolute;left:70px;right:70px;top:64px;display:flex;align-items:center;justify-content:space-between}
-.ust svg{width:230px;height:auto;display:block}
-.ust span{font-weight:800;font-size:22px;letter-spacing:.32em}
-.dev{position:absolute;left:62px;top:250px;font-family:Marcellus,serif;font-weight:400;line-height:.86;letter-spacing:-.01em}
-.dev div{font-size:262px}
-.dev .son{color:var(--koyu)}
-.alt{position:absolute;left:70px;bottom:70px;max-width:560px}
-.alt p{font-size:34px;font-weight:600;line-height:1.35}
-.alt .takip{display:inline-flex;align-items:center;gap:14px;margin-top:22px;font-weight:700;font-size:26px;letter-spacing:.05em}
-.alt .takip b{background:var(--krem);color:var(--koyu);border-radius:60px;padding:12px 30px;font-weight:800;letter-spacing:.02em}
-.muhur{position:absolute;right:58px;bottom:52px;width:290px;height:290px}
+  background:radial-gradient(ellipse at 50% 45%,#7E8E46 0%,var(--zeytin) 45%,var(--zeytin-koyu) 100%)}
+.ust{position:absolute;left:0;right:0;top:92px;text-align:center;font-weight:800;font-size:22px;letter-spacing:.42em;color:var(--cicek)}
+.ust i{display:inline-block;width:46px;height:2px;background:var(--cicek);vertical-align:middle;margin:0 18px}
+.logo{position:absolute;left:50%;top:300px;width:900px;transform:translateX(-50%)}
+.logo svg{width:100%;height:auto;display:block;position:relative}
+.logo .zemin{position:absolute;left:50%;top:50%;width:83%;height:79%;transform:translate(-50%,-50%);border-radius:50%;
+  background:var(--krem);box-shadow:0 26px 60px rgba(30,36,14,.35)}
+.slogan{position:absolute;left:0;right:0;top:880px;text-align:center;font-family:Marcellus,serif;font-size:76px;line-height:1}
+.slogan em{font-style:normal;color:var(--koyu)}
+.alt{position:absolute;left:0;right:0;bottom:96px;display:flex;flex-direction:column;align-items:center;gap:22px}
+.alt p{font-size:26px;font-weight:600;letter-spacing:.04em;color:var(--cicek)}
+.alt b{background:var(--krem);color:var(--koyu);border-radius:60px;padding:11px 30px;font-size:24px;font-weight:800;letter-spacing:.02em}
 </style>
 </head>
 <body>
 <div class="k" id="afis">
-  <div class="ust"><div id="logo"></div><span>EV MUTFAĞI · MALATYA</span></div>
-  <div class="cizgi" style="top:200px"></div>
-  <div class="dev"><div>Pek</div><div>yakında</div><div class="son">burada.</div></div>
-  <div class="cizgi" style="bottom:390px"></div>
-  <div class="alt">
-    <p>Pasta, kek ve ev yemekleri.<br>Siparişler çok yakında açılıyor.</p>
-    <div class="takip">Takipte kal <b>@bitepsiden</b></div>
-  </div>
-  <svg class="muhur" viewBox="0 0 300 300">
-    <defs><path id="yay" d="M150 150 m-112 0 a112 112 0 1 1 224 0 a112 112 0 1 1 -224 0"/></defs>
-    <circle cx="150" cy="150" r="146" fill="none" stroke="#F7F3EA" stroke-width="3"/>
-    <circle cx="150" cy="150" r="88" fill="#2F3620"/>
-    <text font-family="Raleway" font-weight="800" font-size="23" fill="#F7F3EA">
-      <textPath href="#yay" textLength="698" lengthAdjust="spacing">KOMŞUYA GİDEN TEPSİ GİBİ · MALATYA ·</textPath>
-    </text>
-    <g id="minilogo"></g>
-  </svg>
+  <div class="ust"><i></i>MALATYA<i></i></div>
+  <div class="logo"><div class="zemin"></div><div id="logo"></div></div>
+  <div class="slogan">Pek yakında <em>burada.</em></div>
+  <div class="alt"><p>Pasta, kek ve ev yemekleri · Siparişler çok yakında</p><b>@bitepsiden</b></div>
 </div>
 <script src="../sablon/logo_svg.js"></script>
 <script>
-document.getElementById('logo').innerHTML = LOGO.beyaz;
-// mühürün ortasına küçük beyaz logo (600x330 görünüm alanını 150 genişliğe sığdır)
-document.getElementById('minilogo').innerHTML =
-  `<g transform="translate(150 150) scale(0.25) translate(-300 -165)">${LOGO.beyaz.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '')}</g>`;
+document.getElementById('logo').innerHTML = LOGO.acik;
 document.fonts.ready.then(() => document.body.dataset.ok = 1);
 </script>
 </body>
