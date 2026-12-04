@@ -1,6 +1,7 @@
 #!/bin/zsh
 # Bi Tepsi · mini cheesecake sinematik Reels v3 (1080x1920, 30 fps, ~43 sn, 95 BPM; kesmeler 1-2 vuruşta)
-# Referans tarzı: karanlık-sıcak renk, derin siyahlar, film greni, güçlü vinyet, yakın detay planları,
+# Referans tarzı kurgu: yakın detay planları, 1-2 vuruşta kesmeler, ağır çekimler,
+# (geri bildirimle: vinyet, koyu ton ve film greni kaldırıldı; renk doğal ve aydınlık)
 # kutusuz zarif başlık, sonda siyaha kararma ve koyu logo kartı. Filigran yok, adım yazısı yok.
 # Bilgisayarı yormamak için: tek tek, nice, 2 çekirdek, donanım çözme/kodlama (VideoToolbox).
 # Müzik: muzik3.py (+ dosyadaki EQ zinciri) -> katmanlar/muzik_sinema.m4a. Katmanlar: baslik.png, sinema_son.png.
@@ -14,8 +15,8 @@ O=$A/parcalar3
 mkdir -p $O
 B=0.63157895   # vuruş (sn), 95 BPM
 
-# sinematik renk: siyahlar derin, vurgular yumuşak, doygunluk hafif düşük, gölgeler sıcak, film greni, vinyet
-RENK="curves=master='0/0 0.12/0.055 0.5/0.46 0.88/0.86 1/0.95',eq=saturation=0.9:contrast=1.04:gamma=0.97,colorbalance=rs=0.05:gs=0.01:bs=-0.04:rm=0.02:bm=-0.02:rh=0.02:bh=-0.03,unsharp=5:5:0.4,vignette=angle=PI/4.2,noise=alls=5:allf=t"
+# renk: doğal ve aydınlık (vinyet, koyu ton ve film greni yok), hafif kontrast, canlı renk, netlik
+RENK="eq=contrast=1.05:saturation=1.12:brightness=0.015,unsharp=5:5:0.5"
 HDR="zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p"
 
 # cekim <no> <klip> <giriş_sn> <hız> <vuruş> <katman|-> <giriş: none|flash|black> <çıkış: none|black> <zoom> <mx> <my> <itme> [hdr]
@@ -45,7 +46,7 @@ cekim() {
 logo() {
   local d=$(( 6 * B ))
   nice -n 15 $F -hide_banner -v error -y -threads 2 -filter_threads 1 -loop 1 -t $d -i $K/sinema_son.png \
-    -filter_complex "[0:v]fps=30,scale=1080:1920,scale=w='trunc(1080*(1+0.03*t/${d})/2)*2':h=-2:eval=frame,crop=1080:1920,setsar=1,noise=alls=4:allf=t,fade=t=in:st=0.15:d=0.7,format=yuv420p[v]" \
+    -filter_complex "[0:v]fps=30,scale=1080:1920,scale=w='trunc(1080*(1+0.03*t/${d})/2)*2':h=-2:eval=frame,crop=1080:1920,setsar=1,fade=t=in:st=0.15:d=0.7,format=yuv420p[v]" \
     -map "[v]" -an -r 30 -c:v h264_videotoolbox -b:v 8M -profile:v high -pix_fmt yuv420p -t $d "$O/99.mp4"
   echo "çekim 99 tamam (logo)"
 }
