@@ -37,6 +37,17 @@ body{background:transparent;font-family:Raleway,Arial,sans-serif}
 .kapanis .buton{margin-top:60px;background:var(--koyu);color:var(--krem);border-radius:90px;padding:32px 72px;font-size:46px;font-weight:800}
 .kapanis .hesap{margin-top:34px;font-size:40px;font-weight:700;color:var(--zeytin);letter-spacing:.04em}
 .kapanis .kose{position:absolute;width:640px;height:640px;border-radius:50%;border:4px dashed var(--acik);opacity:.5}
+
+/* sinematik (v3): kutusuz başlık ve koyu logo kartı */
+.baslik{position:absolute;left:0;right:0;top:560px;text-align:center;color:#fff;text-shadow:0 4px 28px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.5)}
+.baslik .ust{font-weight:700;font-size:24px;letter-spacing:.5em;opacity:.9}
+.baslik h1{font-family:Marcellus,serif;font-weight:400;font-size:128px;line-height:1;margin-top:26px;letter-spacing:.01em}
+.baslik .cizgi{width:90px;height:2px;background:rgba(255,255,255,.85);margin:34px auto 0}
+.baslik p{font-size:40px;font-weight:500;letter-spacing:.12em;margin-top:30px}
+.sinema-son{background:#0E0F0B;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:120px}
+.sinema-son .logo svg{width:640px;height:auto;display:block}
+.sinema-son .slogan{font-family:Marcellus,serif;font-size:54px;color:rgba(247,243,234,.88);margin-top:46px}
+.sinema-son .alt{font-size:28px;font-weight:700;letter-spacing:.24em;color:#9AAB63;margin-top:30px}
 </style>
 </head>
 <body>
@@ -51,7 +62,9 @@ K.push(['kanca', `<div class="kanca"><div class="ust">Bİ TEPSİ MUTFAĞINDAN</d
 ADIMLAR.forEach((a, i) => K.push([`adim${String(i + 1).padStart(2, '0')}`, `<div class="adim"><i>${i + 1}</i><span>${a}</span></div>`]));
 K.push(['afiyet', `<div class="afiyet"><h2>Afiyet olsun</h2><p>Sipariş için DM 📩</p></div>`]);
 K.push(['kapanis', `<div class="k kapanis"><div class="kose" style="left:-300px;top:-300px"></div><div class="kose" style="right:-300px;bottom:-300px"></div><div class="logo">${LOGO.acik}</div><div class="slogan">Tepsi boş dönmez.</div><div class="buton">Sipariş için DM 📩</div><div class="hesap">@bitepsi.malatya</div></div>`]);
-document.getElementById('sahne').innerHTML = K.map(([ad, h]) => ad === 'kapanis' ? h.replace('class="k kapanis"', `class="k kapanis" data-ad="${ad}"`) : `<div class="k" data-ad="${ad}">${h}</div>`).join('');
+K.push(['baslik', `<div class="baslik"><div class="ust">Bİ TEPSİ MUTFAĞINDAN</div><h1>Mini cheesecake</h1><div class="cizgi"></div><p>limonlu &amp; orman meyveli</p></div>`]);
+K.push(['sinema_son', `<div class="k sinema-son"><div class="logo">${LOGO.koyu}</div><div class="slogan">Tepsi boş dönmez.</div><div class="alt">SİPARİŞ İÇİN DM · @BİTEPSİ.MALATYA</div></div>`]);
+document.getElementById('sahne').innerHTML = K.map(([ad, h]) => ad === 'kapanis' ? h.replace('class="k kapanis"', `class="k kapanis" data-ad="${ad}"`) : ad === 'sinema_son' ? h.replace('class="k sinema-son"', `class="k sinema-son" data-ad="${ad}"`) : `<div class="k" data-ad="${ad}">${h}</div>`).join('');
 document.fonts.ready.then(() => document.body.dataset.ok = 1);
 </script>
 </body>
