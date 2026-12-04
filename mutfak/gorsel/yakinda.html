@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Çok Yakında Görseli</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Raleway:wght@500;600;700;800&display=swap">
+<style>
+/* "Çok yakında" duyurusu: fotoğraf üstüne binen şeffaf yazı katmanı (gönderi 4:5 ve story 9:16).
+   Fotoğraf: 12.MOV 77. sn, orman meyveli ve limonlu cheesecake'lerle dolu tepsi (Mac'te ffmpeg ile birleştirilir). */
+:root{--bakir:#B5652F;--bakir-acik:#E0915A;--zeytin:#6E7D3A;--acik:#9AAB63;--koyu:#3D4526;--krem:#F7F3EA}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:transparent;font-family:Raleway,Arial,sans-serif}
+.k{position:relative;overflow:hidden;color:var(--krem)}
+.g45{width:1080px;height:1350px}
+.g916{width:1080px;height:1920px}
+.ust-perde{position:absolute;left:0;right:0;top:0;background:linear-gradient(180deg,rgba(24,27,16,.92) 0%,rgba(24,27,16,.78) 45%,rgba(24,27,16,0) 100%)}
+.alt-perde{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,rgba(24,27,16,.94) 0%,rgba(24,27,16,.7) 50%,rgba(24,27,16,0) 100%)}
+.yazi{position:absolute;left:80px;right:80px;text-align:center}
+.rozet{display:inline-flex;align-items:center;gap:18px;font-weight:800;font-size:30px;letter-spacing:.34em;color:var(--bakir-acik)}
+.rozet i{display:block;width:60px;height:2px;background:var(--bakir-acik)}
+h1{font-family:Marcellus,serif;font-weight:400;line-height:.98;letter-spacing:.005em;margin-top:22px;text-shadow:0 6px 30px rgba(0,0,0,.35)}
+h1 em{font-style:normal;color:var(--bakir-acik)}
+.alt-yazi{font-weight:600;letter-spacing:.02em;color:rgba(247,243,234,.92);margin-top:24px}
+.imza{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:18px}
+.imza svg{height:auto;display:block;filter:drop-shadow(0 4px 16px rgba(0,0,0,.4))}
+.imza .takip{display:flex;align-items:center;gap:16px;font-weight:700;letter-spacing:.06em}
+.imza .takip b{background:var(--krem);color:var(--koyu);border-radius:60px;padding:12px 30px;font-weight:800;letter-spacing:.02em}
+
+/* gönderi 4:5 */
+.g45 .ust-perde{height:560px}
+.g45 .alt-perde{height:470px}
+.g45 .yazi{top:86px}
+.g45 h1{font-size:150px}
+.g45 .alt-yazi{font-size:40px}
+.g45 .imza{bottom:58px}
+.g45 .imza svg{width:330px}
+.g45 .imza .takip{font-size:30px}
+
+/* story 9:16 */
+.g916 .ust-perde{height:820px}
+.g916 .alt-perde{height:760px}
+.g916 .yazi{top:250px}
+.g916 h1{font-size:170px}
+.g916 .alt-yazi{font-size:46px}
+.g916 .imza{bottom:300px}
+.g916 .imza svg{width:420px}
+.g916 .imza .takip{font-size:36px}
+</style>
+</head>
+<body>
+<div id="sahne"></div>
+<script src="../sablon/logo_svg.js"></script>
+<script>
+const icerik = (fmt) => `
+  <div class="ust-perde"></div><div class="alt-perde"></div>
+  <div class="yazi">
+    <div class="rozet"><i></i>ÇOK YAKINDA · MALATYA<i></i></div>
+    <h1>Tepsiler <em>doluyor.</em></h1>
+    <div class="alt-yazi">Malatya'nın yeni ev mutfağı geliyor.</div>
+  </div>
+  <div class="imza">${LOGO.beyaz}<div class="takip">Takipte kal <b>@bitepsiden</b></div></div>`;
+document.getElementById('sahne').innerHTML =
+  `<div class="k g45" data-ad="yakinda_gonderi">${icerik('45')}</div>` +
+  `<div class="k g916" data-ad="yakinda_story">${icerik('916')}</div>`;
+document.fonts.ready.then(() => document.body.dataset.ok = 1);
+</script>
+</body>
+</html>
