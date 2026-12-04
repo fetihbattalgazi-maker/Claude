@@ -5,48 +5,47 @@
 <title>Pek Yakında Burada</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Raleway:wght@500;600;700;800&display=swap">
 <style>
-/* "Pek yakında burada." duyurusu: kullanıcının fotoğrafı (IMG_3991, üstten çekim: limonlu ve orman meyveli
-   mini cheesecake tabakları) üstüne binen katman. Açık krem geçişler, koyu yazı; ürün ortada net kalır.
-   Fotoğrafla birleştirme Mac'te ffmpeg ile yapılır (bkz. mutfak/gonderiler/03_cok_yakinda.md). */
-:root{--krem:247,243,234;--koyu:#3D4526;--bakir:#B5652F;--zeytin:#6E7D3A}
+/* "Pek yakında burada." duyurusu. Kullanıcının fotoğrafı (IMG_3991, üstten: limonlu ve orman meyveli mini
+   cheesecake tabakları) yuvarlak köşeli bir çerçevede, tamamen görünür; yazı ve logo krem zeminde, ürünün üstünde değil.
+   Bu katman opak kremdir ve fotoğraf penceresi şeffaftır; Mac'te ffmpeg fotoğrafı pencerenin altına koyar:
+     gönderi: pencere x=140 y=330 800x920  -> foto 800 genişliğe ölçek, y=70'ten 920 kırp
+     story:   pencere x=120 y=640 840x1120 -> foto 840x1120 (tamamı) */
+:root{--krem:#F7F3EA;--koyu:#3D4526;--bakir:#B5652F;--zeytin:#6E7D3A}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:transparent;font-family:Raleway,Arial,sans-serif}
 .k{position:relative;overflow:hidden}
 .g45{width:1080px;height:1350px}
 .g916{width:1080px;height:1920px}
-.ust{position:absolute;left:0;right:0;top:0;background:linear-gradient(180deg,rgba(var(--krem),.97) 0%,rgba(var(--krem),.93) 55%,rgba(var(--krem),0) 100%)}
-.alt{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,rgba(var(--krem),.97) 0%,rgba(var(--krem),.9) 55%,rgba(var(--krem),0) 100%)}
-.yazi{position:absolute;left:60px;right:60px;text-align:center}
-.rozet{display:inline-flex;align-items:center;gap:18px;font-weight:800;letter-spacing:.34em;color:var(--bakir)}
-.rozet i{display:block;width:60px;height:2px;background:var(--bakir)}
-h1{font-family:Marcellus,serif;font-weight:400;line-height:1;color:var(--koyu);margin-top:14px;white-space:nowrap}
+.pencere{position:absolute;border-radius:30px;box-shadow:0 0 0 3000px var(--krem)}
+.cerceve{position:absolute;border-radius:36px;border:3px solid rgba(181,101,47,.55)}
+.ust{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.ust svg{height:auto;display:block}
+h1{font-family:Marcellus,serif;font-weight:400;line-height:1;color:var(--koyu);white-space:nowrap}
 h1 em{font-style:normal;color:var(--bakir)}
-.imza{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:14px}
-.imza svg{height:auto;display:block}
-.imza .takip{display:flex;align-items:center;gap:14px;font-weight:700;letter-spacing:.06em;color:var(--zeytin)}
-.imza .takip b{background:var(--koyu);color:rgb(var(--krem));border-radius:60px;padding:11px 28px;font-weight:800;letter-spacing:.02em}
+.takip{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:16px;font-weight:700;letter-spacing:.06em;color:var(--zeytin)}
+.takip b{background:var(--koyu);color:var(--krem);border-radius:60px;padding:11px 30px;font-weight:800;letter-spacing:.02em}
 
-.g45 .ust{height:330px}.g45 .alt{height:300px}
-.g45 .yazi{top:52px}.g45 .rozet{font-size:26px}.g45 h1{font-size:108px}
-.g45 .imza{bottom:34px}.g45 .imza svg{width:250px}.g45 .imza .takip{font-size:26px}
+.g45 .pencere{left:140px;top:330px;width:800px;height:920px}
+.g45 .cerceve{left:132px;top:322px;width:816px;height:936px}
+.g45 .ust{top:34px;gap:16px}.g45 .ust svg{width:250px}.g45 h1{font-size:104px}
+.g45 .takip{bottom:26px;font-size:26px}
 
-/* story: üst ve alt düz krem, fotoğraf ortada (400-1840), kenarları krem içine erir */
-.g916 .zemin-ust{position:absolute;left:0;right:0;top:0;height:400px;background:rgb(var(--krem))}
-.g916 .ust{top:400px;height:220px;background:linear-gradient(180deg,rgba(var(--krem),1) 0%,rgba(var(--krem),0) 100%)}
-.g916 .alt{height:420px}
-.g916 .yazi{top:150px}.g916 .rozet{font-size:30px}.g916 h1{font-size:118px}
-.g916 .imza{bottom:170px}.g916 .imza svg{width:330px}.g916 .imza .takip{font-size:32px}
+.g916 .pencere{left:120px;top:640px;width:840px;height:1120px}
+.g916 .cerceve{left:112px;top:632px;width:856px;height:1136px}
+.g916 .ust{top:120px;gap:24px}.g916 .ust svg{width:300px}.g916 h1{font-size:150px;line-height:.98}
+.g916 .takip{top:1790px;font-size:32px}
 </style>
 </head>
 <body>
 <div id="sahne"></div>
 <script src="../sablon/logo_svg.js"></script>
 <script>
-const metin = `<div class="yazi"><div class="rozet"><i></i>BİTEPSİ · MALATYA<i></i></div><h1>Pek yakında <em>burada.</em></h1></div>`;
-const imza = `<div class="imza">${LOGO.acik}<div class="takip">Takipte kal <b>@bitepsiden</b></div></div>`;
+const takip = `<div class="takip">Takipte kal <b>@bitepsiden</b></div>`;
 document.getElementById('sahne').innerHTML =
-  `<div class="k g45" data-ad="katman_gonderi"><div class="ust"></div><div class="alt"></div>${metin}${imza}</div>` +
-  `<div class="k g916" data-ad="katman_story"><div class="zemin-ust"></div><div class="ust"></div><div class="alt"></div>${metin}${imza}</div>`;
+  `<div class="k g45" data-ad="katman_gonderi"><div class="pencere"></div><div class="cerceve"></div>
+     <div class="ust">${LOGO.acik}<h1>Pek yakında <em>burada.</em></h1></div>${takip}</div>` +
+  `<div class="k g916" data-ad="katman_story"><div class="pencere"></div><div class="cerceve"></div>
+     <div class="ust">${LOGO.acik}<h1>Pek yakında<br><em>burada.</em></h1></div>${takip}</div>`;
 document.fonts.ready.then(() => document.body.dataset.ok = 1);
 </script>
 </body>
