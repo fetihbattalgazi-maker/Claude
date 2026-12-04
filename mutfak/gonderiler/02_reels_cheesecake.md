@@ -29,7 +29,9 @@ Hangisi senin favorin: limon mu böğürtlen mi? 👇
 - Müzik videonun içinde; Instagram'dan ayrıca müzik ekleme (ikisi üst üste biner).
 
 ## v3 · Sinematik (önerilen, 43 sn)
-Video: Mac'te `~/Downloads/bi tepsi/Bi_Tepsi_Reels_Cheesecake_Sinematik.mp4` (1080×1920, 30 fps, 43 sn).
+Video: Mac'te `~/Downloads/bi tepsi/Bi_Tepsi_Reels_Cheesecake_Sinematik_Dogal.mp4` (1080×1920, 30 fps, 43 sn):
+aynı kurgu ve müzik, doğal ve aydınlık renk (vinyet, koyu ton ve film greni geri bildirimle kaldırıldı).
+İlk karanlık sürüm: `Bi_Tepsi_Reels_Cheesecake_Sinematik.mp4`.
 Referans: aynı klasördeki Reels ekran kaydı (karanlık-sıcak sinematik renk, yakın detaylar, sonda siyah logo).
 Kurgu: `mutfak/video/kurgu3.sh` (25 çekim, kesmeler 1-2 vuruşta). Müzik: `mutfak/video/muzik3.py`
 (95 BPM sinematik hip-hop: 808 bas, piyano, yaylılar, darbe sesleri; referansın tempo ve frekans dengesine göre,
