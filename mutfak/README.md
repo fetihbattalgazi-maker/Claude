@@ -2,7 +2,7 @@
 
 Evde üretilen pasta, kek, kurabiye ve ev yemeklerinin Instagram (DM + WhatsApp Business) üzerinden Malatya
 merkezde (Yeşilyurt, Battalgazi) satışı. Sıfırdan başlangıç: Kasım 2026. Marka ismi henüz seçilmedi;
-marka adı **Bi Tepsi** (slogan: "Tepsi boş dönmez", kullanıcı adı önerisi @bitepsi.malatya).
+marka adı **Bi Tepsi** (slogan: "Tepsi boş dönmez", Instagram: @bitepsiden).
 
 ## Klasör
 - `sablon/sablonlar.html`: Instagram şablonları (gönderi 1080×1350, story 1080×1920, öne çıkan kapakları).

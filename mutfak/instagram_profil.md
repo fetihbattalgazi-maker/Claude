@@ -3,7 +3,7 @@
 Instagram sınırları: ad 30 karakter, biyografi 150 karakter. Aşağıdaki sayılar emoji dahil.
 
 ## Kullanıcı adı
-@bitepsi.malatya (boş değilse: @bitepsimalatya, @bi.tepsi.malatya, @bitepsi.ev)
+**@bitepsiden** (seçilen ve kullanılan adres)
 
 ## Ad alanı (Instagram aramasında bu alan da taranır)
 - **Bi Tepsi | Ev Mutfağı Malatya** (29) ← önerilen; "ev mutfağı" ve "Malatya" aramalarında çıkar
