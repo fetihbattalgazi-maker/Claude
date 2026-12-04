@@ -1,13 +1,14 @@
 """Bi Tepsi Reels müziği v2: hareketli, enerjik, mutfak groove'u.
 
-124 BPM, Fa majör (F - C - Dm - Bb). Ölçü = 1.935 sn. 26 ölçü = 50.3 sn.
-Yapı (ölçü):  0-2 giriş (riff + el çırpma, kanca sahnesi)
-              2-10 groove A (kick, clap, 16'lık hi-hat, oktav bas, marimba riff)
-              10-12 yükseliş (trampet dolgusu, riser)
-              12-20 groove B (tam enerji: akor vuruşları, üst riff, açık hi-hat)
-              20-22 kırılma (yarım tempo, final sahnesine hazırlık)
-              22-24 final (crash + tam groove, "Afiyet olsun")
-              24-26 kapanış (büyük vuruş + çan, logo)
+124 BPM, Fa majör (F - C - Dm - Bb). Ölçü = 1.935 sn. 31 ölçü = 60.0 sn.
+Yapı (ölçü, video kurgusuyla eşli):
+              0 kanca (riff + el çırpma + kick)
+              1-15 groove A (taban ve dolgu hazırlığı)
+              15-17 yükseliş (trampet dolgusu, riser) -> 17'de krema dökülüşü
+              17-25 groove B, drop (tam enerji: akor vuruşları, üst riff, açık hi-hat; krema, limon, böğürtlen)
+              25-27 kırılma (yarım tempo, böğürtlen ve zaman atlaması)
+              27-29 final (crash + tam groove, "Afiyet olsun")
+              29-31 kapanış (büyük vuruş + çan, logo)
 Örnek ses veya yapay zekâ yok; her şey music/synthlib.py ve aşağıdaki davul sesleriyle sentezlenir.
 Kullanım: python3 mutfak/video/muzik2.py <cikti.wav>
 """
@@ -23,7 +24,7 @@ BPM = 124
 BEAT = 60 / BPM
 BAR = 4 * BEAT
 S16 = BEAT / 4
-NBAR = 26
+NBAR = 31
 TOPLAM = NBAR * BAR
 
 F_ = (['F3', 'A3', 'C4'], 'F2')
@@ -83,17 +84,17 @@ def main(path):
     for b in range(NBAR):
         t0 = b * BAR
         ch = DONGU[b % 4]
-        giris = b < 2
-        yukselis = b in (10, 11)
-        kirilma = b in (20, 21)
-        kapanis = b >= 24
+        giris = False
+        yukselis = b in (15, 16)
+        kirilma = b in (25, 26)
+        kapanis = b >= 29
         if kapanis:
             continue
         # pad her yerde, hafif
         s.pad(ch[0], t0, BAR, 0.07 if not kirilma else 0.11, 1300, att=0.05, rel=0.4)
         # riff
         riff(s, ch, t0, 1, 0.2 if not giris else 0.24)
-        if 12 <= b < 20 or 22 <= b < 24:
+        if 17 <= b < 25 or 27 <= b < 29:
             riff(s, ch, t0 + S16 * 2, 2, 0.09)  # üst oktav cevap
         # el çırpma 2 ve 4
         for v in (1, 3):
@@ -114,7 +115,7 @@ def main(path):
         # 16'lık hi-hat, vurgulu
         for k in range(16):
             s.hat(t0 + k * S16, 0.05 if k % 4 == 2 else 0.028)
-        if b >= 12 and not yukselis:
+        if (17 <= b < 25 or 27 <= b < 29) and not yukselis:
             for v in range(4):
                 s.hat(t0 + v * BEAT + BEAT / 2, 0.045, acik=True)
             # akor vuruşları offbeat
@@ -122,19 +123,19 @@ def main(path):
                 s.stab(ch[0], t0 + v * BEAT + BEAT / 2, 0.08)
         if yukselis:
             # trampet dolgusu: 8'likten 16'lığa sıklaşır
-            adim = BEAT / 2 if b == 10 else S16
+            adim = BEAT / 2 if b == 15 else S16
             k = 0
             while k * adim < BAR - 0.01:
-                s.snare(t0 + k * adim, 0.07 + 0.06 * (k * adim / BAR) + (0.04 if b == 11 else 0))
+                s.snare(t0 + k * adim, 0.07 + 0.06 * (k * adim / BAR) + (0.04 if b == 16 else 0))
                 k += 1
     # bölüm başı crash'ler
-    for b in (2, 12, 22):
+    for b in (1, 17, 27):
         s.crash(b * BAR, 0.1)
-    s.riser(12 * BAR, 2 * BAR, 0.08)
-    s.riser(22 * BAR, 2 * BAR, 0.07)
-    s.riser(24 * BAR, 1 * BAR, 0.06)
+    s.riser(17 * BAR, 2 * BAR, 0.08)
+    s.riser(27 * BAR, 2 * BAR, 0.07)
+    s.riser(29 * BAR, 1 * BAR, 0.06)
     # kapanış: büyük vuruş + çan
-    t = 24 * BAR
+    t = 29 * BAR
     s.hit(t, 0.55, root='F')
     s.crash(t, 0.12)
     s.pad(F_[0], t, 2 * BAR, 0.15, 1500, att=0.02, rel=1.4)
