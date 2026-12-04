@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Tepsiler Doluyor</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Raleway:wght@500;600;700;800&display=swap">
+<style>
+/* "Çok yakında" duyurusu, tamamen grafik (fotoğraf yok). Koyu zeytin zemin, logodaki kulplu bakır tepsinin
+   büyük çizimi; içinde limonlu ve orman meyveli mini cheesecake'ler, bazı yerler boş: "Tepsiler doluyor." */
+:root{--zemin:#2F3620;--zemin2:#3D4526;--bakir:#B5652F;--bakir-acik:#E0915A;--zeytin:#6E7D3A;--acik:#9AAB63;--krem:#F7F3EA;--limon:#F2CF3A;--meyve:#9E1F3C}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#888;display:flex;gap:40px;padding:40px;font-family:Raleway,Arial,sans-serif}
+.k{position:relative;overflow:hidden;color:var(--krem);background:radial-gradient(ellipse at 50% 48%,#4A5430 0%,var(--zemin2) 38%,var(--zemin) 78%);flex:none}
+.g45{width:1080px;height:1350px}
+.g916{width:1080px;height:1920px}
+.yazi{position:absolute;left:70px;right:70px;text-align:center}
+.rozet{display:inline-flex;align-items:center;gap:18px;font-weight:800;letter-spacing:.34em;color:var(--bakir-acik)}
+.rozet i{display:block;width:64px;height:2px;background:var(--bakir-acik)}
+h1{font-family:Marcellus,serif;font-weight:400;line-height:.98;margin-top:20px}
+h1 em{font-style:normal;color:var(--bakir-acik)}
+.tepsi{position:absolute;left:0;right:0;display:flex;justify-content:center}
+.alt-yazi{font-weight:600;color:rgba(247,243,234,.9);text-align:center;position:absolute;left:70px;right:70px}
+.imza{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:20px}
+.imza svg{height:auto;display:block}
+.imza .takip{display:flex;align-items:center;gap:16px;font-weight:700;letter-spacing:.06em;color:var(--acik)}
+.imza .takip b{background:var(--krem);color:var(--zemin2);border-radius:60px;padding:12px 30px;font-weight:800;letter-spacing:.02em}
+
+.g45 .yazi{top:80px}.g45 .rozet{font-size:28px}.g45 h1{font-size:146px}
+.g45 .tepsi{top:430px}.g45 .tepsi svg{width:1000px}
+.g45 .alt-yazi{top:1000px;font-size:40px}
+.g45 .imza{bottom:56px}.g45 .imza svg{width:300px}.g45 .imza .takip{font-size:28px}
+
+.g916 .yazi{top:230px}.g916 .rozet{font-size:32px}.g916 h1{font-size:168px}
+.g916 .tepsi{top:720px}.g916 .tepsi svg{width:1040px}
+.g916 .alt-yazi{top:1340px;font-size:46px}
+.g916 .imza{bottom:250px}.g916 .imza svg{width:380px}.g916 .imza .takip{font-size:34px}
+</style>
+</head>
+<body>
+<div id="sahne"></div>
+<script src="../sablon/logo_svg.js"></script>
+<script>
+// Üstten görünen kâğıt kalıp: tırtıllı kenar, içinde dolgu (limon / orman meyvesi) ya da boş (kesik çizgi)
+function kalip(cx, cy, r, tur) {
+  const n = 36; let p = '';
+  for (let i = 0; i <= n * 2; i++) {
+    const a = i / (n * 2) * Math.PI * 2, rr = r * (i % 2 ? 1 : 0.94);
+    p += (i ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(1) + ' ' + (cy + rr * Math.sin(a)).toFixed(1);
+  }
+  if (tur === 'bos') {
+    return `<circle cx="${cx}" cy="${cy}" r="${r * 0.9}" fill="rgba(0,0,0,.18)" stroke="rgba(247,243,234,.55)" stroke-width="3" stroke-dasharray="7 9"/>`;
+  }
+  const dolgu = tur === 'limon' ? '#F2CF3A' : '#9E1F3C';
+  const parlak = tur === 'limon' ? '#FBE98C' : '#C94A63';
+  let s = `<path d="${p}Z" fill="#F4E6E2" stroke="#E6CFC9" stroke-width="2"/>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="${r * 0.8}" fill="${dolgu}"/>`;
+  s += `<ellipse cx="${cx - r * 0.28}" cy="${cy - r * 0.3}" rx="${r * 0.26}" ry="${r * 0.12}" fill="${parlak}" opacity=".7" transform="rotate(-30 ${cx - r * 0.28} ${cy - r * 0.3})"/>`;
+  if (tur === 'meyve') {
+    // iki böğürtlen: küçük taneli kümeler
+    for (const [dx, dy] of [[-0.18, 0.05], [0.18, -0.02]]) {
+      for (let k = 0; k < 7; k++) {
+        const a = k / 7 * Math.PI * 2, bx = cx + r * dx + (k ? Math.cos(a) * r * 0.1 : 0), by = cy + r * dy + (k ? Math.sin(a) * r * 0.1 : 0);
+        s += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${(r * 0.075).toFixed(1)}" fill="#2A1020"/>`;
+      }
+    }
+  } else {
+    // ince limon dilimi
+    s += `<path d="M${cx - r * 0.3} ${cy + r * 0.1} A ${r * 0.32} ${r * 0.32} 0 0 1 ${cx + r * 0.34} ${cy + r * 0.1} Z" fill="#FFF6C9" stroke="#E7B92A" stroke-width="3"/>`;
+  }
+  return s;
+}
+function tepsi() {
+  const W = 1000, H = 560, cx = W / 2, cy = H / 2, rx = 430, ry = 245;
+  let s = `<svg viewBox="0 0 ${W} ${H}">`;
+  s += `<ellipse cx="${cx}" cy="${cy + 16}" rx="${rx + 6}" ry="${ry + 6}" fill="rgba(0,0,0,.28)"/>`;
+  s += `<path d="M${cx - rx - 8} ${cy - 40} q-52 40 0 80 M${cx + rx + 8} ${cy - 40} q52 40 0 80" fill="none" stroke="#B5652F" stroke-width="20" stroke-linecap="round"/>`;
+  s += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#C7763C" stroke="#B5652F" stroke-width="18"/>`;
+  s += `<ellipse cx="${cx}" cy="${cy}" rx="${rx - 26}" ry="${ry - 24}" fill="#A9592A" stroke="#6E7D3A" stroke-width="6"/>`;
+  s += `<ellipse cx="${cx}" cy="${cy}" rx="${rx - 42}" ry="${ry - 38}" fill="none" stroke="rgba(247,243,234,.35)" stroke-width="2.5" stroke-dasharray="2.5 11" stroke-linecap="round"/>`;
+  // 3 sıra kalıp: 3-4-3; bazıları boş (tepsi doluyor)
+  const siralar = [[-1, 3], [0, 4], [1, 3]];
+  const desen = ['meyve', 'limon', 'bos', 'limon', 'meyve', 'limon', 'meyve', 'bos', 'limon', 'meyve'];
+  let i = 0; const r = 62, dx = 158, dy = 128;
+  for (const [sira, adet] of siralar) {
+    for (let j = 0; j < adet; j++) {
+      const x = cx + (j - (adet - 1) / 2) * dx, y = cy + sira * dy;
+      s += kalip(x, y, r, desen[i++]);
+    }
+  }
+  return s + '</svg>';
+}
+const icerik = () => `
+  <div class="yazi"><div class="rozet"><i></i>ÇOK YAKINDA · MALATYA<i></i></div><h1>Tepsiler <em>doluyor.</em></h1></div>
+  <div class="tepsi">${tepsi()}</div>
+  <div class="alt-yazi">Malatya'nın yeni ev mutfağı geliyor.</div>
+  <div class="imza">${LOGO.koyu}<div class="takip">Takipte kal <b>@bitepsiden</b></div></div>`;
+document.getElementById('sahne').innerHTML =
+  `<div class="k g45" data-ad="Bi_Tepsi_Cok_Yakinda_Gonderi">${icerik()}</div>` +
+  `<div class="k g916" data-ad="Bi_Tepsi_Cok_Yakinda_Story">${icerik()}</div>`;
+document.fonts.ready.then(() => document.body.dataset.ok = 1);
+</script>
+</body>
+</html>

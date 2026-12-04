@@ -1,11 +1,9 @@
 # Gönderi 3 · "Tepsiler doluyor." (çok yakında duyurusu)
 
-Görseller (Mac): `~/Downloads/bi tepsi/Bi_Tepsi_Cok_Yakinda_Gonderi.jpg` (1080×1350) ve
-`~/Downloads/bi tepsi/Bi_Tepsi_Cok_Yakinda_Story.jpg` (1080×1920).
-Fotoğraf: 12.MOV 77. saniye, orman meyveli ve limonlu cheesecake'lerle dolu tepsi.
-Yazı katmanı: `mutfak/gorsel/yakinda.html` → `node mutfak/gorsel/render_yakinda.js` → `mutfak/gorsel/katman/`.
-Birleştirme (Mac, ffmpeg): gönderi `crop=1080:1350:0:300` + hafif renk (eq kontrast 1.06, doygunluk 1.15) + katman;
-story tam kare + aynı renk + katman.
+Görseller: `mutfak/gorsel/cikti/Bi_Tepsi_Cok_Yakinda_Gonderi.jpg` (1080×1350) ve `..._Story.jpg` (1080×1920);
+Mac'te de `~/Downloads/bi tepsi/` içinde. Tamamen grafik (fotoğraf kullanılmadı, geri bildirimle):
+koyu zeytin zemin, logodaki kulplu bakır tepsinin büyük çizimi, içinde limonlu ve orman meyveli mini cheesecake'ler,
+iki yer boş (kesik çizgi): "tepsiler doluyor". Kaynak: `mutfak/gorsel/yakinda2.html` → `node mutfak/gorsel/render_yakinda.js`.
 
 Metin: ÇOK YAKINDA · MALATYA / **Tepsiler doluyor.** / Malatya'nın yeni ev mutfağı geliyor. / logo / Takipte kal @bitepsiden
 
