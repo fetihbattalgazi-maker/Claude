@@ -9,7 +9,7 @@ from lw import *
 import engine as E
 VW, VH = 2160, 3840
 END_SPEECH = V.T[7] + V.D[7] + 0.3
-CARD = 3.0
+CARD = 4.0
 TOTAL = END_SPEECH + CARD
 V.SHORT = True
 import lw; lw.HUD_DX[0] = 180
@@ -37,12 +37,26 @@ def frame(t):
     E.txt(d, 'WHAT IF THE SUN', 540, 330, 92, WHITE, 1, stroke=6, shadow=True)
     E.txt(d, 'DISAPPEARED?', 540, 445, 110, YEL, 1, stroke=7, shadow=True)
     if t < END_SPEECH: E.draw_sub(d, SUBS, t, y=1560)
+    # teaser band from 12 s: full video is linked below
+    b = prog(t, 12.0, 0.4) * (1 - prog(t, END_SPEECH, 0.3))
+    if b > 0:
+        E.pill(d, 'FULL VIDEO: LINK BELOW', 540, 1375, 40, (255, 0, 0), WHITE, back(min(1, b)) * (1 + 0.03 * math.sin(t * 5)))
     c = prog(t, END_SPEECH, 0.4)
     if c > 0:
-        d.rectangle([0, P(1380), P(1080), P(1920)], fill=(6, 8, 22, int(235 * c)))
-        E.txt(d, 'WHAT HAPPENS NEXT?', 540, 1500, 80 * back(c), WHITE, stroke=6, shadow=True)
-        E.pill(d, '▶ FULL VIDEO ON THE CHANNEL', 540, 1650, 54, (255, 0, 0), WHITE, back(prog(t, END_SPEECH + 0.4, 0.4)) * (1 + 0.04 * math.sin(t * 6)))
-        E.txt(d, 'T+ 1 WEEK  •  T+ 1 YEAR  •  ROGUE PLANET', 540, 1780, 38, GRAY, prog(t, END_SPEECH + 0.8, 0.4), stroke=3)
+        d.rectangle([0, P(1310), P(1080), P(1920)], fill=(6, 8, 22, int(235 * c)))
+        E.txt(d, 'WHAT HAPPENS NEXT?', 540, 1400, 80 * back(c), WHITE, stroke=6, shadow=True)
+        E.pill(d, '▶ WATCH THE FULL VIDEO', 540, 1530, 58, (255, 0, 0), WHITE, back(prog(t, END_SPEECH + 0.3, 0.4)) * (1 + 0.04 * math.sin(t * 6)))
+        a = prog(t, END_SPEECH + 0.7, 0.4)
+        E.txt(d, 'TAP THE LINK DOWN HERE', 600, 1650, 46, YEL, a, stroke=4, shadow=True)
+        bob = 18 * abs(math.sin(t * 5)); x0, y0, x1, y1 = 330, 1690, 200 - bob * 0.7, 1790 + bob
+        if a > 0:
+            A = int(255 * a)
+            d.line([(P(x0), P(y0)), (P(x1), P(y1))], fill=YEL + (A,), width=P(16))
+            ang = math.atan2(y1 - y0, x1 - x0); L = 60
+            pts = [(x1 + 10 * math.cos(ang), y1 + 10 * math.sin(ang)),
+                   (x1 - L * math.cos(ang - 0.5), y1 - L * math.sin(ang - 0.5)),
+                   (x1 - L * math.cos(ang + 0.5), y1 - L * math.sin(ang + 0.5))]
+            d.polygon([(P(px), P(py)) for px, py in pts], fill=YEL + (A,))
     return fr
 def enc(a, b, path):
     p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{VW}x{VH}', '-r', '30', '-i', '-',
