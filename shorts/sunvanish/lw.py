@@ -142,11 +142,12 @@ def grid3d(d, cam, dip=0.0, wave=None, a=1.0, n=26, ext=1300, col=(80, 150, 255)
 def headline(d, s, t, t0, y=175, sz=66, col=WHITE, a=1.0):
     p = prog(t, t0, 0.4)
     if p > 0: txt(d, s, DW / 2, y, sz * back(p), col, a * min(1, p * 3), stroke=5, shadow=True)
+HUD_DX = [0]
 def hud(d, label, value, a=1.0, col=YEL):
     if a <= 0.01: return
-    A = int(230 * a)
-    d.rounded_rectangle([P(40), P(36), P(470), P(130)], radius=P(22), fill=(10, 12, 30, A), outline=col + (A,), width=P(3))
-    txt(d, label, 255, 62, 24, GRAY, a); w_ = text_w(d, value, 40); txt(d, value, 255, 102, 40 * min(1, 400 / max(w_, 1)), col, a, stroke=2)
+    A = int(230 * a); dx = HUD_DX[0]
+    d.rounded_rectangle([P(40 + dx), P(36), P(470 + dx), P(130)], radius=P(22), fill=(10, 12, 30, A), outline=col + (A,), width=P(3))
+    txt(d, label, 255 + dx, 62, 24, GRAY, a); w_ = text_w(d, value, 40); txt(d, value, 255 + dx, 102, 40 * min(1, 400 / max(w_, 1)), col, a, stroke=2)
 def watermark(fr):
     logo(fr, 'mark', 1800, 64, 46, 0.85);
 def phrases(text, maxc=34):

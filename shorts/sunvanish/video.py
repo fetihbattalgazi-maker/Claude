@@ -17,6 +17,7 @@ EN = {int(k): v for k, v in json.load(open(os.path.join(HERE, 'script.json'))).i
 SCN = [[1], [2], [3], [4, 5], [6, 7], [8], [9, 10], [11, 12], [13, 14], [15, 16], [17, 18], [19, 20, 21], [22], [23, 24], [25]]
 T, D, ST, TOTAL, ev = E.make_timeline(EN, SCN, os.path.join(HERE, 'audio'), lead=0.4, gap=0.45, tail=0.8, end_pad=6.0)
 SPEECH_END = T[25] + D[25] + 0.3
+SHORT = False
 def sc_t(k, t): return t - ST[k]
 def clock(sec):
     m, s = divmod(int(sec), 60); return f'T+ 00:{m:02d}:{s:02d}'
@@ -41,7 +42,7 @@ def s0(fr, d, t):   # hook
             d.arc([P(sx - sr), P(sy - sr), P(sx + sr), P(sy + sr)], a0, a0 + 5, fill=(255, 255, 255, 120), width=P(3))
         txt(d, '?', sx, sy, 160 * back(prog(t, tv + 0.3, 0.4)), WHITE, 0.9, stroke=6, shadow=True)
     glow(fr, ex, ey, er, (90, 160, 255), 0.6, 1.8); disc(fr, 'earth', ex, ey, er)
-    headline(d, 'WHAT IF THE SUN DISAPPEARED?', t, -1, y=110, sz=84, col=WHITE)
+    if not SHORT: headline(d, 'WHAT IF THE SUN DISAPPEARED?', t, -1, y=110, sz=84, col=WHITE)
     s = back(prog(t, ev(1, 'eight') - 0.3, 0.45))
     txt(d, '8 MIN 20 SEC', 760, 860, 120 * s, YEL, stroke=7, shadow=True)
     pill(d, "YOU WOULDN'T NOTICE", 760, 720, 40, ORANGE, DARK, back(prog(t, ev(1, 'notice') - 0.3, 0.4)))
@@ -99,7 +100,7 @@ def s4(fr, d, t):   # lights out
     if flash > 0: d.rectangle([0, 0, W, H], fill=(255, 255, 255, int(160 * flash)))
     hud(d, 'SINCE THE SUN VANISHED', 'T+ 00:08:20', 1, RED)
     headline(d, 'LIGHTS OUT', t, ev(6, 'out') - 0.1, sz=90, col=RED)
-    pill(d, 'MOONLIGHT = REFLECTED SUNLIGHT', 1450, 620, 32, WHITE, DARK, back(prog(t, ev(7, 'reflected') - 0.3, 0.4)))
+    pill(d, 'MOONLIGHT = REFLECTED SUNLIGHT', 1390, 620, 32, WHITE, DARK, back(prog(t, ev(7, 'reflected') - 0.3, 0.4)))
 def s5(fr, d, t):   # planets fade from the sky
     t0 = ST[5]; lt = t - t0
     d.rectangle([0, 0, W, H], fill=(0, 0, 0, 120))
