@@ -45,3 +45,27 @@ Komşuya giden tepsi gibi: bol, taze, özenle.
 
 #bitepsi #malatya #çokyakında #evyapımı #malatyapasta #cheesecake #evyemekleri #yeşilyurt #battalgazi
 ```
+
+## Son sürüm · "Pek yakında burada." (tipografik, fotoğrafsız)
+Görseller: `mutfak/gorsel/cikti/Bi_Tepsi_Pek_Yakinda_Afis.jpg` (gönderi 1080×1350, kaynak `pek_yakinda.html`) ve
+`Bi_Tepsi_Pek_Yakinda_Story.jpg` (1080×1920, kaynak `pek_yakinda_story.html`). Krem-beyaz zemin (#FBF8F2), logo kahraman.
+
+Açıklama:
+```
+Pek yakında burada. 🤍
+
+Malatya'da yeni bir ev mutfağı açılıyor: Bi Tepsi.
+
+Pastalar, kekler, mini cheesecake'ler ve ev yemekleri; hepsi evde, kendi elimizle, taze malzemeyle hazırlanacak.
+
+Komşuya giden tepsi gibi: bol, taze, özenle. 🍋🫐
+
+🔔 Açılışı kaçırmamak için takipte kal, gönderi bildirimlerini aç.
+📩 Ön sipariş ve soruların için DM'den yazabilirsin.
+
+#bitepsi #malatya #çokyakında #evyapımı #evmutfağı #malatyapasta #malatyatatlı #cheesecake #evyemekleri #yeşilyurt #battalgazi
+```
+
+Story üstüne (isteğe bağlı kısa yazı + çıkartma):
+- "Geri sayım" çıkartması: başlık **Bi Tepsi açılıyor**, tarih = açılış günü.
+- Ya da "Soru" çıkartması: **İlk tepside ne olsun? 🍰**
