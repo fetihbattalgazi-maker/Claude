@@ -28,6 +28,6 @@ if logo.exists():
         a[..., :3] *= 1 - 0.45 * np.clip((y - 0.72) / 0.28, 0, 1) ** 1.5
         g2 = Image.fromarray(a.astype(np.uint8), 'RGBA')
         k = Image.open(alt).convert('RGBA')
-        g2.alpha_composite(k, ((1080 - k.width) // 2, 1350 - k.height - 50))
+        g2.alpha_composite(k, ((1080 - k.width) // 2, 1350 - k.height - 40))
         g2.convert('RGB').save(D / 'cikti' / 'Bi_Tepsi_Cheesecake_Tabak_DM.jpg', quality=95, subsampling=0)
 print('tamam')
