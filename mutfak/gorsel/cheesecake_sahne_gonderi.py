@@ -19,4 +19,15 @@ if logo.exists():
     l = l.resize((300, round(l.height * 300 / l.width)), Image.LANCZOS)
     g = g.convert('RGBA'); g.alpha_composite(l, ((1080 - l.width) // 2, 60))
     g.convert('RGB').save(D / 'cikti' / 'Bi_Tepsi_Cheesecake_Tabak_Logolu.jpg', quality=95, subsampling=0)
+    alt = logo.parent / 'alt.png'
+    if alt.exists():
+        # altta "SİPARİŞ İÇİN DM" + @bitepsiden (pek yakında afişindeki gibi); okunurluk için hafif alt gölge
+        import numpy as np
+        a = np.asarray(g).astype(np.float32)
+        y = np.linspace(0, 1, 1350)[:, None, None]
+        a[..., :3] *= 1 - 0.45 * np.clip((y - 0.72) / 0.28, 0, 1) ** 1.5
+        g2 = Image.fromarray(a.astype(np.uint8), 'RGBA')
+        k = Image.open(alt).convert('RGBA')
+        g2.alpha_composite(k, ((1080 - k.width) // 2, 1350 - k.height - 50))
+        g2.convert('RGB').save(D / 'cikti' / 'Bi_Tepsi_Cheesecake_Tabak_DM.jpg', quality=95, subsampling=0)
 print('tamam')
