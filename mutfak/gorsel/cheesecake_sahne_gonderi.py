@@ -31,3 +31,15 @@ if logo.exists():
         g2.alpha_composite(k, ((1080 - k.width) // 2, 1350 - k.height - 40))
         g2.convert('RGB').save(D / 'cikti' / 'Bi_Tepsi_Cheesecake_Tabak_DM.jpg', quality=95, subsampling=0)
 print('tamam')
+
+# Story sürümü (1080x1920): aynı sahne tam dikey; logo ve hemen altında DM kutusu üstteki koyu boşlukta (ürünün üstüne binmez).
+s = im.resize((1080, round(h * 1080 / w)), Image.LANCZOS)
+s = s.crop((0, (s.height - 1920) // 2, 1080, (s.height - 1920) // 2 + 1920)).convert('RGBA')
+if logo.exists():
+    l = Image.open(logo).convert('RGBA')
+    l = l.resize((380, round(l.height * 380 / l.width)), Image.LANCZOS)
+    s.alpha_composite(l, ((1080 - l.width) // 2, 270))
+    k = Image.open(logo.parent / 'alt.png').convert('RGBA')
+    s.alpha_composite(k, ((1080 - k.width) // 2, 270 + l.height + 6))
+    s.convert('RGB').save(D / 'cikti' / 'Bi_Tepsi_Cheesecake_Tabak_Story.jpg', quality=95, subsampling=0)
+    print('story tamam')
