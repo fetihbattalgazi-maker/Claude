@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Göz Kırpma Katmanları</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Raleway:wght@600;700;800&display=swap">
+<style>
+/* "Gözünü kırpma." Reels yazı ve kapanış katmanları, şeffaf PNG, 1080 genişlik. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:transparent;font-family:Raleway,Arial,sans-serif}
+.yazi{width:1080px;padding:30px 40px;text-align:center;font-family:Marcellus,serif;font-size:132px;line-height:1;color:#fff;
+  text-shadow:0 4px 18px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.35);white-space:nowrap}
+.son{width:1080px;padding:40px 0;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff}
+.son svg{width:780px;height:auto;display:block;filter:drop-shadow(0 4px 20px rgba(0,0,0,.35))}
+.son .slogan{font-family:Marcellus,serif;font-size:62px;margin-top:40px;text-shadow:0 3px 16px rgba(0,0,0,.45)}
+.son .dm{margin-top:56px;font-size:40px;font-weight:800;letter-spacing:.14em;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.son .hesap{margin-top:16px;font-size:40px;font-weight:700;letter-spacing:.04em;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+</style>
+</head>
+<body>
+<div class="yazi" data-ad="y1">Gözünü kırpma.</div>
+<div class="yazi" data-ad="y2">Kırptın!</div>
+<div class="yazi" data-ad="y3">Tepsi bitti!!!</div>
+<div class="son" data-ad="son"><div id="logo"></div><div class="slogan">Komşuya giden tepsi gibi.</div>
+  <div class="dm">SİPARİŞ İÇİN DM</div><div class="hesap">@bitepsiden</div></div>
+<script src="../../sablon/logo_svg.js"></script>
+<script>
+document.getElementById('logo').innerHTML = LOGO.beyaz;
+document.fonts.ready.then(() => document.body.dataset.ok = 1);
+</script>
+</body>
+</html>
