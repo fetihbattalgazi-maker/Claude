@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Bi Tepsi Sticker 7 cm</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Raleway:wght@700;800&display=swap">
+<style>
+/* Yuvarlak sticker, kesim çapı 70 mm. Baskı dosyası 76x76 mm: her yanda 3 mm taşma payı (zemin kesimin dışına taşar),
+   yazı ve logo kesimin 3,5 mm içinde (güvenli alan çapı 63 mm). ?kilavuz=1 ile kesim ve güvenli alan çizgileri görünür. */
+@page{size:76mm 76mm;margin:0}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:76mm;height:76mm;background:#FBF8F2}
+.k{position:relative;width:76mm;height:76mm;overflow:hidden;background:#FBF8F2;font-family:Raleway,Arial,sans-serif}
+.halka{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%}
+.h1{width:65mm;height:65mm;border:0.7mm solid #B5652F}
+.h2{width:62.6mm;height:62.6mm;border:0.25mm solid #6E7D3A}
+.logo{position:absolute;left:50%;top:15.2mm;width:53mm;transform:translateX(-50%)}
+.logo svg{width:100%;height:auto;display:block}
+.slogan{position:absolute;left:0;right:0;top:46.2mm;text-align:center;font-family:Marcellus,serif;font-size:4.15mm;line-height:1;color:#2F3620;white-space:nowrap}
+.hesap{position:absolute;left:0;right:0;top:52.4mm;text-align:center;font-weight:800;font-size:3.1mm;letter-spacing:.06em;color:#B5652F}
+.kesim,.guvenli{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;display:none}
+.kesim{width:70mm;height:70mm;border:0.2mm dashed #e0245e}
+.guvenli{width:63mm;height:63mm;border:0.15mm dotted #2a7de1}
+body.kilavuz .kesim,body.kilavuz .guvenli{display:block}
+</style>
+</head>
+<body>
+<div class="k" id="sticker">
+  <div class="halka h1"></div><div class="halka h2"></div>
+  <div class="logo" id="logo"></div>
+  <div class="slogan">Komşuya giden bi tepsi gibi..</div>
+  <div class="hesap">@bitepsiden</div>
+  <div class="kesim"></div><div class="guvenli"></div>
+</div>
+<script src="../sablon/logo_svg.js"></script>
+<script>
+document.getElementById('logo').innerHTML = LOGO.acik;
+if (new URLSearchParams(location.search).get('kilavuz')) document.body.classList.add('kilavuz');
+document.fonts.ready.then(() => document.body.dataset.ok = 1);
+</script>
+</body>
+</html>
