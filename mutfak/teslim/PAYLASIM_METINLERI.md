@@ -77,3 +77,9 @@ Komşuya giden tepsi gibi: bol, taze, özenle.
 - İlk 1 saat yorumlara hızlı cevap ver; erişimi en çok bu artırır.
 - Reels'te müziği değiştirmek istersen Instagram'da trend bir ses ekleyip videonun kendi sesini kısabilirsin.
 - Reels ve cheesecake görselindeki sahneler kendi cheesecake fotoğraflarımız örnek alınarak yapay zekâyla düzenlendi (ısırık ve boş tabak gerçek çekim değil).
+
+---
+
+## 6 · Sticker (baskı)
+Seçilen: çembersiz sürüm. `6_Sticker_7cm_baski.pdf` (matbaaya bu) ve `6_Sticker_7cm_600dpi.png`.
+Matbaaya: dosya 7,6 × 7,6 cm (her kenarda 3 mm taşma payı), kesim ortadan 7 cm çapında daire.
