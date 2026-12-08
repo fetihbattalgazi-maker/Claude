@@ -35,7 +35,9 @@ body.kilavuz .kesim,body.kilavuz .guvenli{display:block}
 <script src="../sablon/logo_svg.js"></script>
 <script>
 document.getElementById('logo').innerHTML = LOGO.acik;
-if (new URLSearchParams(location.search).get('kilavuz')) document.body.classList.add('kilavuz');
+const q = new URLSearchParams(location.search);
+if (q.get('kilavuz')) document.body.classList.add('kilavuz');
+if (q.get('sade')) document.querySelectorAll('.halka').forEach(e => e.remove());  // çembersiz sürüm
 document.fonts.ready.then(() => document.body.dataset.ok = 1);
 </script>
 </body>
