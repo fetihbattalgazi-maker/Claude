@@ -15,7 +15,7 @@ https://www.nationalgeographic.com/animals/article/160414-inky-octopus-escapes-i
 https://www.rnz.co.nz/news/regional/301319/escaped-octopus-'didn't-even-leave-us-a-message' ·
 https://sciencenews.org/article/octopuses-squeeze-escape-steps-video
 
-## Script (EN narration, voice Harrison; TR subtitles)
+## English draft (superseded by the Turkish narration below)
 1. One night, an octopus crawled out of his tank and escaped down a drain into the sea.
 2. New Zealand, 2016. His name was Inky, and he lived at the National Aquarium in Napier.
 3. One evening, someone left the lid of his tank open, just a crack.
@@ -28,3 +28,17 @@ https://sciencenews.org/article/octopuses-squeeze-escape-steps-video
 10. If the hard parts fit, the rest of the octopus follows.
 11. In the morning, all the keepers found was a wet trail across the floor.
 12. Inky never came back. He didn't even leave a message.
+
+## Turkish narration (chosen 2026-12-10; voice Harrison, ElevenLabs; TTS text spells the name "İnki")
+1. Bir gece bir ahtapot tankından çıktı ve bir giderden denize kaçtı.
+2. Yeni Zelanda, 2016. Adı Inky'ydi ve Napier'deki Ulusal Akvaryum'da yaşıyordu.
+3. Bir akşam biri, tankının kapağını aralık bıraktı. Sadece birazcık.
+4. Inky aralıktan sıyrıldı, yere kaydı ve odanın öbür ucuna süründü.
+5. Sonra on beş santim genişliğinde bir gider deliği buldu ve içine süzüldü.
+6. Elli metrelik bir borunun sonunda yeniden okyanustaydı.
+7. Peki koca bir ahtapot o kadar küçük bir delikten nasıl geçer?
+8. Çünkü ahtapotun hiç kemiği yok. Sert olan tek yerleri gagası ve beynini saran kapsül.
+9. Su dolu bir balon düşün. Sıktığında, boşluk neredeyse oraya akar.
+10. Sert kısımlar sığarsa, ahtapotun geri kalanı da arkasından gelir.
+11. Sabah bakıcıların bulduğu tek şey, yerde ıslak bir izdi.
+12. Inky bir daha hiç dönmedi. Bir mesaj bile bırakmadı.
