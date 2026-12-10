@@ -7,10 +7,11 @@ import numpy as np
 from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE)); sys.path.insert(0, HERE)
 from engine import *
+HERE = os.path.dirname(os.path.abspath(__file__))  # engine's * import brings its own HERE
 import engine as EN
 from timeline import TR, SPOKEN, T, D, ST, TOTAL, CTA_AT, PIC_END
 
-PIC = os.path.join(HERE, 'remotion', 'out', 'picture.mp4')
+PIC = os.environ.get('INKY_PIC', os.path.join(HERE, 'remotion', 'out', 'picture.mp4'))
 SUBS = subs_from(SPOKEN, TR, T, D)
 HOOK = [('BİR AHTAPOT', WHITE), ('TANKINDAN KAÇTI', YEL)]
 HOOK_END = 3.6

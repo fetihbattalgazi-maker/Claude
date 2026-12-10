@@ -185,7 +185,7 @@ const g = (f: number) => F(f); // seconds -> frame, for readability below
 
 const CAMS: Record<number, Key[]> = {
   1: [
-    { f: 0, s: (f) => { const p = inky(1, f); return dolly(add3(p, [-1.1, 0.5, 1.5]), add3(p, [0.55, 0.3, -0.15]), pushK(f, 0, 0.003), { fov: 38, roll: -0.04 }); } },
+    { f: 0, s: (f) => { const p = inky(1, f); return dolly(add3(p, [-1.2, 0.55, 1.7]), add3(p, [0.28, 0.3, -0.15]), pushK(f, 0, 0.003), { fov: 38, roll: -0.04 }); } },
     { f: g(W(1, "giderden") - 0.15), cut: true, s: (f) => dolly(add3(DRAIN, [0.55, 0.95, 0.85]), add3(DRAIN, [-0.05, 0.05, 0]), pushK(f, g(W(1, "giderden")), 0.004), { fov: 36, roll: 0.05 }) },
   ],
   2: [

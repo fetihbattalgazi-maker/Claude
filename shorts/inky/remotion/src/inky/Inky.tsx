@@ -16,7 +16,8 @@ import { TOTAL, FLASH_AT, SHOTS, layersAt, dofAt } from "./story";
 
 export const INKY_FRAMES = TOTAL;
 type PostToggles = { ink: boolean; lens: boolean; bloom: boolean; grade: boolean; msaa: number };
-const toggles = (): PostToggles => ({ ink: true, lens: true, bloom: true, grade: true, msaa: 4, ...((getInputProps() as { post?: Partial<PostToggles> }).post ?? {}) });
+// final picture: lens off + msaa 0 (lens blanks the 720p frame without msaa under software WebGL; msaa doubles the time)
+const toggles = (): PostToggles => ({ ink: true, lens: false, bloom: true, grade: true, msaa: 0, ...((getInputProps() as { post?: Partial<PostToggles> }).post ?? {}) });
 const makeBloom = () => {
   const b = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.6, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 });
   const mip = b.mipmapBlurPass, setSize = mip.setSize.bind(mip);
@@ -60,10 +61,12 @@ const Inner: React.FC<{ id: number }> = ({ id }) => {
   return (<><primitive object={world.root} dispose={null} />{post}</>);
 };
 
+// picture size: 720x1280 keeps the software-WebGL render near 10 s/frame; video.py upscales to 4K
+export const INKY_W = 720, INKY_H = 1280;
 const dprOverride = () => (getInputProps() as { post?: { dpr?: number } }).post?.dpr;
 const ShotView: React.FC<{ id: number; alpha: number }> = ({ id, alpha }) => (
   <AbsoluteFill style={{ opacity: alpha }}>
-    <ThreeCanvas width={1080} height={1920} {...(dprOverride() ? { dpr: dprOverride() } : {})} shadows
+    <ThreeCanvas width={INKY_W} height={INKY_H} {...(dprOverride() ? { dpr: dprOverride() } : {})} shadows
       gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }} camera={{ fov: 40, near: 0.05, far: 200 }}>
       <Inner id={id} />
     </ThreeCanvas>

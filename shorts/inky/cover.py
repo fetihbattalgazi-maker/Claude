@@ -4,6 +4,7 @@ from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
 from covergen import make
 from engine import *
+HERE = os.path.dirname(os.path.abspath(__file__))  # engine's * import brings its own HERE
 
 SHOT_T = float(sys.argv[1]) if len(sys.argv) > 1 else 1.6
 def art(fr, d, cx, cy, size):
