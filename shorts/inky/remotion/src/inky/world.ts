@@ -287,7 +287,7 @@ export class World {
   }
   /** water balloon squeezing through the hole: two lobes (volume moves from left to right) joined by a neck */
   private poseBalloon(u: number) {
-    const R0 = 0.42, rl = R0 * Math.cbrt(Math.max(1e-3, 1 - u)), rr = R0 * Math.cbrt(Math.max(1e-3, u)), neck = HOLE_R - 0.025;
+    const R0 = 0.27, rl = R0 * Math.cbrt(Math.max(1e-3, 1 - u)), rr = R0 * Math.cbrt(Math.max(1e-3, u)), neck = HOLE_R - 0.025;
     const cl = -0.06 - rl * 0.95, cr = 0.06 + rr * 0.95, x0 = cl - rl, x1 = cr + rr;
     const pts: THREE.Vector2[] = [];
     const N = 90;

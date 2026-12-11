@@ -217,7 +217,7 @@ const CAMS: Record<number, Key[]> = {
     { f: g(W(8, "gagası") - 0.3), dur: 26, s: (f) => dolly(add3(DRAIN, [-0.5, 0.35, 0.8]), add3(DRAIN, [-0.55, 0.33, 0.05]), pushK(f, g(W(8, "gagası")), 0.003), { fov: 36, roll: 0.04 }) },
     { f: g(W(8, "beynini") - 0.3), dur: 26, s: (f) => dolly(add3(DRAIN, [-0.5, 0.6, 0.8]), add3(DRAIN, [-0.55, 0.52, 0.05]), pushK(f, g(W(8, "beynini")), 0.003), { fov: 36, roll: -0.04 }) },
   ],
-  10: [{ f: g(SC[7]), s: (f) => dolly(add3(HOLE, [1.1, 0.25, 1.6]), add3(HOLE, [0.1, -0.05, 0]), pushK(f, g(SC[7]), 0.002), { fov: 40, roll: 0.03 }) }],
+  10: [{ f: g(SC[7]), s: (f) => dolly(add3(HOLE, [1.3, 0.3, 2.3]), add3(HOLE, [0.12, -0.05, 0]), pushK(f, g(SC[7]), 0.002), { fov: 46, roll: 0.03 }) }],
   11: [{ f: 0, s: (f) => dolly(add3(HOLE, [-0.6, 0.12, 1.1]), add3(HOLE, [0.1, -0.08, 0]), pushK(f, SHOTS[10].a, 0.002), { fov: 40, roll: -0.03 }) }],
   12: [{ f: g(SC[8]), s: (f) => dolly([3.6, 2.7, 3.0], [0.1, 0.25, -1.7], pushK(f, g(SC[8]), 0.002), { fov: 44 }) }],
   13: [
