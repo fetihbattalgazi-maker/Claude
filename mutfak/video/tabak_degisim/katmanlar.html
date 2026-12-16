@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Tabak Değişimi Katmanları</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Raleway:wght@500;600;700;800;900&display=swap">
+<style>
+/* "Ev yapımı tatlı mı arıyorsun?" Reels katmanları (şeffaf PNG, 1080 genişlik). Renkler marka paleti. */
+:root{--koyu:#2F3620;--zeytin:#6E7D3A;--bakir:#B5652F;--krem:#F7F3EA;--zemin:#FBF8F2}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:transparent;font-family:Raleway,Arial,sans-serif}
+[data-ad]{width:1080px}
+/* kanca: iki satır, ikincisi koyu kutuda */
+.satir{padding:10px 0;text-align:center}
+.buyuk{font-weight:900;font-size:104px;line-height:1;color:var(--koyu);letter-spacing:-.01em;text-shadow:0 2px 10px rgba(251,248,242,.6)}
+.kutu{display:inline-block;background:var(--koyu);color:var(--krem);font-weight:900;font-size:84px;line-height:1;padding:16px 40px 22px;border-radius:26px;box-shadow:0 8px 24px rgba(47,54,32,.25)}
+.kutu em{font-style:normal;color:#E6B27F}
+/* ilerleme noktaları */
+.noktalar{display:flex;justify-content:center;gap:16px;padding:10px 0}
+.noktalar i{display:block;width:16px;height:16px;border-radius:50%;background:rgba(47,54,32,.25)}
+.noktalar i.on{width:46px;border-radius:10px;background:var(--koyu)}
+/* DM sahnesi başlığı */
+.dmbaslik{text-align:center;padding:10px 0}
+.dmbaslik div{font-weight:900;font-size:80px;line-height:1.05;color:var(--koyu)}
+.dmbaslik div+div{color:var(--bakir)}
+/* telefon */
+.tel{width:1080px;display:flex;justify-content:center;padding:30px 0 50px}
+.cerceve{width:560px;height:1120px;border-radius:84px;background:#141414;padding:18px;box-shadow:0 30px 70px rgba(47,54,32,.35)}
+.ekran{position:relative;width:100%;height:100%;border-radius:68px;background:#fff;overflow:hidden;font-family:-apple-system,Raleway,Arial,sans-serif}
+.cent{position:absolute;left:50%;top:14px;width:150px;height:40px;border-radius:22px;background:#141414;transform:translateX(-50%)}
+.ust{position:absolute;left:0;right:0;top:70px;height:96px;display:flex;align-items:center;gap:18px;padding:0 26px;border-bottom:1px solid #eee}
+.ust .geri{font-size:44px;color:#111;line-height:1}
+.av{width:64px;height:64px;border-radius:50%;background:var(--zemin);border:2px solid #e9e1d2;display:grid;place-items:center;overflow:hidden}
+.av svg{width:58px;height:auto}
+.ust b{display:block;font-size:26px;color:#111}
+.ust small{display:block;font-size:19px;color:#888;margin-top:2px}
+.akis{position:absolute;left:0;right:0;top:186px;bottom:120px;padding:24px 22px;display:flex;flex-direction:column;gap:16px}
+.zaman{text-align:center;font-size:17px;color:#999;margin-bottom:4px}
+.m{max-width:80%;padding:18px 24px;border-radius:30px;font-size:25px;line-height:1.3}
+.gelen{align-self:flex-start;background:#EFEFEF;color:#111;border-bottom-left-radius:10px}
+.giden{align-self:flex-end;background:linear-gradient(135deg,#7B4DFF,#C13584);color:#fff;border-bottom-right-radius:10px}
+.alt{position:absolute;left:20px;right:20px;bottom:28px;height:72px;border-radius:40px;border:1.5px solid #e2e2e2;display:flex;align-items:center;padding:0 26px;color:#999;font-size:22px}
+/* kapanış */
+.son{display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 0}
+.son .logo svg{width:760px;height:auto;display:block}
+.son .slogan{margin-top:34px;font-family:Marcellus,serif;font-size:66px;color:var(--koyu)}
+.son .alt2{margin-top:16px;font-size:34px;font-weight:700;color:var(--zeytin);letter-spacing:.02em}
+.son .dm{margin-top:46px;background:var(--koyu);color:var(--krem);border-radius:80px;padding:24px 52px;font-size:40px;font-weight:800;letter-spacing:.05em;box-shadow:0 10px 30px rgba(47,54,32,.3)}
+</style>
+</head>
+<body>
+<div data-ad="kanca1" class="satir"><div class="buyuk">Ev yapımı tatlı</div></div>
+<div data-ad="kanca2" class="satir"><span class="kutu">mı arıyorsun? 🍰</span></div>
+<div data-ad="taze" class="satir"><span class="kutu">Her gün <em>taze</em></span></div>
+<div data-ad="n1" class="noktalar"><i class="on"></i><i></i><i></i><i></i></div>
+<div data-ad="n2" class="noktalar"><i></i><i class="on"></i><i></i><i></i></div>
+<div data-ad="n3" class="noktalar"><i></i><i></i><i class="on"></i><i></i></div>
+<div data-ad="n4" class="noktalar"><i></i><i></i><i></i><i class="on"></i></div>
+<div data-ad="dmbaslik" class="dmbaslik"><div>Komşundan</div><div>hemen sipariş ver</div></div>
+<div id="teller"></div>
+<div data-ad="son" class="son"><div class="logo" id="logo"></div>
+  <div class="slogan">Komşuya giden tepsi gibi.</div>
+  <div class="alt2">Pasta · kek · cheesecake · trileçe</div>
+  <div class="dm">SİPARİŞ İÇİN DM · @bitepsiden</div></div>
+<script src="../../sablon/logo_svg.js"></script>
+<script>
+document.getElementById('logo').innerHTML = LOGO.acik;
+const mesajlar = [
+  ['giden', "Merhaba! Yarına 6'lı mini cheesecake alabilir miyim? 🍋🫐"],
+  ['gelen', 'Tabii ki! Yarın saat 14:00 hazır olur 🤍'],
+  ['giden', 'Süper, teşekkürler! 🙏'],
+];
+let h = '';
+for (let n = 0; n <= 3; n++) {
+  h += `<div data-ad="tel${n}" class="tel"><div class="cerceve"><div class="ekran"><div class="cent"></div>
+    <div class="ust"><span class="geri">‹</span><div class="av">${LOGO.acik}</div><div><b>bitepsiden</b><small>Bi Tepsi · Ev Mutfağı</small></div></div>
+    <div class="akis"><div class="zaman">Bugün 18:42</div>${mesajlar.slice(0, n).map(([c, t]) => `<div class="m ${c}">${t}</div>`).join('')}</div>
+    <div class="alt">Mesaj gönder...</div></div></div></div>`;
+}
+document.getElementById('teller').innerHTML = h;
+document.fonts.ready.then(() => document.body.dataset.ok = 1);
+</script>
+</body>
+</html>

@@ -83,3 +83,22 @@ Komşuya giden tepsi gibi: bol, taze, özenle.
 ## 6 · Sticker (baskı)
 Seçilen: çembersiz sürüm. `6_Sticker_7cm_baski.pdf` (matbaaya bu) ve `6_Sticker_7cm_600dpi.png`.
 Matbaaya: dosya 7,6 × 7,6 cm (her kenarda 3 mm taşma payı), kesim ortadan 7 cm çapında daire.
+
+---
+
+## 7 · Reels: Ev yapımı tatlı mı arıyorsun? (tabakta ürün değişimi)
+Dosya: `7_Reels_Tabak_Degisim_1080x1920.mp4`. Kapak: ilk kare (boş tabak + kanca yazısı).
+```
+Ev yapımı tatlı mı arıyorsun? Doğru yerdesin. 🍰
+
+Mini cheesecake, çilekli yaş pasta, trileçe, limonlu kek... Hepsi evde, kendi elimizle, her gün taze.
+
+Sipariş vermek çok kolay: bize DM'den yaz, gerisini biz hallederiz. 🤍
+
+Komşuya giden tepsi gibi: bol, taze, özenle.
+
+📩 Sipariş için DM
+📍 Malatya
+
+#bitepsi #malatya #evyapımı #evmutfağı #malatyapasta #malatyatatlı #cheesecake #trileçe #yaşpasta #kek #reels #yeşilyurt #battalgazi
+```
