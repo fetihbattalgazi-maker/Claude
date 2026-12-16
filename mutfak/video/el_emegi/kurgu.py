@@ -17,7 +17,7 @@ K = OUT / 'katman'
 W, H, FPS = 1080, 1920, 30
 L = {p.stem: Image.open(p).convert('RGBA') for p in K.glob('*.png')}
 
-B = 0.478                                         # müzik: ~125 BPM, 1 vuruş = 0.478 sn
+B = 0.482                                         # müzik: ~124.5 BPM, 1 vuruş = 0.482 sn
 # (vuruş sayısı, kaynak, klipteki başlangıç sn); kaynak 'k1'.. kelime kartı, 'son' kapanış
 VURUS = [(1, 'k1', 0), (1, '3_firin', 1.0), (1, 'k2', 0), (1, '2_karamel', 1.6),
          (1, 'k3', 0), (1, 'y1', 1.2), (1, 'k4', 0), (1, 'y2', 1.5),
@@ -92,7 +92,7 @@ def main():
                 im = zoom(SON_FOTO, 1.0 + 0.04 * t / sure).convert('RGBA')
                 im.alpha_composite(PERDE)
                 p = yumusak((t - 0.2) / 0.6)
-                koy(im, 'ust', 150 + 40 * (1 - p), alfa=p)
+                koy(im, 'ust', 60 + 40 * (1 - p), alfa=p)
                 q = yumusak((t - 0.7) / 0.5)
                 koy(im, 'alt', 1640 + 30 * (1 - q), alfa=q)
                 if t < 0.3 and onceki is not None:        # montajdan yumuşak geçiş
