@@ -10,18 +10,20 @@
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:transparent;font-family:Raleway,Arial,sans-serif}
 [data-ad]{width:1080px}
-/* kanca: iki satır, ikincisi koyu kutuda */
+/* marka yazı stili: başlıklar Marcellus, alt yazılar Raleway; krem kart + ince bakır çerçeve */
 .satir{padding:30px 0 40px;text-align:center}
-.buyuk{font-weight:900;font-size:104px;line-height:1;color:var(--koyu);letter-spacing:-.01em;text-shadow:0 2px 10px rgba(251,248,242,.6)}
-.kutu{display:inline-block;background:var(--koyu);color:var(--krem);font-weight:900;font-size:84px;line-height:1;padding:16px 40px 22px;border-radius:26px;box-shadow:0 8px 24px rgba(47,54,32,.25)}
-.kutu em{font-style:normal;color:#E6B27F}
+.kart{display:inline-block;background:rgba(251,248,242,.94);border:2px solid rgba(181,101,47,.55);border-radius:30px;padding:30px 60px 34px;box-shadow:0 12px 34px rgba(47,54,32,.18)}
+.kart h1{font-family:Marcellus,serif;font-weight:400;font-size:92px;line-height:1.05;color:var(--koyu)}
+.kart h1 em{font-style:normal;color:var(--bakir)}
+.kart p{margin-top:14px;font-family:Raleway,sans-serif;font-weight:700;font-size:30px;letter-spacing:.16em;color:var(--zeytin)}
+.kart .cizgi{display:block;width:90px;height:2px;margin:16px auto 0;background:var(--bakir);opacity:.7}
 /* ilerleme noktaları */
 .noktalar{display:flex;justify-content:center;gap:16px;padding:10px 0}
 .noktalar i{display:block;width:16px;height:16px;border-radius:50%;background:rgba(47,54,32,.25)}
 .noktalar i.on{width:46px;border-radius:10px;background:var(--koyu)}
 /* DM sahnesi başlığı */
-.dmbaslik{text-align:center;padding:10px 0}
-.dmbaslik div{font-weight:900;font-size:80px;line-height:1.05;color:var(--koyu)}
+.dmbaslik{text-align:center;padding:10px 0 20px}
+.dmbaslik div{font-family:Marcellus,serif;font-size:86px;line-height:1.1;color:var(--koyu)}
 .dmbaslik div+div{color:var(--bakir)}
 /* telefon */
 .tel{width:1080px;display:flex;justify-content:center;padding:30px 0 100px}
@@ -49,14 +51,16 @@ body{background:transparent;font-family:Raleway,Arial,sans-serif}
 </style>
 </head>
 <body>
-<div data-ad="kanca1" class="satir"><div class="buyuk">Ev yapımı pasta</div></div>
-<div data-ad="kanca2" class="satir"><span class="kutu">mı arıyorsun? 🍰</span></div>
-<div data-ad="taze" class="satir"><span class="kutu">Her gün <em>taze</em></span></div>
+<div data-ad="kanca" class="satir"><div class="kart"><h1>Ev yapımı <em>pasta</em><br>mı arıyorsun?</h1><span class="cizgi"></span></div></div>
+<div data-ad="u1" class="satir"><div class="kart"><h1>Mini cheesecake</h1><p>LİMONLU · BÖĞÜRTLENLİ</p></div></div>
+<div data-ad="u2" class="satir"><div class="kart"><h1>Çilekli yaş pasta</h1><p>TAZE ÇİLEK · BOL KREMA</p></div></div>
+<div data-ad="u3" class="satir"><div class="kart"><h1>Karamelli trileçe</h1><p>ÜÇ SÜTLÜ · HAFİF</p></div></div>
+<div data-ad="u4" class="satir"><div class="kart"><h1>Limonlu kek</h1><p>ÇAYIN EN İYİ ARKADAŞI</p></div></div>
 <div data-ad="n1" class="noktalar"><i class="on"></i><i></i><i></i><i></i></div>
 <div data-ad="n2" class="noktalar"><i></i><i class="on"></i><i></i><i></i></div>
 <div data-ad="n3" class="noktalar"><i></i><i></i><i class="on"></i><i></i></div>
 <div data-ad="n4" class="noktalar"><i></i><i></i><i></i><i class="on"></i></div>
-<div data-ad="dmbaslik" class="dmbaslik"><div>Komşundan</div><div>hemen sipariş ver</div></div>
+<div data-ad="dmbaslik" class="dmbaslik"><div>Bi Tepsi siparişin</div><div>bir mesaj uzağında</div></div>
 <div id="teller"></div>
 <div data-ad="son" class="son"><div class="logo" id="logo"></div>
   <div class="slogan">Komşuya giden tepsi gibi.</div>
@@ -66,7 +70,7 @@ body{background:transparent;font-family:Raleway,Arial,sans-serif}
 <script>
 document.getElementById('logo').innerHTML = LOGO.acik;
 const mesajlar = [
-  ['giden', "Merhaba! Yarına 6'lı mini cheesecake alabilir miyim? 🍋🫐"],
+  ['giden', "Merhaba! Yarına 6'lı mini cheesecake alabilir miyim?"],
   ['gelen', 'Tabii ki! Yarın saat 14:00 hazır olur 😊'],
   ['giden', 'Süper, teşekkürler! 🙏'],
 ];
@@ -75,7 +79,7 @@ for (let n = 0; n <= 3; n++) {
   h += `<div data-ad="tel${n}" class="tel"><div class="cerceve"><div class="ekran"><div class="cent"></div>
     <div class="ust"><span class="geri">‹</span><div class="av">${LOGO.acik}</div><div><b>bitepsiden</b><small>Bi Tepsi · Ev Mutfağı</small></div></div>
     <div class="akis"><div class="zaman">Bugün 18:42</div>${mesajlar.slice(0, n).map(([c, t]) => `<div class="m ${c}">${t}</div>`).join('')}</div>
-    <div class="alt">Mesaj gönder...</div></div></div></div>`;
+    <div class="alt">Mesaj gönder…</div></div></div></div>`;
 }
 document.getElementById('teller').innerHTML = h;
 document.fonts.ready.then(() => document.body.dataset.ok = 1);

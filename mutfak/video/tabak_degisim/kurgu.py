@@ -1,8 +1,8 @@
 """'Ev yapımı pasta mı arıyorsun?' Reels kurgusu (1080x1920, 30 fps, 16 sn). Referans: servis tabağında ürünlerin
 değiştiği reklam akışı, Bi Tepsi'ye uyarlandı. Sahneler müziğin vuruşlarına oturur, aralarda 0.3 sn yumuşak geçiş.
- 0.0-2.4   boş tabak, kanca: "Ev yapımı pasta" (soldan kayar) + "mı arıyorsun?" (sağdan kayar)
- 2.4-7.2   her ürün 1.2 sn: cheesecake, çilekli pasta, trileçe, limonlu kek; "Her gün taze" + ilerleme noktaları
- 7.2-12.0  krem zeminde telefon: Instagram DM'de sipariş, mesajlar 7.8 / 9.0 / 10.2'de düşer
+ 0.0-2.4   boş tabak, kanca kartı: "Ev yapımı pasta mı arıyorsun?" (Marcellus, krem kart)
+ 2.4-7.2   her ürün 1.2 sn: her üründe kendi adı ve alt yazısı + ilerleme noktaları
+ 7.2-12.0  krem zeminde telefon: "Bi Tepsi siparişin bir mesaj uzağında", DM'de mesajlar 7.8 / 9.0 / 10.2'de düşer
  12.0-16.0 bulanık sahne üstünde logo, slogan, ürünler, SİPARİŞ İÇİN DM · @bitepsiden; konfeti yazının arkasında
 Kullanım: node render_katmanlar.js && python3 muzik.py out/muzik.wav && python3 kurgu.py
 """
@@ -93,16 +93,16 @@ GECIS = 0.3
 def sahne(no, t):
     if no == 0:                                   # kanca
         im = kamera(BOS, 1.0 + 0.012 * t)
-        koy(im, 'kanca1', 280, x=-1200 * (1 - yumusak((t - 0.15) / 0.5)))
-        koy(im, 'kanca2', 420, x=1200 * (1 - yumusak((t - 0.6) / 0.5)))
+        p = yumusak((t - 0.15) / 0.6)
+        koy(im, 'kanca', 260 + 50 * (1 - p), olcek=0.94 + 0.06 * p, alfa=p)
         return im
     if 1 <= no <= 4:                              # ürünler
         i = no - 1
         ts = t - (URUN_B + i * URUN_SURE)
         im = kamera(URUN[i], 1.03 + 0.03 * max(0, 1 - ts / 0.4) ** 2 + 0.012 * ts)
-        p = yumusak((t - URUN_B) / 0.4)
-        koy(im, 'taze', 280, olcek=0.85 + 0.15 * p, alfa=p)
-        koy(im, f'n{i + 1}', 470, alfa=p)
+        p = yumusak(ts / 0.45)                    # her üründe kendi yazısı
+        koy(im, f'u{i + 1}', 270 + 40 * (1 - p), olcek=0.95 + 0.05 * p, alfa=p)
+        koy(im, f'n{i + 1}', 560, alfa=yumusak((t - URUN_B) / 0.4))
         return im
     if no == 5:                                   # DM
         tk = t - DM_B
