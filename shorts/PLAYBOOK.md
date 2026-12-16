@@ -62,3 +62,15 @@ The current format pairs English narration with Turkish subtitles, which serves 
 - Retention curve playbook: https://aibrify.com/blog/youtube-shorts-retention-curve-playbook
 - Short-form retention editing: https://www.asendify.co/blog/short-form-retention-editing/
 - JoinBrands best practices: https://joinbrands.com/blog/youtube-shorts-best-practices/
+
+## Owner workflow (standing, 2026-12-16)
+- Delivery, per short and one at a time: video file, then cover, then title, then English description, then Turkish
+  description (each text in its own code block). Never send files in a batch.
+- End every project with Higgsfield credits used and credits left. Credits reset monthly on the 16th at ~18:13 UTC
+  (~21:13 Turkey time): leftover credits are wiped and 600 are granted, so spend them before the reset.
+- Topic research: scan current science/space news (and the literature behind it) for viral-ready facts; verify every
+  number against a primary source and list the sources in the description.
+- Real footage is allowed when it is public domain or royalty-free, with commentary/explanation on top. NASA media
+  (images-api.nasa.gov) is the default source: download into `shorts/_src/` (git-ignored), lay it out with
+  `shorts/footage.py` (sharp rounded panel + blurred full-frame background), credit "Video: NASA" on screen and in the
+  description, and never imply NASA endorsement. Covers may use a frame of that footage (`shorts/footcover.py`).
