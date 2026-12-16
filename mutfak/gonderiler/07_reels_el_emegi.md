@@ -1,6 +1,6 @@
 # Gönderi 7 · Reels "El emeği göz nuru" (mutfaktan çekimler)
 
-Video: `mutfak/video/el_emegi/out/Bi_Tepsi_Reels_El_Emegi.mp4` (1080×1920, 30 fps, 13,5 sn, sesli).
+Video: `mutfak/video/el_emegi/out/Bi_Tepsi_Reels_El_Emegi.mp4` (1080×1920, 30 fps, 11,2 sn, sesli).
 Akış: koyu zeytin kartlarda EL · EMEĞİ · GÖZ · NURU, aralarında fırın, karamel, çırpma, krema çekimleri → mutfak montajı (fırın, çırpma, karamel, krema sıkma, çilek, cheesecake dilimi) → tabakta mini cheesecake, logo, slogan, SİPARİŞ İÇİN DM · @bitepsiden.
 Çekimler: Higgsfield MAGI-2, el göstermeyen 5 çekim (karamel, fırın, süt, limonlu kek, çilek). Müzik: kullanıcının gönderdiği referans videonun müziği, kesimler vuruşa oturur.
 

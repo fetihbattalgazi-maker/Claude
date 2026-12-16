@@ -1,8 +1,8 @@
-"""El emeği göz nuru Reels kurgusu (1080x1920, 30 fps, ~13.4 sn). Müzik: kullanıcının gönderdiği referans videonun müziği; kesimler
+"""El emeği göz nuru Reels kurgusu (1080x1920, 30 fps, ~11.2 sn). Müzik: kullanıcının gönderdiği referans videonun müziği; kesimler
 vuruşa (0.478 sn) oturur. Çekimler el göstermez (kaynak/*.mp4, Higgsfield MAGI-2).
   0-8 vuruş   EL · çekim · EMEĞİ · çekim · GÖZ · çekim · NURU · çekim
-  8-20 vuruş  montaj: çilek, karamel, süt, limonlu kek, fırın
-  20-28 vuruş tabakta cheesecake, logo, slogan, SİPARİŞ İÇİN DM · @bitepsiden
+  8-17 vuruş  montaj: çilek, karamel, süt, limonlu kek
+  17-23 vuruş tabakta cheesecake, logo, slogan, SİPARİŞ İÇİN DM · @bitepsiden
 Kullanım: node render_katmanlar.js && python3 kurgu.py   (müzik: out/muzik.wav, referanstan kesilmiş)
 """
 import subprocess
@@ -17,16 +17,18 @@ K = OUT / 'katman'
 W, H, FPS = 1080, 1920, 30
 L = {p.stem: Image.open(p).convert('RGBA') for p in K.glob('*.png')}
 
-B = 0.482                                         # müzik: ~124.5 BPM, 1 vuruş = 0.482 sn
-# (vuruş sayısı, kaynak, klipteki başlangıç sn); kaynak 'k1'.. kelime kartı, 'son' kapanış
+B = 0.4805                                        # müzik: ~125 BPM, 1 vuruş = 0.4805 sn
+# (vuruş sayısı, kaynak, klipteki başlangıç sn); kaynak 'k1'.. kelime kartı, 'son' kapanış.
+# Müzik kesintisiz tek parça (referanstan 9.99-21.22 sn), 23 vuruş: 8 giriş + 9 montaj + 6 kapanış
 VURUS = [(1, 'k1', 0), (1, '3_firin', 1.0), (1, 'k2', 0), (1, '2_karamel', 1.6),
          (1, 'k3', 0), (1, 'y1', 1.2), (1, 'k4', 0), (1, 'y2', 1.5),
-         (3, 'y3', 0.3), (2, '2_karamel', 0.2), (2, 'y1', 2.2), (3, 'y2', 0.4), (2, '3_firin', 2.8),
-         (8, 'son', 0)]
+         (2, 'y3', 0.3), (2, '2_karamel', 0.2), (2, 'y1', 2.2), (3, 'y2', 0.4),
+         (6, 'son', 0)]
 PLAN, _t = [], 0.0
-for _n, _ad, _kb in VURUS:
-    PLAN.append((_t, _n * B, _ad, _kb))
-    _t += _n * B
+for _i, (_n, _ad, _kb) in enumerate(VURUS):
+    _d = _n * B + (0.17 if _i == len(VURUS) - 1 else 0)     # son vuruşun kuyruğu
+    PLAN.append((_t, _d, _ad, _kb))
+    _t += _d
 TOPLAM = round(_t, 3)
 
 SON_FOTO = Image.open(D.parent / 'tabak_degisim' / 'kaynak' / '1_cheesecake.jpg').convert('RGB')
@@ -82,8 +84,9 @@ def main():
     onceki = None
     for bas, sure, ad, kb in PLAN:
         kart = len(ad) == 2 and ad[0] == 'k'
-        kareler = None if (kart or ad == 'son') else klip_kareleri(ad, kb, sure)
-        for f in range(round(sure * FPS)):
+        kareler = None if (kart or ad == 'son') else klip_kareleri(ad, kb, sure + 0.1)
+        NF = round((bas + sure) * FPS) - round(bas * FPS)      # sürüklenme olmasın: kareler toplam süreye göre
+        for f in range(NF):
             t = f / FPS
             if kart:                       # kelime kartı: hafif büyüyerek oturur
                 im = Image.new('RGBA', (W, H), '#2F3620')
