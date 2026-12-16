@@ -1,10 +1,9 @@
-"""'El emeği göz nuru' Reels kurgusu (1080x1920, 30 fps, 16 sn). Referans: restoran mutfağı reels'i (ART / OF / HANDS
-kelime kartları arasında hızlı mutfak çekimleri, sonda logo); Bi Tepsi ev mutfağına uyarlandı.
-Çekimler: kaynak/*.mp4 (Higgsfield MAGI-2, 4 sn, 1080p). Sahneler müziğin vuruşlarına oturur (vuruş 0.6 sn).
-  0-4.8    EL · çekim · EMEĞİ · çekim · GÖZ · çekim · NURU · çekim (her biri 0.6 sn)
-  4.8-12   montaj: fırın, çırpma, karamel, krema, çilek, cheesecake dilimi (her biri 1.2 sn)
-  12-16    tabakta cheesecake, üstte logo + slogan, altta SİPARİŞ İÇİN DM · @bitepsiden
-Kullanım: node render_katmanlar.js && python3 muzik.py out/muzik.wav && python3 kurgu.py
+"""El emeği göz nuru Reels kurgusu (1080x1920, 30 fps, ~13.4 sn). Müzik: kullanıcının gönderdiği referans videonun müziği; kesimler
+vuruşa (0.478 sn) oturur. Çekimler el göstermez (kaynak/*.mp4, Higgsfield MAGI-2).
+  0-8 vuruş   EL · çekim · EMEĞİ · çekim · GÖZ · çekim · NURU · çekim
+  8-20 vuruş  montaj: çilek, karamel, süt, limonlu kek, fırın
+  20-28 vuruş tabakta cheesecake, logo, slogan, SİPARİŞ İÇİN DM · @bitepsiden
+Kullanım: node render_katmanlar.js && python3 kurgu.py   (müzik: out/muzik.wav, referanstan kesilmiş)
 """
 import subprocess
 from pathlib import Path
@@ -15,15 +14,20 @@ from PIL import Image
 D = Path(__file__).parent
 OUT = D / 'out'
 K = OUT / 'katman'
-W, H, FPS, TOPLAM = 1080, 1920, 30, 16.0
+W, H, FPS = 1080, 1920, 30
 L = {p.stem: Image.open(p).convert('RGBA') for p in K.glob('*.png')}
 
-# (başlangıç sn, süre, kaynak, klipteki başlangıç sn) ; kaynak 'k1'.. kelime kartı
-PLAN = [(0.0, .6, 'k1', 0), (0.6, .6, '3_firin', 1.0), (1.2, .6, 'k2', 0), (1.8, .6, '2_karamel', 1.6),
-        (2.4, .6, 'k3', 0), (3.0, .6, '1_cirpma', 2.2), (3.6, .6, 'k4', 0), (4.2, .6, '4_krema', 2.6),
-        (4.8, 1.2, '3_firin', 2.8), (6.0, 1.2, '1_cirpma', 0.4), (7.2, 1.2, '2_karamel', 0.2),
-        (8.4, 1.2, '4_krema', 0.6), (9.6, 1.2, '5_cilek', 0.3), (10.8, 1.2, '6_dilim', 2.0),
-        (12.0, 4.0, 'son', 0)]
+B = 0.478                                         # müzik: ~125 BPM, 1 vuruş = 0.478 sn
+# (vuruş sayısı, kaynak, klipteki başlangıç sn); kaynak 'k1'.. kelime kartı, 'son' kapanış
+VURUS = [(1, 'k1', 0), (1, '3_firin', 1.0), (1, 'k2', 0), (1, '2_karamel', 1.6),
+         (1, 'k3', 0), (1, 'y1', 1.2), (1, 'k4', 0), (1, 'y2', 1.5),
+         (3, 'y3', 0.3), (2, '2_karamel', 0.2), (2, 'y1', 2.2), (3, 'y2', 0.4), (2, '3_firin', 2.8),
+         (8, 'son', 0)]
+PLAN, _t = [], 0.0
+for _n, _ad, _kb in VURUS:
+    PLAN.append((_t, _n * B, _ad, _kb))
+    _t += _n * B
+TOPLAM = round(_t, 3)
 
 SON_FOTO = Image.open(D.parent / 'tabak_degisim' / 'kaynak' / '1_cheesecake.jpg').convert('RGB')
 SON_FOTO = SON_FOTO.crop((0, round((SON_FOTO.height - SON_FOTO.width * 16 / 9) / 2), SON_FOTO.width,
@@ -77,10 +81,11 @@ def main():
                            '-shortest', '-movflags', '+faststart', str(hedef)], stdin=subprocess.PIPE)
     onceki = None
     for bas, sure, ad, kb in PLAN:
-        kareler = klip_kareleri(ad, kb, sure) if ad[0].isdigit() else None
+        kart = len(ad) == 2 and ad[0] == 'k'
+        kareler = None if (kart or ad == 'son') else klip_kareleri(ad, kb, sure)
         for f in range(round(sure * FPS)):
             t = f / FPS
-            if ad.startswith('k'):                       # kelime kartı: hafif büyüyerek oturur
+            if kart:                       # kelime kartı: hafif büyüyerek oturur
                 im = Image.new('RGBA', (W, H), '#2F3620')
                 koy(im, ad, 0, olcek=1.06 - 0.06 * yumusak(t / 0.25))
             elif ad == 'son':
