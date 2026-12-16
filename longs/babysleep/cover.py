@@ -13,7 +13,7 @@ def put(img, s, x, y, sz, col, glow):
     img.alpha_composite(g.filter(ImageFilter.GaussianBlur(14)))
     d = ImageDraw.Draw(img); d.text((x, y), s, font=f, fill=col, anchor='lm')
 base = im.copy()
-for name, l1, l2, l3 in [('cover_lullaby_1280x720.png', 'Lullaby', 'Music Box', '1 HOUR  ·  BRAHMS  ·  TWINKLE TWINKLE'),
+for name, l1, l2, l3 in [('cover_lullaby_1280x720.png', 'Baby Lullaby', 'Music Box', '1 HOUR  ·  BABY SLEEP  ·  BRAHMS  ·  TWINKLE'),
                          ('cover_adult_sleep_1280x720.png', 'Deep Sleep', 'Music', '1 HOUR  ·  CALM NIGHT  ·  RELAX  ·  MEDITATE')]:
     im = base.copy()
     put(im, l1, 70, 230, 112, (255, 250, 240), (255, 220, 160, 200))
