@@ -1,3 +1,4 @@
 shorts/*/out/
 *.wav
 __pycache__/
+longs/*/out/
