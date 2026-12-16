@@ -102,3 +102,22 @@ Komşuya giden tepsi gibi: bol, taze, özenle.
 
 #bitepsi #malatya #evyapımı #evmutfağı #malatyapasta #malatyatatlı #cheesecake #trileçe #yaşpasta #kek #reels #yeşilyurt #battalgazi
 ```
+
+---
+
+## 8 · Reels: El emeği göz nuru (mutfaktan çekimler)
+Dosya: `8_Reels_El_Emegi_1080x1920.mp4`. Kapak: "EL EMEĞİ" kartı ya da karamel dökülen kare.
+```
+El emeği, göz nuru. 🤍
+
+Kremayı elde çırpıyoruz, karamelini ocakta kendimiz yapıyoruz, çileğini tek tek diziyoruz. Fırından çıkan her tepsi, sofrana gelmeden önce bizim mutfağımızdan geçiyor.
+
+Mini cheesecake, çilekli yaş pasta, trileçe, limonlu kek... Hepsi ev yapımı, hepsi siparişe özel.
+
+Komşuya giden tepsi gibi: bol, taze, özenle.
+
+📩 Sipariş için DM
+📍 Malatya
+
+#bitepsi #malatya #elemeğigöznuru #evyapımı #evmutfağı #malatyapasta #malatyatatlı #cheesecake #trileçe #yaşpasta #reels #yeşilyurt #battalgazi
+```
