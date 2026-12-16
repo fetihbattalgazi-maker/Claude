@@ -10,6 +10,8 @@ fs.mkdirSync(out, { recursive: true });
   await p.goto('file://' + path.join(__dirname, 'katmanlar.html'), { waitUntil: 'networkidle' });
   await p.waitForSelector('body[data-ok]');
   for (const el of await p.$$('[data-ad]')) {
+    // yalnız bu katman görünsün: komşu katmanların gölgesi kenarda çizgi bırakmasın
+    await p.evaluate((e) => document.querySelectorAll('[data-ad]').forEach((x) => { x.style.visibility = x === e ? 'visible' : 'hidden'; }), el);
     await el.screenshot({ path: path.join(out, (await el.getAttribute('data-ad')) + '.png'), omitBackground: true });
   }
   await b.close();

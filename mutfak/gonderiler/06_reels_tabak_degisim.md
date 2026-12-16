@@ -1,6 +1,6 @@
-# Gönderi 6 · Reels "Ev yapımı tatlı mı arıyorsun?" (tabakta ürün değişimi)
+# Gönderi 6 · Reels "Ev yapımı pasta mı arıyorsun?" (tabakta ürün değişimi)
 
-Video: `mutfak/video/tabak_degisim/out/Bi_Tepsi_Reels_Tabak_Degisim.mp4` (1080×1920, 30 fps, 10 sn, sesli);
+Video: `mutfak/video/tabak_degisim/out/Bi_Tepsi_Reels_Tabak_Degisim.mp4` (1080×1920, 30 fps, 16 sn, sesli);
 paket kopyası `mutfak/teslim/7_Reels_Tabak_Degisim_1080x1920.mp4`.
 Akış: boş servis tabağı + kanca → her vuruşta ürün (cheesecake, çilekli yaş pasta, trileçe, limonlu kek) "Her gün taze" →
 telefonda Instagram DM siparişi "Komşundan hemen sipariş ver" → konfetiyle logo, slogan, SİPARİŞ İÇİN DM · @bitepsiden.
@@ -11,7 +11,7 @@ mutfak/video/tabak_degisim/out/muzik.wav && python3 mutfak/video/tabak_degisim/k
 
 ## Açıklama
 ```
-Ev yapımı tatlı mı arıyorsun? Doğru yerdesin. 🍰
+Ev yapımı pasta mı arıyorsun? Doğru yerdesin. 🍰
 
 Mini cheesecake, çilekli yaş pasta, trileçe, limonlu kek... Hepsi evde, kendi elimizle, her gün taze.
 

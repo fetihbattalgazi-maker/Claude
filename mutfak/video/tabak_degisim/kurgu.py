@@ -1,11 +1,10 @@
-"""'Ev yapımı tatlı mı arıyorsun?' Reels kurgusu (1080x1920, 30 fps, 10 sn). Referans: servis tabağında ürünlerin
-hızla değiştiği reklam akışı, Bi Tepsi'ye uyarlandı.
- 0.0-2.0  boş tabak, kanca: "Ev yapımı tatlı" (soldan kayar) + "mı arıyorsun?" (sağdan kayar)
- 2.0-4.0  her vuruşta (0.5 sn) bir ürün: cheesecake, çilekli pasta, trileçe, limonlu kek; "Her gün taze" + ilerleme noktaları
- 4.0-6.5  krem zeminde telefon: Instagram DM'de sipariş, mesajlar 4.6 / 5.3 / 5.9'da düşer; "Komşundan hemen sipariş ver"
- 6.5-10   bulanık sahne üstünde logo, slogan, ürünler, SİPARİŞ İÇİN DM · @bitepsiden + konfeti
-Kullanım: node mutfak/video/tabak_degisim/render_katmanlar.js && python3 mutfak/video/tabak_degisim/muzik.py
-          mutfak/video/tabak_degisim/out/muzik.wav && python3 mutfak/video/tabak_degisim/kurgu.py
+"""'Ev yapımı pasta mı arıyorsun?' Reels kurgusu (1080x1920, 30 fps, 16 sn). Referans: servis tabağında ürünlerin
+değiştiği reklam akışı, Bi Tepsi'ye uyarlandı. Sahneler müziğin vuruşlarına oturur, aralarda 0.3 sn yumuşak geçiş.
+ 0.0-2.4   boş tabak, kanca: "Ev yapımı pasta" (soldan kayar) + "mı arıyorsun?" (sağdan kayar)
+ 2.4-7.2   her ürün 1.2 sn: cheesecake, çilekli pasta, trileçe, limonlu kek; "Her gün taze" + ilerleme noktaları
+ 7.2-12.0  krem zeminde telefon: Instagram DM'de sipariş, mesajlar 7.8 / 9.0 / 10.2'de düşer
+ 12.0-16.0 bulanık sahne üstünde logo, slogan, ürünler, SİPARİŞ İÇİN DM · @bitepsiden; konfeti yazının arkasında
+Kullanım: node render_katmanlar.js && python3 muzik.py out/muzik.wav && python3 kurgu.py
 """
 import math
 import subprocess
@@ -17,7 +16,7 @@ from PIL import Image, ImageDraw, ImageFilter
 D = Path(__file__).parent
 OUT = D / 'out'
 K = OUT / 'katman'
-W, H, FPS, TOPLAM = 1080, 1920, 30, 10.0
+W, H, FPS, TOPLAM = 1080, 1920, 30, 16.0
 
 
 def yukle(ad):
@@ -84,35 +83,53 @@ def konfeti(im, tk):
         d.polygon(pts, fill=p['c'])
 
 
-def kare(t):
-    if t < 2.0:                                   # kanca
-        im = kamera(BOS, 1.0 + 0.02 * t)
-        koy(im, 'kanca1', 300, x=-1200 * (1 - yumusak((t - 0.1) / 0.35)))
-        koy(im, 'kanca2', 440, x=1200 * (1 - yumusak((t - 0.4) / 0.35)))
+# zaman çizelgesi müziğe oturtuldu (100 BPM, vuruş 0.6 sn)
+KANCA, URUN_B, DM_B, SON_B = 0.0, 2.4, 7.2, 12.0
+URUN_SURE = 1.2
+MESAJ = (7.8, 9.0, 10.2)
+GECIS = 0.3
+
+
+def sahne(no, t):
+    if no == 0:                                   # kanca
+        im = kamera(BOS, 1.0 + 0.012 * t)
+        koy(im, 'kanca1', 280, x=-1200 * (1 - yumusak((t - 0.15) / 0.5)))
+        koy(im, 'kanca2', 420, x=1200 * (1 - yumusak((t - 0.6) / 0.5)))
         return im
-    if t < 4.0:                                   # ürün değişimi
-        i = min(int((t - 2.0) / 0.5), 3)
-        ts = t - 2.0 - i * 0.5
-        im = kamera(URUN[i], 1.04 + 0.05 * max(0, 1 - ts / 0.15) + 0.02 * (t - 2.0))
-        p = yumusak((t - 2.0) / 0.25)
-        koy(im, 'taze', 300, olcek=0.8 + 0.2 * p, alfa=p)
+    if 1 <= no <= 4:                              # ürünler
+        i = no - 1
+        ts = t - (URUN_B + i * URUN_SURE)
+        im = kamera(URUN[i], 1.03 + 0.03 * max(0, 1 - ts / 0.4) ** 2 + 0.012 * ts)
+        p = yumusak((t - URUN_B) / 0.4)
+        koy(im, 'taze', 280, olcek=0.85 + 0.15 * p, alfa=p)
         koy(im, f'n{i + 1}', 470, alfa=p)
         return im
-    if t < 6.5:                                   # DM
-        tk = t - 4.0
-        im = Image.new('RGBA', (W, H), '#F3EDE1')
+    if no == 5:                                   # DM
+        tk = t - DM_B
         g = np.linspace(0, 1, H)[:, None]
         zemin = (np.array([251, 248, 242]) * (1 - g) + np.array([221, 227, 195]) * g)[:, None, :].repeat(W, 1)
         im = Image.fromarray(zemin.astype(np.uint8)).convert('RGBA')
-        koy(im, 'dmbaslik', 230 - 60 * (1 - yumusak(tk / 0.3)), alfa=yumusak(tk / 0.3))
-        n = sum(tk >= m - 4.0 for m in (4.6, 5.3, 5.9))
-        koy(im, f'tel{n}', 470 + 1500 * (1 - yumusak(tk / 0.4)))
+        koy(im, 'dmbaslik', 230 - 60 * (1 - yumusak(tk / 0.5)), alfa=yumusak(tk / 0.5))
+        n = sum(t >= m for m in MESAJ)
+        koy(im, f'tel{n}', 470 + 1500 * (1 - yumusak(tk / 0.6)))
         return im
-    tk = t - 6.5                                  # kapanış
+    tk = t - SON_B                                # kapanış: konfeti yazının arkasında kalır
     im = SON_ZEMIN.convert('RGBA')
-    p = yumusak(tk / 0.4)
-    koy(im, 'son', (H - L['son'].height) / 2 - 40, olcek=0.88 + 0.12 * p, alfa=min(tk / 0.25, 1))
     konfeti(im, tk)
+    p = yumusak(tk / 0.6)
+    koy(im, 'son', (H - L['son'].height) / 2 - 20, olcek=0.9 + 0.1 * p, alfa=min(tk / 0.4, 1))
+    return im
+
+
+BASLA = [KANCA] + [URUN_B + i * URUN_SURE for i in range(4)] + [DM_B, SON_B]
+
+
+def kare(t):
+    no = max(i for i, b in enumerate(BASLA) if t >= b)
+    im = sahne(no, t)
+    if no > 0 and t - BASLA[no] < GECIS:          # önceki sahneden yumuşak geçiş
+        a = yumusak((t - BASLA[no]) / GECIS)
+        im = Image.blend(sahne(no - 1, t), im, a)
     return im
 
 

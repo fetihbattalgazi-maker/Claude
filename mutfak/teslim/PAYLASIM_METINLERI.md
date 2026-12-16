@@ -86,10 +86,10 @@ Matbaaya: dosya 7,6 × 7,6 cm (her kenarda 3 mm taşma payı), kesim ortadan 7 c
 
 ---
 
-## 7 · Reels: Ev yapımı tatlı mı arıyorsun? (tabakta ürün değişimi)
+## 7 · Reels: Ev yapımı pasta mı arıyorsun? (tabakta ürün değişimi)
 Dosya: `7_Reels_Tabak_Degisim_1080x1920.mp4`. Kapak: ilk kare (boş tabak + kanca yazısı).
 ```
-Ev yapımı tatlı mı arıyorsun? Doğru yerdesin. 🍰
+Ev yapımı pasta mı arıyorsun? Doğru yerdesin. 🍰
 
 Mini cheesecake, çilekli yaş pasta, trileçe, limonlu kek... Hepsi evde, kendi elimizle, her gün taze.
 
