@@ -2,7 +2,8 @@
 A rounded 1000x820 panel of sharp footage sits between the hook title and the subtitles; the full frame behind it is the
 same footage, blurred and dimmed, so the vertical canvas is always filled.  Frames are pre-extracted with ffmpeg once into
 <short>/frames/ (git-ignored) and looked up by time at render.
-Segment = (src, t0, src_dur, out_dur, cx)  cx: horizontal crop centre as a fraction of source width (0.5 = centre)."""
+Segment = (src, t0, src_dur, out_dur, cx)  cx: horizontal crop centre as a fraction of source width (0.5 = centre),
+or a tuple (cx, cy, zoom) for a tighter crop centred at (cx, cy)."""
 import os, subprocess, glob, hashlib
 from PIL import Image, ImageDraw, ImageFilter
 from engine import P, FPS, W, H, txt, WHITE, GRAY, clamp
@@ -35,10 +36,13 @@ class Clip:
             if sd is None: sd = od
             elif isinstance(sd, str): sd = od * float(sd[1:])
             src = os.path.join(SRC, src); sw, sh = _probe(src)
-            cw = min(sw, int(sh * PW / PH) // 2 * 2); x = int(clamp(cx * sw - cw / 2, 0, sw - cw))
-            hz = hashlib.md5(repr((src, t0, round(sd, 3), round(od, 3), cx)).encode()).hexdigest()[:8]
+            cy, zk = 0.5, 1.0
+            if isinstance(cx, tuple): cx, cy, zk = cx       # (cx, cy, zoom): tighter crop centred at (cx, cy)
+            ch = int(sh / zk) // 2 * 2; y = int(clamp(cy * sh - ch / 2, 0, sh - ch))
+            cw = min(sw, int(ch * PW / PH) // 2 * 2); x = int(clamp(cx * sw - cw / 2, 0, sw - cw))
+            hz = hashlib.md5(repr((src, t0, round(sd, 3), round(od, 3), cx) if zk == 1.0 else (src, t0, round(sd, 3), round(od, 3), cx, cy, zk)).encode()).hexdigest()[:8]
             d1 = os.path.join(here, 'frames', f'{name}_{k}_{hz}'); d2 = d1 + '_bg'
-            _extract(src, t0, sd, od, f'crop={cw}:{sh}:{x}:0,scale={P(PW)}:{P(PH)}:flags=lanczos', d1)
+            _extract(src, t0, sd, od, f'crop={cw}:{ch}:{x}:{y},scale={P(PW)}:{P(PH)}:flags=lanczos', d1)
             bw = int(sh * 9 / 16) // 2 * 2; bx = int(clamp(cx * sw - bw / 2, 0, sw - bw))
             _extract(src, t0, sd, od, f'crop={bw}:{sh}:{bx}:0,scale=270:480,gblur=sigma=9', d2)
             fs = sorted(glob.glob(os.path.join(d1, '*.jpg'))); bs = sorted(glob.glob(os.path.join(d2, '*.jpg')))
