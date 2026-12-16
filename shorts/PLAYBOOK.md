@@ -64,8 +64,10 @@ The current format pairs English narration with Turkish subtitles, which serves 
 - JoinBrands best practices: https://joinbrands.com/blog/youtube-shorts-best-practices/
 
 ## Owner workflow (standing, 2026-12-16)
-- Delivery, per short and one at a time: video file, then cover, then title, then English description, then Turkish
-  description (each text in its own code block). Never send files in a batch.
+- Delivery, per short and one at a time: video file, then cover, then a text FILE `out/<name>_youtube_text.md`
+  (sent as its own file right after the cover) holding the title, the English description to paste, and a full,
+  faithful Turkish translation of that description (sources and credits translated too). Chat text between file
+  sends does not reliably show next to the files, so the texts must travel as a file. Never send files in a batch.
 - End every project with Higgsfield credits used and credits left. Credits reset monthly on the 16th at ~18:13 UTC
   (~21:13 Turkey time): leftover credits are wiped and 600 are granted, so spend them before the reset.
 - Topic research: scan current science/space news (and the literature behind it) for viral-ready facts; verify every
