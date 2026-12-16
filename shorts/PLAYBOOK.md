@@ -76,3 +76,8 @@ The current format pairs English narration with Turkish subtitles, which serves 
   (images-api.nasa.gov) is the default source: download into `shorts/_src/` (git-ignored), lay it out with
   `shorts/footage.py` (sharp rounded panel + blurred full-frame background), credit "Video: NASA" on screen and in the
   description, and never imply NASA endorsement. Covers may use a frame of that footage (`shorts/footcover.py`).
+
+### Credit permission (standing, 2026-12-16 evening)
+- From now on, ask the owner BEFORE every Higgsfield call that spends credits (including narration TTS). Say what will be
+  generated and the estimated cost (16 TTS clips for a batch of 4 shorts cost ~15 credits), and wait for a yes.
+- Free work (code visuals, self-made music/sfx, NASA footage, rendering) needs no permission.
