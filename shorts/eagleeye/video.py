@@ -12,9 +12,9 @@ COLS, ROWS = 5, 5; N = COLS * ROWS
 def slot_xy(s): return 160 + (s % COLS) * 190, 640 + (s // COLS) * 182
 # ---------- timeline ----------
 T_LOWER = 0.9; T_GO = 2.6
-LEVELS = [('EASY', (80, 230, 170), 0.72, 1, 1.0, 1.1), ('HARD', CYAN, 0.58, 2, 0.85, 1.5),
-          ('EXPERT', (120, 200, 255), 0.47, 3, 0.75, 2.3), ('EXTREME', YEL, 0.38, 4, 0.7, 3.0),
-          ('INSANE', (255, 150, 60), 0.31, 5, 0.65, 4.2), ('IMPOSSIBLE', (230, 90, 255), 0.25, 6, 0.65, 9.0)]
+LEVELS = [('EASY', (80, 230, 170), 1.15, 12, 1.0, 1.1), ('HARD', CYAN, 1.02, 12, 1.0, 1.5),
+          ('EXPERT', (120, 200, 255), 0.92, 12, 1.0, 1.5), ('EXTREME', YEL, 0.84, 12, 1.0, 2.1),
+          ('INSANE', (255, 150, 60), 0.77, 12, 1.0, 2.3), ('IMPOSSIBLE', (230, 90, 255), 0.70, 12, 1.0, 2.9)]
 LEVEL_LEN = 5.0
 T_END = T_GO + LEVEL_LEN * len(LEVELS)          # shuffle ends
 T_ASK = T_END + 0.3; T_REVEAL = T_ASK + 3.2; TOTAL = T_REVEAL + 5.4
@@ -27,7 +27,7 @@ for li, (_, _, dt, k, pball, maxd) in enumerate(LEVELS):
     while t + dt <= t_lvl_end + 1e-6:
         used = set(); pairs = []
         def try_pair(a):
-            for _ in range(40):
+            for _ in range(80):
                 b = rng.randrange(N)
                 if b == a or b in used: continue
                 (xa, ya), (xb, yb) = slot_xy(slot[a]), slot_xy(slot[b])
@@ -36,7 +36,7 @@ for li, (_, _, dt, k, pball, maxd) in enumerate(LEVELS):
             b = try_pair(BALL)
             if b is not None: pairs.append((BALL, b)); used |= {BALL, b}
         tries = 0
-        while len(pairs) < k and tries < 200:
+        while len(pairs) < k and tries < 600:
             tries += 1; a = rng.randrange(N)
             if a in used: continue
             b = try_pair(a)
