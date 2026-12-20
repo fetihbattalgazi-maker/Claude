@@ -12,3 +12,7 @@ Re-send each one on its own: video, then cover, then `out/<name>_youtube_text.md
 
 Unclear whether posted: World Cup 2026 (shorts/worldcup/out/world_cup_2026_numbers_4k.mp4).
 Note: out/ is git-ignored; if the container was reset, re-render with video.py render + score.py + engine.mix.
+
+## Puzzle series
+- Eagle Eye Test #1 (shorts/eagleeye, v4, answer cup 24): user said they will post it now (2026-12-20).
+- Eagle Eye Test #2 (shorts/eagleeye2, seed 88, answer cup 1): post the day after #1.
