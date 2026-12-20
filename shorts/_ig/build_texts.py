@@ -31,19 +31,23 @@ for i, d in enumerate(order, 1):
     with open(os.path.join(IGD, base + '_instagram_text.md'), 'w') as f:
         f.write(f'# SIRA: {i} / {len(order)}\n\n# INSTAGRAM AÇIKLAMASI (İngilizce, yapıştır)\n\n{EN}\n\n# TÜRKÇE ÇEVİRİSİ\n\n{TR}\n')
     rows.append((i, d, base, hook))
-# calendar: day 1 = 4 videos, then 2 per day
+# calendar (US Eastern time; Turkey = ET + 8 h, no DST change Dec-Jan): day 1 = 4 videos, then 2 per day
 start = datetime.date(2026, 12, 21); cal = []; k = 0; day = 0
+TR_MON = {1: 'Ocak', 2: 'Şubat', 12: 'Aralık'}
+def fmt(dt): return f"{dt.day} {TR_MON[dt.month]} {dt:%H:%M}"
 while k < len(rows):
-    n = 4 if day == 0 else 2; times = ['13:00', '16:00', '19:00', '21:00'] if day == 0 else ['13:00', '20:00']
-    for j in range(n):
+    slots = [11, 14, 17, 20] if day == 0 else [12, 19]
+    for h in slots:
         if k >= len(rows): break
-        i, d, base, hook = rows[k]; cal.append((day + 1, (start + datetime.timedelta(days=day)).strftime('%d.%m.%Y'), times[j], i, base, hook)); k += 1
+        et = datetime.datetime.combine(start + datetime.timedelta(days=day), datetime.time(h)); trt = et + datetime.timedelta(hours=8)
+        i, d, base, hook = rows[k]; cal.append((day + 1, fmt(et), fmt(trt), i, base, hook)); k += 1
     day += 1
-TR_MON = {'01': 'Ocak', '02': 'Şubat', '12': 'Aralık'}
 with open(os.path.join(ROOT, '_ig', 'TAKVIM.md'), 'w') as f:
-    f.write('# Instagram Reels paylaşım takvimi\n\nYapılış sırasıyla: en eski video en önce. İlk gün 4 video, sonra günde 2 video (Türkiye saati).\n'
-            'Instagram\'da "Gelişmiş ayarlar → Bu gönderiyi planla" ile hepsini önceden planlayabilirsin.\n\n'
-            '| Gün | Tarih | Saat | Sıra | Video | Konu |\n|---|---|---|---|---|---|\n')
-    for g, dt, tm, i, base, hook in cal:
-        dd, mm, yy = dt.split('.'); f.write(f'| {g} | {int(dd)} {TR_MON.get(mm, mm)} | {tm} | {i} | {base}_reel.mp4 | {hook} |\n')
+    f.write('# Instagram Reels paylaşım takvimi (ABD saatine göre)\n\n'
+            'Yapılış sırasıyla, en eski video en önce. Saatler ABD Doğu (New York) saatine göre ayarlandı; '
+            'Türkiye saati 8 saat ileride. İlk gün 4 video, sonra günde 2 video: New York 12:00 (öğle) ve 19:00 (akşam).\n'
+            'Gece saatlerine denk gelenleri Instagram\'ın "Gelişmiş ayarlar → Bu gönderiyi planla" özelliğiyle önceden planla.\n\n'
+            '| Gün | New York saati | Türkiye saati | Sıra | Video | Konu |\n|---|---|---|---|---|---|\n')
+    for g, et, trt, i, base, hook in cal:
+        f.write(f'| {g} | {et} | {trt} | {i} | {base}_reel.mp4 | {hook} |\n')
 print('texts', len(rows), 'days', day)
