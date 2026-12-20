@@ -12,8 +12,8 @@ COLS, ROWS = 5, 5; N = COLS * ROWS
 def slot_xy(s): return 160 + (s % COLS) * 190, 640 + (s // COLS) * 182
 # ---------- timeline ----------
 T_LOWER = 0.9; T_GO = 2.6
-LEVELS = [('EASY', (80, 230, 170), 1.25), ('HARD', CYAN, 1.15), ('EXPERT', (120, 200, 255), 1.07),
-          ('EXTREME', YEL, 1.00), ('INSANE', (255, 150, 60), 0.94), ('IMPOSSIBLE', (230, 90, 255), 0.88)]
+LEVELS = [('EASY', (80, 230, 170), 1.20), ('HARD', CYAN, 1.08), ('EXPERT', (120, 200, 255), 0.98),
+          ('EXTREME', YEL, 0.89), ('INSANE', (255, 150, 60), 0.81), ('IMPOSSIBLE', (230, 90, 255), 0.75)]
 LEVEL_LEN = 5.0
 T_END = T_GO + LEVEL_LEN * len(LEVELS)          # shuffle ends
 T_ASK = T_END + 0.3; T_REVEAL = T_ASK + 3.2; TOTAL = T_REVEAL + 5.4
