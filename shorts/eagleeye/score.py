@@ -13,7 +13,7 @@ m.bell('E5', 0.35, 0.12); m.bell('A5', 0.55, 0.1)
 # shuffle: pulse tempo follows the level speed, drone rises each level
 roots = [('A2', ['A2', 'E3', 'A3', 'C4']), ('F2', ['F2', 'C3', 'A3', 'C4']), ('D2', ['D3', 'F3', 'A3', 'D4']),
          ('E2', ['E2', 'B2', 'E3', 'G#3']), ('A2', ['A2', 'E3', 'A3', 'C4']), ('E2', ['E2', 'B2', 'E3', 'G#3'])]
-for li, (nm, col, dt, k, pb, md) in enumerate(V.LEVELS):
+for li, (nm, col, dt) in enumerate(V.LEVELS):
     a = V.T_GO + li * V.LEVEL_LEN; b = a + V.LEVEL_LEN; bass, ch = roots[li]
     m.pad(ch, a, V.LEVEL_LEN, 0.10 + 0.02 * li, 700 + 250 * li, att=0.1, rel=0.3); m.bass(bass, a, V.LEVEL_LEN, 0.28)
     t = a; i = 0

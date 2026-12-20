@@ -12,39 +12,37 @@ COLS, ROWS = 5, 5; N = COLS * ROWS
 def slot_xy(s): return 160 + (s % COLS) * 190, 640 + (s // COLS) * 182
 # ---------- timeline ----------
 T_LOWER = 0.9; T_GO = 2.6
-LEVELS = [('EASY', (80, 230, 170), 1.15, 12, 1.0, 1.1), ('HARD', CYAN, 1.02, 12, 1.0, 1.5),
-          ('EXPERT', (120, 200, 255), 0.92, 12, 1.0, 1.5), ('EXTREME', YEL, 0.84, 12, 1.0, 2.1),
-          ('INSANE', (255, 150, 60), 0.77, 12, 1.0, 2.3), ('IMPOSSIBLE', (230, 90, 255), 0.70, 12, 1.0, 2.9)]
+LEVELS = [('EASY', (80, 230, 170), 1.25), ('HARD', CYAN, 1.15), ('EXPERT', (120, 200, 255), 1.07),
+          ('EXTREME', YEL, 1.00), ('INSANE', (255, 150, 60), 0.94), ('IMPOSSIBLE', (230, 90, 255), 0.88)]
 LEVEL_LEN = 5.0
 T_END = T_GO + LEVEL_LEN * len(LEVELS)          # shuffle ends
 T_ASK = T_END + 0.3; T_REVEAL = T_ASK + 3.2; TOTAL = T_REVEAL + 5.4
 rng = random.Random(SEED)
 slot = list(range(N)); BALL = rng.randrange(N); ball_start = slot[BALL]
+cup_at = list(range(N))                          # slot -> cup
 SEG = {c: [] for c in range(N)}                  # cup -> [(t0, t1, from_slot, to_slot, side)]
+def nbrs(s):
+    r, c = divmod(s, COLS)
+    return [s2 for s2, ok in ((s - 1, c > 0), (s + 1, c < COLS - 1), (s - COLS, r > 0), (s + COLS, r < ROWS - 1)) if ok]
 t = T_GO; swaps = 0
-for li, (_, _, dt, k, pball, maxd) in enumerate(LEVELS):
+for li, (_, _, dt) in enumerate(LEVELS):
     t_lvl_end = T_GO + (li + 1) * LEVEL_LEN
     while t + dt <= t_lvl_end + 1e-6:
-        used = set(); pairs = []
-        def try_pair(a):
-            for _ in range(80):
-                b = rng.randrange(N)
-                if b == a or b in used: continue
-                (xa, ya), (xb, yb) = slot_xy(slot[a]), slot_xy(slot[b])
-                if math.hypot(xa - xb, ya - yb) / 190 <= maxd: return b
-        if rng.random() < pball:
-            b = try_pair(BALL)
-            if b is not None: pairs.append((BALL, b)); used |= {BALL, b}
-        tries = 0
-        while len(pairs) < k and tries < 600:
-            tries += 1; a = rng.randrange(N)
-            if a in used: continue
-            b = try_pair(a)
-            if b is not None: pairs.append((a, b)); used |= {a, b}
-        for a, b in pairs:
-            sa, sb = slot[a], slot[b]; side = rng.choice((-1, 1))
-            SEG[a].append((t, t + dt * 0.92, sa, sb, side)); SEG[b].append((t, t + dt * 0.92, sb, sa, side))
-            slot[a], slot[b] = sb, sa; swaps += 1
+        # random matching of neighbouring slots (domino tiling): every cup swaps with an adjacent one
+        best = []
+        for _ in range(30):
+            order = list(range(N)); rng.shuffle(order); used = set(); pairs = []
+            bs = slot[BALL]; first = [bs] + [s for s in order if s != bs]   # ball cup always moves
+            for s1 in first:
+                if s1 in used: continue
+                cand = [s2 for s2 in nbrs(s1) if s2 not in used]
+                if cand: s2 = rng.choice(cand); pairs.append((s1, s2)); used |= {s1, s2}
+            if len(pairs) > len(best): best = pairs
+            if len(best) == N // 2: break
+        for s1, s2 in best:
+            a_, b_ = cup_at[s1], cup_at[s2]; side = rng.choice((-1, 1))
+            SEG[a_].append((t, t + dt * 0.9, s1, s2, side)); SEG[b_].append((t, t + dt * 0.9, s2, s1, side))
+            slot[a_], slot[b_] = s2, s1; cup_at[s1], cup_at[s2] = b_, a_; swaps += 1
         t += dt
 ANSWER = slot[BALL] + 1                          # 1-based number shown on screen
 SEG_T = {c: [s[0] for s in SEG[c]] for c in range(N)}
@@ -57,7 +55,7 @@ def cup_pos(c, t):
     if t >= t1: return (*slot_xy(sb), 0.0)
     u = eio((t - t0) / (t1 - t0)); (xa, ya), (xb, yb) = slot_xy(sa), slot_xy(sb)
     dx, dy = xb - xa, yb - ya; L = math.hypot(dx, dy) or 1
-    off = side * 0.28 * L * math.sin(math.pi * u)   # both cups bow the same side -> they pass each other
+    off = side * 0.27 * L * math.sin(math.pi * u)   # both cups bow the same side -> they pass each other
     return xa + dx * u - dy / L * off, ya + dy * u + dx / L * off, math.sin(math.pi * u)
 # ---------- sprites ----------
 CW, CH = 150, 150
@@ -136,8 +134,8 @@ def frame(t):
         if rr > 2: d.ellipse([P(bx - rr), P(by + 30 - rr), P(bx + rr), P(by + 30 + rr)], outline=GOLD + (int(255 * u),), width=P(6))
     if lift_ball > 0.02: atom(fr, d, bx, by + 30, t, a=min(1, lift_ball * 2))
     for moving, y, c, x, mv in items:
-        paste(fr, SHADOW, x, y + 62)
-        sc = 1 + 0.10 * mv
+        paste(fr, SHADOW, x, y + 52, 0.82)
+        sc = 0.82 * (1 + 0.03 * mv)
         if t >= T_ASK:
             n = slot[c] + 1
             if t >= T_REVEAL: im = CUPN[n] if c == BALL else CUPD[n]
