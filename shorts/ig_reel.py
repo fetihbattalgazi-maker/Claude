@@ -22,8 +22,9 @@ try:
     def differs(n):
         a = fr(n, False).resize((270, 480)); b = fr(n, True).resize((270, 480))
         return ImageChops.difference(a.convert('RGB'), b.convert('RGB')).getbbox() is not None
-    if differs(nb - 1):
-        n = nb - 1
+    hit = next((n for n in range(nb - 1, max(0, nb - 150), -4) if differs(n)), None)
+    if hit is not None:
+        n = hit
         while n - 6 >= 0 and differs(n - 6): n -= 6
         lo = max(0, n - 6)
         while lo < n and not differs(lo): lo += 1
