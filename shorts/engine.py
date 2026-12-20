@@ -388,7 +388,9 @@ def cta_word(): return 'FOLLOW' if IG else 'SUBSCRIBE'
 def cta_col(): return (225, 48, 108) if IG else (255, 0, 0)
 IG_PINK = (225, 48, 108); IG_ORANGE = (247, 119, 55); IG_PURPLE = (131, 58, 180)
 def _grad_pill(fr, cx, cy, w, h, cols, alpha=1.0):
-    gw, gh = P(w), P(h); xs = np.linspace(0, 1, gw)[None, :, None]
+    gw, gh = P(w), P(h)
+    if gw < 4 or gh < 4: return
+    xs = np.linspace(0, 1, gw)[None, :, None]
     c = np.array(cols, float); seg = np.clip(xs * (len(cols) - 1), 0, len(cols) - 1 - 1e-6); i = seg.astype(int); f = seg - i
     rgb = (c[i[..., 0]] * (1 - f) + c[i[..., 0] + 1] * f)[0]
     im = Image.fromarray(np.repeat(rgb[None, :, :], gh, 0).astype(np.uint8), 'RGB').convert('RGBA')
