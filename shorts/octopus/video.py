@@ -126,7 +126,7 @@ def s5(fr, d, t):
     pill(d, 'TASTE + REACT', 540, 1240, 46, CYAN, DARK, back(prog(t, ev(8, 'own') - 0.2, 0.4)))
 def s6(fr, d, t): outro(fr, d, t - ST[5], T[9] - ST[5], T[9] - ST[5] + D[9] * 0.5, tagline='NATURE > FICTION')
 
-frame = make_frame([s1, s2, s3, s4, s5, s6], ST, fade_in={1, 2, 3, 4, 5}, subs=subs_from(EN, TR, T, D), no_wm={5})
+frame = make_frame([s1, s2, s3, s4, s5, s6], ST, fade_in={1, 2, 3, 4, 5}, subs=subs_from(EN, EN, T, D, lang='en'), no_wm={5})
 if __name__ == '__main__':
     if sys.argv[1] == 'info': print(round(TOTAL, 2), [round(x, 2) for x in ST])
     else: cli(frame, TOTAL, HERE)

@@ -201,13 +201,13 @@ def scene_abs(k, t):
 items = []
 for i in EN:
     end = T[i] + D[i] + 0.3
-    parts = TR[i].split('|')
+    parts = EN[i].split('|')
     if len(parts) == 1: items.append((T[i], end, parts[0]))
     else:
         tot = sum(len(p) for p in parts); a = T[i]
         for p_ in parts:
             b = a + (end - T[i]) * len(p_) / tot; items.append((a, b, p_)); a = b
-SUBS = build_subs(items)
+SUBS = build_subs(items, 'en')
 
 def frame(t):
     k = max(i for i in range(len(SC_START)) if SC_START[i] <= t + 1e-9)
