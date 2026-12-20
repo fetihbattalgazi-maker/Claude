@@ -53,7 +53,7 @@ def tardi(d, cx, cy, sz, t, tun=0.0, rot=0.0):
         d.ellipse([pt(hx - 22, 0)[0], pt(hx - 22, 0)[1] - P(10 * sc), pt(hx - 4, 0)[0], pt(hx - 4, 0)[1] + P(10 * sc)], fill=(150, 90, 90, 255))
 def sub_pill(fr, d, t):
     s = back(prog(t, T[4] + 0.6, 0.4)) * (1 - prog(t, TOTAL - 0.35, 0.3))
-    if s > 0: pill(d, 'SUBSCRIBE  +1 FACT A DAY', 540, 1325, 34, (255, 0, 0), WHITE, s * (1 + 0.04 * math.sin(t * 7)))
+    if s > 0: pill(d, cta_word() + '  +1 FACT A DAY', 540, 1325, 34, cta_col(), WHITE, s * (1 + 0.04 * math.sin(t * 7)))
 def s1(fr, d, t):
     title(d, ['IT SURVIVED SPACE', 'NO SPACESUIT'], t, colors=[WHITE, PINK])
     stars(d, t)

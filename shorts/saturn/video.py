@@ -38,7 +38,7 @@ def water(d, top, t, x0=0, x1=1080, bot=1920, col=WATER, a=170):
     d.line(pts, fill=(190, 230, 255, 220), width=P(5))
 def sub_pill(fr, d, t):
     s = back(prog(t, T[4] + 0.6, 0.4)) * (1 - prog(t, TOTAL - 0.35, 0.3))
-    if s > 0: pill(d, 'SUBSCRIBE  +1 FACT A DAY', 540, 1325, 34, (255, 0, 0), WHITE, s * (1 + 0.04 * math.sin(t * 7)))
+    if s > 0: pill(d, cta_word() + '  +1 FACT A DAY', 540, 1325, 34, cta_col(), WHITE, s * (1 + 0.04 * math.sin(t * 7)))
 def s1(fr, d, t):
     title(d, ['SATURN COULD', 'FLOAT ON WATER'], t, colors=[TAN, CYAN])
     y = 860 + 14 * math.sin(t * 2.2)

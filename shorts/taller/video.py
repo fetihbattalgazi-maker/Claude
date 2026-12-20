@@ -23,7 +23,7 @@ BONE = (241, 232, 214); DISC = (96, 165, 250)
 def sub_pill(fr, d, t):
     """mini subscribe nudge during the last line (no end card -> keeps the loop)"""
     s = back(prog(t, T[4] + 0.6, 0.4)) * (1 - prog(t, TOTAL - 0.35, 0.3))
-    if s > 0: pill(d, 'SUBSCRIBE  +1 FACT A DAY', 540, 1325, 34, (255, 0, 0), WHITE, s * (1 + 0.04 * math.sin(t * 7)))
+    if s > 0: pill(d, cta_word() + '  +1 FACT A DAY', 540, 1325, 34, cta_col(), WHITE, s * (1 + 0.04 * math.sin(t * 7)))
 def spine(d, cx, base, disc_h, n=6, vh=64, w=150, a=1.0, horiz=False):
     A = int(255 * a); pos = base
     for k in range(n):

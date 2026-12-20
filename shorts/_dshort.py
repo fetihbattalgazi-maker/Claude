@@ -1,9 +1,10 @@
 """Shared helpers for code-drawn news shorts: header block, subscribe pill, animated bars, falling particles."""
 import math, random
 from engine import *
+import engine as _E
 def sub_pill(d, t, t_last, total):
     s = back(prog(t, t_last + 0.6, 0.4)) * (1 - prog(t, total - 0.35, 0.3))
-    if s > 0: pill(d, 'SUBSCRIBE  +1 FACT A DAY', 540, 1325, 34, (255, 0, 0), WHITE, s * (1 + 0.04 * math.sin(t * 7)))
+    if s > 0: pill(d, cta_word() + '  +1 FACT A DAY', 540, 1325, 34, (225, 48, 108) if _E.IG else (255, 0, 0), WHITE, s * (1 + 0.04 * math.sin(t * 7)))
 def hbar(d, label, val_txt, x0, y, wmax, frac, col, t, t0, dur=1.0, h=70):
     """label above, rounded bar growing to frac*wmax, value text at the bar end"""
     u = eo(prog(t, t0, dur))

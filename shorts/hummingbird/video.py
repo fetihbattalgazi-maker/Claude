@@ -45,7 +45,7 @@ def hbird(fr, x, y, sz):
 def beat(t, bpm): ph = (t * bpm / 60.0) % 1.0; return 1 + 0.12 * max(0.0, 1 - ph * 4)
 def sub_pill(fr, d, t):
     s = back(prog(t, T[4] + 0.6, 0.4)) * (1 - prog(t, TOTAL - 0.35, 0.3))
-    if s > 0: pill(d, 'SUBSCRIBE  +1 FACT A DAY', 540, 1325, 34, (255, 0, 0), WHITE, s * (1 + 0.04 * math.sin(t * 7)))
+    if s > 0: pill(d, cta_word() + '  +1 FACT A DAY', 540, 1325, 34, cta_col(), WHITE, s * (1 + 0.04 * math.sin(t * 7)))
 def s1(fr, d, t):
     title(d, ['ITS HEART BEATS', '1,200 TIMES A MINUTE'], t, sz=74, colors=[WHITE, PINK])
     icon(fr, 'flower', 160, 820, 200)

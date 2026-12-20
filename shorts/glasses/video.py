@@ -151,7 +151,7 @@ def frame(t):
         s = back(prog(t, T_REVEAL + 0.5, 0.4))
         txt(d, 'DID YOU GET IT?', 540, 1590, 64 * s, WHITE, 1, stroke=5)
         txt(d, 'Follow the water, not the pipes', 540, 1670, 40, GRAY, prog(t, T_REVEAL + 1.0, 0.4), stroke=3)
-        pill(d, 'SUBSCRIBE  +1 PUZZLE A DAY', 540, 1760, 36, (255, 0, 0), WHITE, back(prog(t, T_REVEAL + 1.4, 0.4)) * (1 + 0.04 * math.sin(t * 7)))
+        pill(d, cta_word() + '  +1 PUZZLE A DAY', 540, 1760, 36, cta_col(), WHITE, back(prog(t, T_REVEAL + 1.4, 0.4)) * (1 + 0.04 * math.sin(t * 7)))
     return fr
 if __name__ == "__main__":
     if sys.argv[1] == "info":

@@ -24,7 +24,7 @@ PINK = (244, 114, 182)
 
 def sub_pill(fr, d, t):
     s = back(prog(t, T[4] + 0.6, 0.4)) * (1 - prog(t, TOTAL - 0.35, 0.3))
-    if s > 0: pill(d, 'SUBSCRIBE  +1 FACT A DAY', 540, 1325, 34, (255, 0, 0), WHITE, s * (1 + 0.04 * math.sin(t * 7)))
+    if s > 0: pill(d, cta_word() + '  +1 FACT A DAY', 540, 1325, 34, cta_col(), WHITE, s * (1 + 0.04 * math.sin(t * 7)))
 def flip_text(fr, s, cx, cy, sz, col, ang=180):
     """text drawn rotated (upside-down hook line)"""
     f = _E.font(sz); tmp = Image.new('RGBA', (10, 10)); bb = ImageDraw.Draw(tmp).textbbox((0, 0), s, font=f, stroke_width=P(5))

@@ -164,7 +164,7 @@ def frame(t):
         s = back(prog(t, T_REVEAL + 0.6, 0.4))
         txt(d, 'DID YOU GET IT?', 540, 1580, 64 * s, WHITE, 1, stroke=5)
         txt(d, 'Comment the level you lost it', 540, 1665, 40, GRAY, prog(t, T_REVEAL + 1.2, 0.4), stroke=3)
-        pill(d, 'SUBSCRIBE  +1 TEST A DAY', 540, 1770, 36, (255, 0, 0), WHITE, back(prog(t, T_REVEAL + 1.8, 0.4)) * (1 + 0.04 * math.sin(t * 7)))
+        pill(d, cta_word() + '  +1 TEST A DAY', 540, 1770, 36, cta_col(), WHITE, back(prog(t, T_REVEAL + 1.8, 0.4)) * (1 + 0.04 * math.sin(t * 7)))
     return fr
 if __name__ == "__main__":
     if sys.argv[1] == "info":

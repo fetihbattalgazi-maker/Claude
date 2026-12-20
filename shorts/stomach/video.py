@@ -68,7 +68,7 @@ def coin(d, x, y, r, a=1.0):
     txt(d, 'Zn', x, y, r * 0.8, (90, 95, 110), alpha=a)
 def sub_pill(fr, d, t):
     s = back(prog(t, T[4] + 0.6, 0.4)) * (1 - prog(t, TOTAL - 0.35, 0.3))
-    if s > 0: pill(d, 'SUBSCRIBE  +1 FACT A DAY', 540, 1325, 34, (255, 0, 0), WHITE, s * (1 + 0.04 * math.sin(t * 7)))
+    if s > 0: pill(d, cta_word() + '  +1 FACT A DAY', 540, 1325, 34, cta_col(), WHITE, s * (1 + 0.04 * math.sin(t * 7)))
 def s1(fr, d, t):
     title(d, ['STOMACH ACID', 'DISSOLVES METAL'], t, colors=[ACID, WHITE])
     stomach(fr, 540, 910, 1.02, t, acid=0.55)

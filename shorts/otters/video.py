@@ -26,7 +26,7 @@ WL = 980
 
 def sub_pill(fr, d, t):
     s = back(prog(t, T[4] + 0.6, 0.4)) * (1 - prog(t, TOTAL - 0.35, 0.3))
-    if s > 0: pill(d, 'SUBSCRIBE  +1 FACT A DAY', 540, 1325, 34, (255, 0, 0), WHITE, s * (1 + 0.04 * math.sin(t * 7)))
+    if s > 0: pill(d, cta_word() + '  +1 FACT A DAY', 540, 1325, 34, cta_col(), WHITE, s * (1 + 0.04 * math.sin(t * 7)))
 def water(d, t, top=WL):
     pts = [(P(x), P(top + 14 * math.sin(x / 70 + t * 2.5))) for x in range(0, 1101, 20)]
     d.polygon(pts + [(P(1080), P(1300)), (0, P(1300))], fill=SEA + (150,))

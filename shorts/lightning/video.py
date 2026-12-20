@@ -25,7 +25,7 @@ BP = [(0.10, 0), (0.62, 0), (0.38, 0.40), (0.72, 0.40), (0.18, 1.0), (0.36, 0.52
 
 def sub_pill(fr, d, t):
     s = back(prog(t, T[4] + 0.6, 0.4)) * (1 - prog(t, TOTAL - 0.35, 0.3))
-    if s > 0: pill(d, 'SUBSCRIBE  +1 FACT A DAY', 540, 1325, 34, (255, 0, 0), WHITE, s * (1 + 0.04 * math.sin(t * 7)))
+    if s > 0: pill(d, cta_word() + '  +1 FACT A DAY', 540, 1325, 34, cta_col(), WHITE, s * (1 + 0.04 * math.sin(t * 7)))
 def bolt(d, cx, top, h, a=1.0, glow=True):
     w = h * 0.62
     pts = [(P(cx - w / 2 + x * w), P(top + y * h)) for x, y in BP]

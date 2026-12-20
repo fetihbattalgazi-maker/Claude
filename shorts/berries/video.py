@@ -22,7 +22,7 @@ BAN = (250, 220, 80); STR = (239, 68, 68)
 
 def sub_pill(fr, d, t):
     s = back(prog(t, T[4] + 0.6, 0.4)) * (1 - prog(t, TOTAL - 0.35, 0.3))
-    if s > 0: pill(d, 'SUBSCRIBE  +1 FACT A DAY', 540, 1325, 34, (255, 0, 0), WHITE, s * (1 + 0.04 * math.sin(t * 7)))
+    if s > 0: pill(d, cta_word() + '  +1 FACT A DAY', 540, 1325, 34, cta_col(), WHITE, s * (1 + 0.04 * math.sin(t * 7)))
 def s1(fr, d, t):
     title(d, ['BANANAS ARE BERRIES', "STRAWBERRIES AREN'T"], t, sz=74, colors=[BAN, STR])
     icon(fr, 'banana', 300, 780, 330 * (1 + 0.03 * math.sin(t * 4)))

@@ -43,7 +43,7 @@ def beaker(d, cx, top, w, h, t, ice=1.0, boil=1.0):
     d.line([(P(x0), P(top)), (P(x0), P(bot)), (P(x1), P(bot)), (P(x1), P(top))], fill=(230, 240, 255, 255), width=P(8))
 def sub_pill(fr, d, t):
     s = back(prog(t, T[4] + 0.6, 0.4)) * (1 - prog(t, TOTAL - 0.35, 0.3))
-    if s > 0: pill(d, 'SUBSCRIBE  +1 FACT A DAY', 540, 1325, 34, (255, 0, 0), WHITE, s * (1 + 0.04 * math.sin(t * 7)))
+    if s > 0: pill(d, cta_word() + '  +1 FACT A DAY', 540, 1325, 34, cta_col(), WHITE, s * (1 + 0.04 * math.sin(t * 7)))
 def s1(fr, d, t):
     title(d, ['BOILING AND FREEZING', 'AT THE SAME TIME'], t, sz=74, colors=[CYAN, WHITE])
     beaker(d, 540, 600, 520, 560, t, ice=1.0, boil=1.0)

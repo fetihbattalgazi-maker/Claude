@@ -1,6 +1,7 @@
 """LogicCoreLab shorts engine: 4K vertical (2160x3840) frame renderer with brand look,
 animated Turkish subtitles and parallel chunked encoding. Design coordinates are 1080x1920."""
 import math, os, random, subprocess, sys
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -381,6 +382,47 @@ def cta(fr, lt):
             else: hx, hy = seq[-1]
             press = 0.85 if any(0 <= lt - tp < 0.12 for tp in CTA_TAPS) else 1.0
             _cursor(ImageDraw.Draw(fr, 'RGBA'), hx, hy, press, prog(lt, 0.95, 0.2) * (1 - prog(lt, CTA_LEN - 0.5, 0.3)))
+# ---------- Instagram Reels variant (IG=True): FOLLOW instead of SUBSCRIBE, no YouTube UI ----------
+IG = os.environ.get('LCL_IG') == '1'
+def cta_word(): return 'FOLLOW' if IG else 'SUBSCRIBE'
+def cta_col(): return (225, 48, 108) if IG else (255, 0, 0)
+IG_PINK = (225, 48, 108); IG_ORANGE = (247, 119, 55); IG_PURPLE = (131, 58, 180)
+def _grad_pill(fr, cx, cy, w, h, cols, alpha=1.0):
+    gw, gh = P(w), P(h); xs = np.linspace(0, 1, gw)[None, :, None]
+    c = np.array(cols, float); seg = np.clip(xs * (len(cols) - 1), 0, len(cols) - 1 - 1e-6); i = seg.astype(int); f = seg - i
+    rgb = (c[i[..., 0]] * (1 - f) + c[i[..., 0] + 1] * f)[0]
+    im = Image.fromarray(np.repeat(rgb[None, :, :], gh, 0).astype(np.uint8), 'RGB').convert('RGBA')
+    m = Image.new('L', (gw, gh), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, gw - 1, gh - 1], radius=gh // 2, fill=int(255 * alpha))
+    fr.paste(im, (P(cx) - gw // 2, P(cy) - gh // 2), m)
+def cta_ig(fr, lt):
+    """End card for Instagram Reels: channel logo + FOLLOW button that the cursor taps (no platform logos)."""
+    d = ImageDraw.Draw(fr, 'RGBA')
+    r = 2300 * eio(prog(lt, 0, 0.45))
+    if r > 1:
+        m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).ellipse([P(540 - r), P(960 - r), P(540 + r), P(960 + r)], fill=255)
+        fr.paste(bg(), (0, 0), m)
+        d.ellipse([P(540 - r), P(960 - r), P(540 + r), P(960 + r)], outline=IG_PINK + (int(200 * (1 - prog(lt, 0.3, 0.2))),), width=P(10))
+    u = prog(lt, 0.12, 0.5)
+    if u > 0:
+        y = 700 - 380 * (1 - back(u)) + 6 * math.sin(lt * 3)
+        logo(fr, 'mark', 540, y, 250); logo(fr, 'word', 540, y + 180, 460)
+        txt(d, 'NEW FACT EVERY DAY', 540, 1000, 50, WHITE, prog(lt, 0.5, 0.3), stroke=4, shadow=True)
+    tap = CTA_TAPS[0]; e = back(prog(lt, 0.45, 0.5))
+    if e > 0:
+        on = lt >= tap; z = e * (1 + 0.06 * math.sin(math.pi * clamp((lt - tap) / 0.3)) if on else e)
+        w, h = 560 * z, 130 * z
+        if on: d.rounded_rectangle([P(540 - w / 2), P(1200 - h / 2), P(540 + w / 2), P(1200 + h / 2)], radius=P(h / 2), fill=(60, 64, 80, 255))
+        else: _grad_pill(fr, 540, 1200, w, h, [IG_PURPLE, IG_PINK, IG_ORANGE])
+        txt(ImageDraw.Draw(fr, 'RGBA'), 'FOLLOWING' if on else 'FOLLOW', 540, 1200, 60 * z, WHITE, 1)
+        d = ImageDraw.Draw(fr, 'RGBA')
+        _ring(d, 540, 1200, prog(lt, tap, 0.5), IG_PINK, 80, 380, 7)
+        _burst(d, 540, 1200, prog(lt, tap + 0.03, 0.7), [IG_PINK, (255, 255, 255), IG_ORANGE, IG_PURPLE], n=22, r0=150, r1=420)
+        seq = [(980, 1750), (600, 1215)]
+        if lt > 0.95:
+            uu = eio(clamp((lt - 0.95) / (tap - 0.95) * 1.3)); (xa, ya), (xb, yb) = seq
+            hx, hy = xa + (xb - xa) * uu, ya + (yb - ya) * uu - 70 * math.sin(math.pi * uu)
+            press = 0.85 if 0 <= lt - tap < 0.12 else 1.0
+            _cursor(d, hx, hy, press, prog(lt, 0.95, 0.2) * (1 - prog(lt, CTA_LEN - 0.5, 0.3)))
 def make_frame(scene_fns, starts, fade_in, subs, no_wm=(), trf=0.35, cta_at=None):
     def scene_abs(k, t):
         fr = bg(); d = ImageDraw.Draw(fr, 'RGBA'); r = scene_fns[k](fr, d, t)
@@ -391,7 +433,7 @@ def make_frame(scene_fns, starts, fade_in, subs, no_wm=(), trf=0.35, cta_at=None
         k = max(i for i in range(len(starts)) if starts[i] <= t + 1e-9)
         fr = scene_abs(k, t); lt = t - starts[k]
         if k in fade_in and lt < trf: fr = Image.blend(scene_abs(k - 1, starts[k] - 0.001), fr, eio(lt / trf))
-        if cta_at is not None and t >= cta_at: cta(fr, t - cta_at)
+        if cta_at is not None and t >= cta_at: (cta_ig if IG else cta)(fr, t - cta_at)
         else: draw_sub(ImageDraw.Draw(fr, 'RGBA'), subs, t)
         return fr
     return frame

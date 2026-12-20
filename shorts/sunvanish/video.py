@@ -309,7 +309,7 @@ def s14(fr, d, t):  # outro
         logo(fr, 'mark', 960, 380, 260 * back(prog(t, SPEECH_END, 0.5)))
         logo(fr, 'word', 960, 600, 700 * back(prog(t, SPEECH_END + 0.3, 0.5)))
         s = back(prog(t, SPEECH_END + 0.7, 0.45)) * (1 + 0.04 * math.sin(t * 6))
-        pill(d, 'SUBSCRIBE FOR MORE', 960, 760, 54, (255, 0, 0), WHITE, s)
+        pill(d, cta_word() + ' FOR MORE', 960, 760, 54, cta_col(), WHITE, s)
 
 SCENES = [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14]
 frame = make_frame(SCENES, ST, build_subs(EN, T, D), no_sub_after=SPEECH_END)
