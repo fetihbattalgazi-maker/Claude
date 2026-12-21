@@ -121,3 +121,22 @@ Komşuya giden tepsi gibi: bol, taze, özenle.
 
 #bitepsi #malatya #elemeğigöznuru #evyapımı #evmutfağı #malatyapasta #malatyatatlı #cheesecake #trileçe #yaşpasta #reels #yeşilyurt #battalgazi
 ```
+
+---
+
+## 9 · Reels: Fırından (tepsi fırına girer, pişmiş çıkar)
+Dosya: `9_Reels_Firindan_1080x1920.mp4`. Kapak: pişmiş tepsinin yukarıdan görüntüsü (yaklaşık 7. saniye).
+```
+Tepsi fırına girer, sabırla pişer, sıcacık çıkar. 🤍
+
+Evde, kendi ellerimizle, sevgiyle yoğuruyoruz. Fırından yeni çıkan tepsiyi komşuya göndermeden önce bir kez daha kokluyoruz.
+
+Sipariş için bize DM'den yaz, gerisini biz hallederiz.
+
+Komşuya giden tepsi gibi: bol, taze, özenle.
+
+📩 Sipariş için DM
+📍 Malatya
+
+#bitepsi #malatya #evyapımı #evmutfağı #fırındanyeni #sıcacık #malatyapasta #malatyatatlı #reels #yeşilyurt #battalgazi
+```
