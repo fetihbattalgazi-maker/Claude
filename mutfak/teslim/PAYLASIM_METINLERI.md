@@ -127,16 +127,15 @@ Komşuya giden tepsi gibi: bol, taze, özenle.
 ## 9 · Reels: Fırından (tepsi fırına girer, pişmiş çıkar)
 Dosya: `9_Reels_Firindan_1080x1920.mp4`. Kapak: pişmiş tepsinin yukarıdan görüntüsü (yaklaşık 7. saniye).
 ```
-Tek kural var: paylaşmak. 🤍
+Fırından yeni çıktı! 🔥
 
-Tepsi fırına girer. Başında beklemeye gerek yok, ama herkes bekler. Çıktığında da plan hep aynı: yarısı şimdi yenecek, kalanı komşuya gidecek. (Yolda biraz eksilir, söylemedi demeyin.)
+Ev yapımı hamuru elde açıyor, kat kat sarıyor, sabırla fırında pişiriyoruz. Her tepsi siparişe özel, taze ve sizin için hazırlanıyor.
 
-Komşuya giden tepsi gibi: bol, taze, özenle.
+Nasıl sipariş verilir? Çok kolay: bize DM'den yazın, ne zaman istediğinizi söyleyin, gerisini biz hallederiz.
 
-Sipariş için bize DM'den yaz, gerisini biz hallederiz.
-
-📩 Sipariş için DM
+📩 Sipariş için DM: @bitepsiden
 📍 Malatya
+Komşuya giden tepsi gibi.
 
-#bitepsi #malatya #evyapımı #evmutfağı #komşuyagidentepsi #fırındanyeni #malatyalezzetleri #reels #yeşilyurt #battalgazi
+#bitepsi #malatya #malatyasipariş #evyapımı #evmutfağı #siparişalınır #fırındanyeni #malatyalezzetleri #reels #yeşilyurt #battalgazi
 ```
