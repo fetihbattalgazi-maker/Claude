@@ -1,8 +1,8 @@
 """'Fırından' Reels kurgusu (1080x1920, 30 fps, 13.2 sn): kullanıcının çektiği iki gerçek görüntü birleşir.
-  0.0-4.8   giris.mov (tepsi fırına girer, 60 fps kaynak, %60 yavaş çekim) + "Sevgiyle yoğrulur," / "sabırla pişer."
-  4.5-9.6   cikis.mov (pişmiş tepsi fırından çıkar, yavaş çekimden normal hıza) + "Sıcacık, tam zamanında."
+  0.0-4.8   giris.mov (tepsi fırına girer, 60 fps, %60 yavaş çekim) + "Tek kural: paylaşmak." / "Başında beklemeye gerek yok. Ama bekleyeceksin."
+  4.5-9.6   cikis.mov (pişmiş tepsi fırından çıkar, yavaş çekimden normal hıza) + "Tepsi çıktı. Plan bozuldu."
             iki çekimin ortasındaki boş fırın kareleri eşleşir; 0.33 sn yumuşak geçiş
-  9.6-13.2  bulanık pişmiş tepsi üstünde logo, slogan, SİPARİŞ İÇİN DM · @bitepsiden
+  9.6-13.2  bulanık pişmiş tepsi üstünde logo, slogan + "Yolda biraz eksilir.", SİPARİŞ İÇİN DM · @bitepsiden
 Profesyonel görünüm: üstteki bulanık gri bant kırpılır, sıcak renk düzeltmesi, yavaş itme (push-in), vuruşa oturan kesimler.
 Kullanım: node render_katmanlar.js && python3 muzik.py out/muzik.wav && python3 kurgu.py
 """
@@ -101,9 +101,9 @@ def main():
         if t < SON_BAS + 0.5:
             im.alpha_composite(GRAD) if t < SON_BAS else None
         # yazılar
-        koy(im, 't1', 1290 + 18 * (1 - pencere(t, 0.7, 2.9)), pencere(t, 0.7, 2.9))
-        koy(im, 't2', 640 + 18 * (1 - pencere(t, 3.0, 4.6)), pencere(t, 3.0, 4.6))
-        koy(im, 't3', 1500 + 18 * (1 - pencere(t, 6.6, 9.3)), pencere(t, 6.6, 9.3))
+        koy(im, 't1', 1390 + 18 * (1 - pencere(t, 0.6, 2.7)), pencere(t, 0.6, 2.7))
+        koy(im, 't2', 470 + 18 * (1 - pencere(t, 2.6, 4.5, 0.4, 0.3)), pencere(t, 2.6, 4.5, 0.4, 0.3))
+        koy(im, 't3', 1430 + 18 * (1 - pencere(t, 6.4, 9.3)), pencere(t, 6.4, 9.3))
         if t >= SON_BAS:
             p = yumusak((t - SON_BAS - 0.25) / 0.6)
             koy(im, 'ust', 380, p, 30 * (1 - p))
