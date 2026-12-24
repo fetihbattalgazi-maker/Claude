@@ -106,7 +106,7 @@ def main():
         koy(im, 't3', 1430 + 18 * (1 - pencere(t, 6.4, 9.3)), pencere(t, 6.4, 9.3))
         if t >= SON_BAS:
             p = yumusak((t - SON_BAS - 0.25) / 0.6)
-            koy(im, 'ust', 380, p, 30 * (1 - p))
+            koy(im, 'ust', 520, p, 30 * (1 - p))
             q = yumusak((t - SON_BAS - 0.8) / 0.5)
             koy(im, 'alt', 1560, q, 24 * (1 - q))
         ff.stdin.write(im.convert('RGB').tobytes())
