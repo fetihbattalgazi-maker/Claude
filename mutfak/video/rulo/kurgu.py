@@ -3,7 +3,7 @@
   4.5-9.6   cikis.mov (pişmiş tepsi fırından çıkar, yavaş çekimden normal hıza) + "Bugün pişen, sofranıza hazır."
             iki çekimin ortasındaki boş fırın kareleri eşleşir; 0.33 sn yumuşak geçiş
   9.6-13.2  bulanık pişmiş tepsi üstünde logo, CTA, SİPARİŞ İÇİN DM · @bitepsiden
-Profesyonel görünüm: üstteki bulanık gri bant kırpılır, sıcak renk düzeltmesi, yavaş itme (push-in), vuruşa oturan kesimler.
+Profesyonel görünüm: çekimler KIRPILMAZ (tam kadraj, yakınlaştırma yok), sıcak renk düzeltmesi, yavaş çekim, vuruşa oturan kesimler. Render: x264 slow, crf 12.
 Kullanım: node render_katmanlar.js && python3 muzik.py out/muzik.wav && python3 kurgu.py
 """
 import subprocess
@@ -19,12 +19,12 @@ W, H, FPS, TOPLAM = 1080, 1920, 30, 13.2
 L = {p.stem: Image.open(p).convert('RGBA') for p in K.glob('*.png')}
 
 # üst gri bandı at, hafif yakınlaştır; sıcak, hafif kontrastlı renk düzeltmesi
-DUZ = ('crop=972:1728:54:192,scale=1080:1920:flags=lanczos,'
+DUZ = (''
        'eq=contrast=1.07:saturation=1.12:gamma=0.97,colorbalance=rs=.02:gs=.0:bs=-.03:rh=.03:bh=-.04,unsharp=5:5:.5')
 
 
 # üstte kalan bulanık bant için sinematik koyu geçiş
-_a = np.clip(1 - np.linspace(0, 1, H) / 0.2, 0, 1) ** 1.3 * 0.62
+_a = np.clip(1 - np.linspace(0, 1, H) / 0.2, 0, 1) ** 1.3 * 0.4
 GRAD = Image.fromarray(np.dstack([np.full((H, W), 20, np.uint8)] * 3 + [(_a * 255).astype(np.uint8)[:, None].repeat(W, 1)]), 'RGBA')
 
 
@@ -78,18 +78,18 @@ def main():
     hedef = OUT / 'Bi_Tepsi_Reels_Firindan.mp4'
     ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
                            '-r', str(FPS), '-i', '-', '-i', str(OUT / 'muzik.wav'),
-                           '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p',
-                           '-c:a', 'aac', '-b:a', '192k', '-af', 'loudnorm=I=-14:TP=-1:LRA=9',
+                           '-c:v', 'libx264', '-preset', 'slow', '-crf', '12', '-tune', 'film', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
+                           '-c:a', 'aac', '-b:a', '256k', '-af', 'loudnorm=I=-14:TP=-1:LRA=9',
                            '-shortest', '-movflags', '+faststart', str(hedef)], stdin=subprocess.PIPE)
     for f in range(round(TOPLAM * FPS)):
         t = f / FPS
         if t < S2_BAS:                                                   # fırına giriş
-            im = itme(s1[min(f, len(s1) - 1)], t, 4.8, 1.0, 1.07).convert('RGBA')
+            im = itme(s1[min(f, len(s1) - 1)], t, 4.8, 1.0, 1.0).convert('RGBA')
         elif t < SON_BAS:                                                # fırından çıkış
             ts = t - S2_BAS
-            im2 = itme(s2[min(int(ts * FPS), len(s2) - 1)], ts, 5.1, 1.04, 1.0).convert('RGBA')
+            im2 = itme(s2[min(int(ts * FPS), len(s2) - 1)], ts, 5.1, 1.0, 1.0).convert('RGBA')
             if ts < GECIS:
-                im1 = itme(s1[min(f, len(s1) - 1)], t, 4.8, 1.0, 1.07).convert('RGBA')
+                im1 = itme(s1[min(f, len(s1) - 1)], t, 4.8, 1.0, 1.0).convert('RGBA')
                 im = Image.blend(im1, im2, yumusak(ts / GECIS))
             else:
                 im = im2
@@ -102,7 +102,7 @@ def main():
             im.alpha_composite(GRAD) if t < SON_BAS else None
         # yazılar
         koy(im, 't1', 1390 + 18 * (1 - pencere(t, 0.6, 2.7)), pencere(t, 0.6, 2.7))
-        koy(im, 't2', 470 + 18 * (1 - pencere(t, 2.7, 4.5, 0.4, 0.3)), pencere(t, 2.7, 4.5, 0.4, 0.3))
+        koy(im, 't2', 640 + 18 * (1 - pencere(t, 2.7, 4.5, 0.4, 0.3)), pencere(t, 2.7, 4.5, 0.4, 0.3))
         koy(im, 't3', 1430 + 18 * (1 - pencere(t, 6.4, 9.3)), pencere(t, 6.4, 9.3))
         if t >= SON_BAS:
             p = yumusak((t - SON_BAS - 0.25) / 0.6)
