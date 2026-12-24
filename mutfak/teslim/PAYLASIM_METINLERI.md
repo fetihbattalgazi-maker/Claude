@@ -131,11 +131,11 @@ Elde açılır, kat kat sarılır, fırında sabırla pişer. 🔥
 
 Katları sayılır, lezzeti sayılmaz. Her tepsi siparişe özel, ev mutfağımızda taze hazırlanıyor.
 
-Çayı siz demleyin, çörek bizden. Sabah sofranız için DM'den yazmanız yeterli, gerisini biz hallederiz.
+Sipariş vermek çok kolay: bize DM'den yazmanız yeterli, gerisini biz hallederiz.
 
 📩 Sipariş için DM: @bitepsiden
 📍 Malatya
 Komşuya giden tepsi gibi.
 
-#bitepsi #malatya #malatyasipariş #evyapımı #evmutfağı #siparişalınır #fırındanyeni #sabahkahvaltısı #malatyalezzetleri #reels #yeşilyurt #battalgazi
+#bitepsi #malatya #malatyasipariş #evyapımı #evmutfağı #siparişalınır #fırındanyeni #malatyalezzetleri #reels #yeşilyurt #battalgazi
 ```
